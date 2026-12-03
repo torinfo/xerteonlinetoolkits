@@ -150,10 +150,7 @@
 					$(this).css("max-height", $(this).parent().css("max-height"));
 				});
 
-				if ($this.width() != $popcornMedia.width() && triggerResize == true) {
-					triggerResize = false;
-					$x_window.resize();
- 				}
+				$popcornMedia.mediaPlayerSize(tempW, tempH);
 				if ($popcornMedia.next().hasClass("transcriptHolder")) {
 					$popcornMedia.next().width($popcornMedia.width());
 				}

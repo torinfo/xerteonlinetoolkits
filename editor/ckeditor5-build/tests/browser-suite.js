@@ -26,6 +26,6 @@ export function pageResult( { status, output = '', runtimeFailure = '' }, timedO
 		return { status: 'failed', output: runtimeFailure || output || 'Page reported a failure.' };
 	}
 	if ( status === 'passed' ) return { status: 'passed', output };
-	if ( timedOut ) return { status: 'failed', output: output + '\nFAIL: No final result within 90 seconds.' };
+	if ( timedOut ) return { status: 'failed', output: output + ( status === 'awaiting-gesture' ? '\nFAIL: No click received within 90 seconds. Click the separate test button for each fullscreen case.' : '\nFAIL: No final result within 90 seconds.' ) };
 	return { status: 'running', output };
 }
