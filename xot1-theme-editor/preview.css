@@ -1,0 +1,186 @@
+/* Basisindeling voor het zelfstandige leerobjectvoorbeeld. */
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--theme-font-family);
+  color: var(--theme-primary-text);
+}
+
+/* Header, inhoud en footer onder elkaar. */
+#x_mainHolder {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+#x_mainHolder,
+#x_mainHolder * {
+  box-sizing: border-box;
+}
+
+#x_headerBlock {
+  padding: 12px 20px;
+}
+
+#x_headerBlock p {
+  margin: 0 0 8px;
+}
+
+#x_headerBlock h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+/* De inhoud vult de ruimte tussen header en footer. */
+#x_pageHolder {
+  flex: 1;
+  display: flex;
+}
+
+#x_pageDiv {
+  width: 100%;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.welcome-content {
+  text-align: center;
+  max-width: 650px;
+}
+
+.welcome-content h2 {
+  margin: 0 0 16px;
+  font-size: clamp(28px, 4vw, 48px);
+}
+
+.welcome-content p {
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+/* Compacte footer: hulpmiddelen, voortgang en paginanavigatie. */
+#x_footerBlock {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 10px;
+}
+
+.footer-tools,
+.footer-navigation {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Eenvoudige tekens zolang de Xerte-iconen nog niet geladen zijn. */
+#x_footerBlock button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 0;
+  font-family: var(--theme-font-family);
+  font-size: 24px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+/* De echte speler zet hiervoor jQuery UI-statusklassen. */
+#x_footerBlock button:hover,
+#x_footerBlock button:focus-visible {
+  color: var(--theme-ui-button-hover-background);
+}
+
+#x_footerBlock button:active {
+  color: var(--theme-ui-button-active-state-color);
+}
+
+#x_footerProgress {
+  flex: 0 1 220px;
+  text-align: center;
+}
+
+#x_footerProgress .pbContainer {
+  display: block;
+  height: 6px;
+  margin: 0 0 4px;
+}
+
+#x_footerProgress .pbBar {
+  width: 10%;
+  height: 100%;
+}
+
+.pbTxt,
+#x_pageNo {
+  font-size: 12px;
+}
+
+#x_pageNo {
+  white-space: nowrap;
+}
+
+#x_footerBlock .ui-icon {
+  display: inline-block;
+  font-family: var(--theme-secondary-font-family);
+  font-weight: 900;
+  font-style: normal;
+  line-height: 1;
+}
+
+/* Laat zien welke onderdelen je in het voorbeeld kunt selecteren.
+#x_headerBlock,
+#x_footerBlock {
+  cursor: pointer;
+}
+
+/* Markeer het geselecteerde onderdeel binnen zijn eigen rand. */
+/* .preview-selected {
+  outline: 2px dashed currentColor;
+  outline-offset: -3px;
+} */ 
+
+/* Indeling van de voorbeeldpagina met panelen. */
+.panels-example {
+  width: 100%;
+  max-width: 900px;
+  align-self: start;
+}
+
+.panels-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.panels-example .panel {
+  padding: 20px;
+  border-width: 1px;
+  border-style: solid;
+  color: var(--theme-panel-text);
+}
+
+.panels-example .panel h3 {
+  margin-top: 0;
+}
+
+.panels-example .panel p {
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .panels-grid {
+    grid-template-columns: 1fr;
+  }
+}

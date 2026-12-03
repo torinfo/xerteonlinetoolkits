@@ -529,9 +529,10 @@ a:hover {
   filter: none;
 }
 
-/* Position navigation links after the logo */
-.navbar-inverse .nav {
-  margin-left: 0;
+@media (min-width: 980px) {
+  .navbar-inverse .nav {
+    margin-left: 195px;
+  }
 }
 /* Keep navigation links vertically centered */
 .navbar-inverse .nav > li > a {
@@ -563,6 +564,7 @@ a:hover {
 .navbar .nav > li.activePage > a,
 .navbar .nav > li.activePage > a:hover, .navbar .nav > li.activePage > a:hover {
   background-color: var( --navbar-inverse-inner-nav-li-active-page-background-color);
+  color: var(--navbar-inverse-inner-nav-li-active-page-text-color);
   text-decoration: none;
 }
 
@@ -746,6 +748,24 @@ a.glossary:link, a.glossary:visited, a.glossary:hover, a.glossary:active {
 
 .oddSection {
   background: var(--section-odd-background-color);
+}
+
+.nav > li > a:hover, .nav > li > a:focus{
+    text-decoration: none;
+    background-color: var(--nav-tabs-hover-background-color);
+    color: var(--nav-tabs-hover-text-color);
+}
+
+#skipLink {
+    z-index: 1000;
+    background: var(--skip-link-background-color);
+    color: var(--skip-link-text-color);
+    font-weight: 700;
+    left: 50%;
+    padding: 4px;
+    position: absolute;
+    transform: translateY(-100%);
+    transition: transform 0.3s;
 }
 
 /* Bootstrap navigation on smaller screens */

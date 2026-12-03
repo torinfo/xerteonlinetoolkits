@@ -2438,6 +2438,11 @@ th {
     color: var(--theme-table-result-page-details-icon-color);
   }
 
+  /* Hangman - Hoornbeeck image */
+.x_hangman_page #img {
+  background-image: url("./hangman.png") !important;
+}
+
 @media (min-width: 1366px) {
   /*tablet and above css below here*/
 /* CSS rule for this Xerte interface element */

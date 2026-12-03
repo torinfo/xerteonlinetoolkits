@@ -1,0 +1,2420 @@
+@charset "UTF-8";
+/*black*/
+/*was orange changed to the same as midgrey below*/
+/*added to still use orange where needed*/
+/*blue*/
+/*grey shades for panels and menu etc*/
+/*set background colors*/
+/* default #2196F3;*/
+/*set font family*/
+/*define font colors to match the background colors*/
+/*define rounded corner and other sizes*/
+/*6vmin;*/
+/*2vmin;*/
+/*1vmin;*/
+/*2vmin;*/
+/*3px 3px 5px grey*/
+/*define hr appearances*/
+/*start here and set the default values for all the variables*/ /******Header******/
+
+@import url("./theme-variables-dlearning.css");
+
+
+/* Header / top bar of the learning object */
+#x_headerBlock {
+  color: var(--theme-header-text); 
+  background-repeat: no-repeat;
+  background-position: right;
+  background-image: none;
+  background: var(--theme-header-background); 
+  box-shadow: none;
+}
+
+
+body:not(.sb_right):not(.sb_left) #x_headerBlock {
+  width: 100%;
+  border-top-right-radius: 0;
+  border-top-left-radius: 0;
+}
+
+/* Page introduction button in the header */
+#x_headerBlock #x_pageIntroBtn {
+  color: var(--theme-header-page-intro-button-text); /
+}
+
+/* Page introduction button with a background in the header */
+#x_headerBlock #x_pageIntroBtn.pageIntroBg {
+  color: var(--theme-header-page-intro-button-with-background-text); 
+  background-color: var(--theme-header-page-intro-button-background); 
+}
+
+/* Page introduction button in the header on hover/focus in the active state */
+#x_headerBlock #x_pageIntroBtn.ui-button.ui-state-hover,
+#x_headerBlock #x_pageIntroBtn.ui-button.ui-state-focus,
+#x_headerBlock #x_pageIntroBtn.ui-state-active {
+  color: var(--theme-header-page-intro-button-hover-text); 
+}
+
+/* Page introduction button with a background in the header on hover/focus in the active state */
+#x_headerBlock #x_pageIntroBtn.pageIntroBg.ui-button.ui-state-hover,
+#x_headerBlock #x_pageIntroBtn.pageIntroBg.ui-button.ui-state-focus,
+#x_headerBlock #x_pageIntroBtn.pageIntroBg.ui-state-active {
+  color: var(--theme-header-page-intro-button-with-background-hover-text); 
+  background-color: var(--theme-header-page-intro-button-hover-background); 
+}
+
+/* progress bar */
+/* Progress bar marker in the header */
+#x_headerProgress .progressMarker {
+  border-color: var(--theme-header-progress-bar-border-color); 
+  background-color: var(--theme-header-progress-bar-background); 
+}
+
+/* Completed marker of the progress bar in the header */
+#x_headerProgress .progressMarker.complete {
+  border-color: var(--theme-progress-bar-complete); 
+}
+
+/* page resources */
+/* Page resources button in the header */
+#x_pageResourcesBtn.ui-button-icon-only {
+  background: none;
+  color: var(--theme-resources-button-icon); 
+}
+
+/* Page resources counter/badge */
+#x_pageResourcesBtn .resourceNumber {
+  background: var(--theme-resources-badge-background); /* --theme-resources-badge-background */
+  color: var(--theme-resources-badge-text); /* --theme-resources-badge-text */
+}
+
+/* Page resources button in the header on hover/focus in the active state */
+#x_pageResourcesBtn.ui-button-icon-only:hover .resourceNumber, #x_pageResourcesBtn.ui-button-icon-only:active .resourceNumber, #x_pageResourcesBtn.ui-button-icon-only:focus .resourceNumber {
+  background: var(--theme-resources-badge-hover-background); /* --theme-resources-badge-hover-background */
+  color: var(--theme-resources-badge-hover-text); /* --theme-resources-badge-text */
+}
+
+/* Styling for Image sequence, Media timeline, Results page */
+.x_imageSequence_page #controlBar,
+.x_SictTimeline_page #pageContents .tl-text .tl-headline-date, .x_SictTimeline_page #pageContents .tl-text h3.tl-headline-date,
+.x_results_page #txtHolder {
+  border-bottom: 3px solid var( --theme-media-image-sequence-divider-background); 
+}
+
+/* Interactivity: Interactive text */
+.x_interactiveText_page #groupInfo h3,
+.x_interactiveText_page #questionHolder,
+.x_results_page #general_summary + #specific {
+  border-top: 3px solid var(--theme-media-image-sequence-divider-background); 
+}
+
+/* Interactivity: Interactive text */
+.x_textGraphics_page #imgCaption.transcript,
+.x_nav_page #pageContents.slide #btnHolder.top,
+.x_tabNavExtra_page .paneList,
+.x_rss_page #resultsHolder .s:not(:last-of-type),
+.x_rssdownload_page #resultsHolder > div:not(:last-of-type),
+.x_decision_page #overviewHolder .overviewStep,
+.x_documentation_page #pages:not(:last-child),
+.x_interactiveText_page #pageContents.show #btnHolder,
+.x_interactiveText_page #pageContents.find #btnHolder,
+.x_interactiveText_page #pageContents.find2 #btnHolder,
+.x_interactiveVideo_page .videoPanel.panel h3,
+.x_mediaLesson_page .layoutPanel.panel h3,
+.x_youtuberss_page #resultsHolder .shadedDiv {
+  border-bottom: 3px solid var(--theme-interactivity-interactive-text-divider-background);
+}
+
+/* Interactivity: Interactive text */
+.x_table_page #footnote,
+.x_nav_page #pageContents.slide #btnHolder:not(.top),
+.x_gapFill_page #labelHolder,
+.x_gapFill_page #feedbackTxt,
+.x_mcq_page #feedback h3,
+.x_quiz_page #feedbackGroup h3,
+.x_textCorrection_page h3.fbLabel,
+.x_interactiveText_page #pageContents.show2 #btnHolder {
+  border-top: 3px solid var(--theme-interactivity-interactive-text-divider-background);
+}
+
+/* Interactivity: Hotspot image */
+.x_dragDropLabel_page #textHolder hr,
+.x_hotspotImage_page #infoHolder hr,
+.x_hotSpotQuestion_page #infoHolder hr,
+.x_inventory_page .chart hr,
+.x_modelAnswerResults_page #textHolder hr {
+  height: 3px;
+  background: var(--theme-panel-divider-background);
+  border: 0;
+}
+
+/* Opinion page */
+.x_opinion_page .qSeparator hr,
+.x_documentation_page #pages .item hr,
+.x_mediaLesson_page .contentBlock hr {
+  height: 3px;
+  background: var(--theme-opinion-separator-background);
+  border: 0;
+}
+
+/* highlight - General styling for highlights - CHECKEN */
+.highlight {
+  background:   var(--theme-highlight-background); /* !important - CHECKEN*/
+  /* border: 1px solid var(--theme-media-transcript-highlight-border) !important; !important - CHECKEN of deze regel code erbij mag, want de border kleur automatisch rood zonder deze regel code */
+  
+}
+
+/* Styling for Audio slideshow */
+.x_audioSlideshow_page .slide {
+  margin-left: 5px;
+}
+
+/* Styling for Image sequence, Hotspot question */
+.x_imageSequence_page #infoHolder, .x_hotSpotQuestion_page #infoHolder {
+  background: var(--theme-media-image-sequence-hotspot-question-background); 
+}
+
+/* Navigation/control buttons of Flashcards */
+.x_imageSequence_page #seriesBtnLeft, .x_imageSequence_page #seriesBtnRight,
+.x_perspectives_page #prevBtn, .x_perspectives_page #nextBtn,
+.x_thumbnailViewer_page #prevBtn, .x_thumbnailViewer #nextBtn,
+.x_perspectives_page #mainInfoHolder #gridBack,
+.x_flashCards_page #cardCtrls .btnHolder button {
+  color: var(--theme-ui-button-background); 
+}
+
+/* Round control button of Flashcards */
+.x_flashCards_page .circleBtn.ui-button {
+  background-color: var(--theme-ui-button-background); 
+}
+
+/* Navigation/control buttons of Flashcards and presentations thumbnail on hover/focus in the active state */
+.x_imageSequence_page #seriesBtnLeft:hover, .x_imageSequence_page #seriesBtnRight:hover, .x_imageSequence_page #seriesBtnLeft:focus, .x_imageSequence_page #seriesBtnRight:focus, .x_imageSequence_page #seriesBtnLeft:active, .x_imageSequence_page #seriesBtnRight:active,
+.x_perspectives_page #prevBtn:hover, .x_perspectives_page #nextBtn:hover, .x_perspectives_page #prevBtn:focus, .x_perspectives_page #nextBtn:focus, .x_perspectives_page #nextBtn:active, .x_perspectives_page #nextBtn:active,
+.x_thumbnailViewer_page #prevBtn:hover, .x_thumbnailViewer_page #nextBtn:hover, .x_thumbnailViewer_page #prevBtn:focus, .x_thumbnailViewer_page #nextBtn:focus, .x_thumbnailViewer_page #nextBtn:active, .x_thumbnailViewer_page #nextBtn:active,
+.x_perspectives_page #mainInfoHolder #gridBack:hover, .x_perspectives_page #mainInfoHolder #gridBack:focus, .x_perspectives_page #mainInfoHolder #gridBack:active,
+.x_flashCards_page #cardCtrls .btnHolder button:hover, .x_flashCards_page #cardCtrls .btnHolder button:focus, .x_flashCards_page #cardCtrls .btnHolder button:active {
+  color: var(--theme-ui-button-hover-background); 
+}
+
+/* Round control button of Flashcardson hover/focus in the active state */
+.x_flashCards_page .circleBtn.ui-button:hover, .x_flashCards_page .circleBtn.ui-button:focus, .x_flashCards_page .circleBtn.ui-button:active {
+  background-color: var(--theme-ui-button-hover-background); 
+}
+
+/* Selected thumbnail in Image sequence */
+.x_imageSequence_page #seriesHolder .thumbs.selected {
+  background-color: var(--theme-thumbnail-current-background); 
+}
+
+/* Thumbnails of Multiple perspectives in the selected state */
+.x_perspectives_page #thumbHolder .thumbBox.selected, .x_perspectives_page #thumbHolder .thumbBox.current,
+.x_thumbnailViewer_page #thumbHolder .thumbBox.selected, .x_thumbnailViewer_page #thumbHolder .thumbBox.current {
+  border-color: var(--theme-thumbnail-current-border); 
+}
+
+/* Highlighted thumbnail in Image sequence */
+.x_imageSequence_page #seriesHolder .thumbs.highlighted,
+.x_perspectives_page #thumbBar .thumbs.highlighted,
+.x_thumbnailViewer_page #thumbHolder .thumbs.highlighted {
+  background-color: var(--theme-thumbnail-highlight-background);
+}
+
+/* Text panel of Presentation thumbnails */
+.x_thumbnailViewer_page #panelTxt {
+  overflow: hidden;
+}
+
+/* Text panel of Presentation thumbnails */
+.x_thumbnailViewer_page #panelTxt div {
+  background: var(--theme-thumbnail-viewer-panel-background); 
+  width: 100%;
+  color: var(--theme-thumbnail-viewer-panel-text); 
+}
+
+/* Styling for YouTube Feed */
+.x_youtuberss_page #resultsHolder div {
+  background: none;
+}
+
+/* Styling for Synchronized video */
+#x_mainHolder.x_videoSynch_page .right {
+  padding-top: 10px;
+  padding-left: 20px;
+}
+
+/* Active/highlighted transcript segment in Transcript reader */
+.x_transcriptReader_page .highlight {
+  background: var(--theme-media-transcript-reader-selected-background); 
+ /* CHECKEN - Vragen of hier niet beter border-color kan komen, want er is een aparte regel gemaakt voor de border-color genaamd: focusborder*/
+}
+
+/* Previous/next navigation of Media timeline */
+#x_mainHolder.x_SictTimeline_page .tl-slidenav-next .tl-slidenav-icon:before,
+#x_mainHolder.x_SictTimeline_page .tl-slidenav-previous .tl-slidenav-icon:before {
+  color: var(--theme-ui-button-background);
+  font-family: var( --theme-secondary-font-family);
+  font-weight: 900;
+  font-size: 1.5em;
+}
+
+/* Previous/next navigation of Media timeline */
+#x_mainHolder.x_SictTimeline_page .tl-slidenav-next .tl-slidenav-icon:before {
+  content: "\f054";
+}
+
+/* Previous/next navigation of Media timeline */
+#x_mainHolder.x_SictTimeline_page .tl-slidenav-previous .tl-slidenav-icon:before {
+  content: "\f053";
+}
+
+/* Previous/next navigation of Media timeline on hover/focus in the active state */
+#x_mainHolder.x_SictTimeline_page .tl-slidenav-next:hover .tl-slidenav-icon:before, #x_mainHolder.x_SictTimeline_page .tl-slidenav-previous:hover .tl-slidenav-icon:before,
+#x_mainHolder.x_SictTimeline_page .tl-slidenav-next:focus .tl-slidenav-icon:before, #x_mainHolder.x_SictTimeline_page .tl-slidenav-previous:focus .tl-slidenav-icon:before,
+#x_mainHolder.x_SictTimeline_page .tl-slidenav-next:active .tl-slidenav-icon:before, #x_mainHolder.x_SictTimeline_page .tl-slidenav-previous:active .tl-slidenav-icon:before {
+  color: var(--theme-ui-button-hover-background);
+}
+
+/* jQuery UI slider handle */
+.x_imageSequence_page .sliderBar.ui-slider .ui-slider-handle {
+  margin-left: -2px;
+}
+
+/* General Xerte/jQuery UI button */
+.x_imageSequence_page .resetBtn .ui-button-icon-secondary {
+  margin-left: -0.45em !important;
+}
+
+/* Styling for Image sequence */
+.x_imageSequence_page .slider.round {
+  background: var(--theme-media-image-sequence-search-off-background);
+}
+
+/* Styling for Image sequence */
+.x_imageSequence_page #viewHolder #viewOption button.highlighted {
+  border-color: var(--theme-thumbnail-highlight-border); /*Nog op terug komen, want deze kleur is nergens te zien op de pagina */
+}
+
+/* Styling for Media lesson */
+.x_mediaLesson_page #panelHolder .layoutPanel.panel {
+  overflow-x: hidden;
+}
+
+/* CSS rule for this Xerte interface element */
+.x_pdf_page #pdfPage hr {
+  height: 0;
+  margin: 0;
+}
+
+/* Open/download PDF button */
+.x_pdf_page #pdfPage #pdfLink {
+  text-decoration: none;
+  padding: 0.2em 1em;
+  border-radius: 0;
+  background: var(--theme-button-background); 
+  color: var(--theme-button-text);
+}
+
+/* Open/download PDF button on hover/focus in the active state */
+.x_pdf_page #pdfPage #pdfLink:hover, .x_pdf_page #pdfPage #pdfLink:focus, .x_pdf_page #pdfPage #pdfLink:active {
+  border-radius: 0;
+  background: var( --theme-button-hover-background);
+  color: var(--theme-button-hover-text);
+}
+
+/* CSS rule for this Xerte interface element */
+.x_pdf_page #pdfPage #link {
+  text-align: right;
+  margin-top: 0.8em;
+}
+
+/* Accordion Navigator */
+#x_mainHolder.x_nav_page #pageContents.acc #infoHolder {
+  background: none;
+}
+
+/* Accordion Navigator */
+#x_mainHolder.x_nav_page #pageContents.acc #infoHolder .navChild,
+#x_mainHolder.x_nav_page #pageContents.tab #infoHolder .navChild {
+  padding: 1em;
+}
+
+/* Accordion Navigator */
+#x_mainHolder.x_nav_page #pageContents.acc #infoHolder .navChildTitle {
+  border-radius: 0;
+}
+
+/* Accordion Navigator */
+#x_mainHolder.x_nav_page #pageContents.acc #infoHolder .navChildTitle,
+#x_mainHolder.x_nav_page #pageContents.acc #infoHolder .navChild {
+  background: none var( --theme-navigator-accordion-background);
+  border: 0; 
+}
+
+/* Accordion Navigator */
+#x_mainHolder.x_nav_page #pageContents.acc #infoHolder .navChildTitle:not(.ui-accordion-header-active):not(:last-of-type),
+#x_mainHolder.x_nav_page #pageContents.acc #infoHolder .navChild {
+  margin-bottom: 0.2em;
+
+}
+
+/* Accordion Navigator */
+#x_mainHolder.x_nav_page #pageContents.acc .ui-accordion .ui-accordion-header {
+  margin-top: 0;
+}
+
+/* Accordion Navigator */
+#x_mainHolder.x_nav_page #pageContents.acc #infoHolder .navChildTitle a {
+  padding: 10px 15px 10px 35px;
+  background: none; /* op terug komen, want er staat none */
+  border-radius: 0;
+  border: 0; 
+}
+
+/* Accordion Navigator */
+#x_mainHolder.x_nav_page #pageContents.acc #infoHolder .navChildTitle .ui-icon {
+  left: 15px;
+  color: var(--theme-navigation-accordion-icon-color);
+}
+
+/* Accordion Navigator */
+#x_mainHolder.x_nav_page #pageContents.acc #infoHolder .navChildTitle.ui-accordion-header-active {
+  background: var(--theme-navigation-accordion-active-background); 
+}
+
+/* Accordion Navigator on hover/focus */
+#x_mainHolder.x_nav_page #pageContents.acc #infoHolder .navChildTitle.ui-state-hover:not(.ui-accordion-header-active),
+#x_mainHolder.x_nav_page #pageContents.acc #infoHolder .navChildTitle.ui-state-focus:not(.ui-accordion-header-active) {
+  background: var(--theme-navigation-accordion-hover-background); 
+}
+
+/* Accordion Navigator */
+#x_mainHolder.x_nav_page #pageContents.acc .ui-accordion-content {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+/* General Xerte  button */
+.ui-button, .ui-widget-content .ui-button {
+  border-radius: 0;
+  background: var(--theme-button-background); 
+  border: var(--theme-button-border); 
+  color: var(--theme-button-text); 
+}
+
+/* Buttons within a general button set */
+.ui-buttonset .ui-button {
+  margin-left: 0;
+  margin-right: 0.2em;
+}
+
+/* General Xerte/jQuery UI button on hover/focus in the active state */
+.ui-button.ui-state-active, .ui-button.ui-state-hover, .ui-button:focus,
+.ui-widget-content .ui-button.ui-state-active, .ui-widget-content .ui-button.ui-state-hover, .ui-widget-content .ui-button:focus,
+#x_pagePswdBtn:active, #x_pagePswdBtn:hover, #x_pagePswdBtn:focus {
+  border-radius: 0;
+  background: var(--theme-button-hover-background); 
+  border: var(--theme-button-hover-border); 
+  color: var(--theme-button-hover-text); 
+}
+
+/* Styling for Button Navigator page */
+.x_nav_page #pageContents.button button.selected {
+  background-color: var(--theme-button-navigator-background-selected); 
+}
+
+/* Round control button of Flashcards */
+.x_flashCards_page .circleBtn.ui-button {
+  border-radius: 100%;
+}
+
+/* Links on the Hyperlinks page */
+.x_links_page #linkHolder a {
+  color: var(--theme-link); 
+}
+
+/* Links on the Hyperlinks page */
+.x_links_page #linkHolder a:visited {
+  color: var(--theme-link-visited); 
+}
+
+/* Links on the Hyperlinks page on hover/focus */
+.x_links_page #linkHolder a:hover {
+  color: var(--theme-link-hover); 
+}
+
+/* CSS rule for this Xerte interface element */
+#pageContents.button button.selected {
+  background-color: var(--theme-button-navigator-content-selected-background); /* CHECKEN - Deze regel heeft dezelfde werking als: .x_nav_page #pageContents.button button.selected en heeft een andere kleur  */
+}
+
+/* General tabs */
+.ui-tabs {
+  background: none !important; 
+  border: 0; 
+  border-radius: 0 !important;
+  padding: 0;
+}
+
+/* Tab navigation / tab buttons */
+.ui-tabs .ui-tabs-nav,
+#x_mainHolder.x_nav_page #pageContents.tab #tabHolder {
+  border: 0; 
+  border-bottom: 6px solid var(--theme-tab-navigator-tab-holder-border-bottom);
+  margin-bottom: 0;
+  border-radius: 0;
+  background: var(--theme-tab-navigator-tab-holder-background); /*CHEKCKEN - Of hier een achtergrondkleur moet komen, want er staat nu none */
+  padding: 0;
+}
+
+/* Tab navigation / tab buttons */
+.ui-tabs .ui-tabs-nav li.ui-state-default {
+  top: 0;
+}
+
+/* Content panel below tabs */
+.ui-tabs .ui-tabs-panel {
+  background: var(--theme-tab-navigator-content-background);
+}
+
+/* Tab content holder */
+.ui-tabs #paneHolder, .ui-tabs .paneHolder {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+/* Tab navigation / tab buttons */
+.ui-tabs .ui-tabs-nav > li.ui-state-default {
+  margin: 0;
+  border: 0 !important; 
+  border-radius: 0;
+  background: none;
+  padding: 0;
+}
+
+/* Tab navigation / tab buttons */
+.ui-tabs .ui-tabs-nav > li.ui-state-default a {
+  color: var(--theme-tab-navigator-text); 
+  background: var(--theme-tab-navigator-background);
+  padding: 10px 15px 4px 15px;
+  border: 0; 
+  border-radius: 0;
+  border-top-right-radius: 0;
+  border-top-left-radius: 0;
+  margin-right: 5px;
+}
+.ui-state-default a, .ui-state-default a:link, .ui-state-default a:visited {
+    color: var(--theme-tab-navigator-text);
+    text-decoration: none;
+}
+
+
+/* General tabs */
+.ui-tabs #tabHolder.ui-tabs-nav > li.navChildTitle.ui-state-default.ui-tabs-active {
+  border-bottom: 0 !important; 
+}
+
+/* Tab navigation / tab buttons */
+.ui-tabs .ui-tabs-nav > li.ui-state-default.ui-tabs-active a {
+  background: var(--theme-tab-navigator-active-background) !important; 
+}
+
+/* Tab navigation / tab buttons on hover/focus */
+.ui-tabs .ui-tabs-nav > li.ui-state-default.ui-state-hover:not(.ui-tabs-active) a,
+.ui-tabs .ui-tabs-nav > li.ui-state-default.ui-state-focus:not(.ui-tabs-active) a {
+  background: var(--theme-tab-navigator-hover-background); 
+}
+
+/* Ui state for Interactive video page */
+.ui-state-active a, .ui-state-active a:link, .ui-state-active a:visited {
+  text-decoration: none;
+  background: var(--theme-interactivity-interactive-video-background) !important; 
+  color: var(--theme-interactivity-interactive-video-link-text) !important;
+  border-radius: 0;
+  border: solid var(--theme-interactivity-link-video-border); 
+}
+
+/* Navigation items of Tab navigator extra and Interactive list */
+.x_tabNavExtra_page a.topic,
+.x_list_page #listHolder a.listItem,
+.x_annotatedDiagram_page #listHolder a.listItem {
+  font-weight: 500;
+  text-decoration: none;
+  padding: 0.2em 1em;
+  border-radius: 0;
+  background: var(--theme-navigator-interactive-list-item-background); 
+  color: var(--theme-navigator-interactive-list-item-text); 
+  margin-bottom: 5px;
+}
+
+/* Navigation items of Tab navigator extra and in Interactive list on hover/focus in the active state */
+.x_tabNavExtra_page a.topic:hover, .x_tabNavExtra_page a.topic:focus, .x_tabNavExtra_page a.topic:active,
+.x_annotatedDiagram_page #listHolder a.listItem:hover, .x_annotatedDiagram_page #listHolder a.listItem:focus, .x_annotatedDiagram_page #listHolder a.listItem:active,
+.x_list_page #listHolder a.listItem:hover, .x_list_page #listHolder a.listItem:focus, .x_list_page #listHolder a.listItem:active {
+  border-radius: 0;
+  background: var(--theme-navigator-interactive-list-item-hover-background); 
+  color: var(--theme-navigator-interactive-list-item-hover-text); 
+}
+
+/* Navigation items and interactive list items of Tab navigator extra and interactive list pages */
+.x_tabNavExtra_page a.topic.highlight,
+.x_list_page #listHolder a.listItem.highlight,
+.x_annotatedDiagram_page #listHolder a.listItem.highlight {
+ background: var(--theme-tab-navigator-active-background); 
+}
+
+/* Information panel close button for Interactive list */
+.x_list_page #infoHolderTop .closeBtn {
+  color: var(--theme-navigation-list-close-button-text); /* CHECKEN - geen close button zichtbaar, nog onderzoeken */
+}
+
+/* Information panel close button for Interactive list on hover/focus in the active state */
+.x_list_page #infoHolderTop .closeBtn:hover, .x_list_page #infoHolderTop .closeBtn:focus, .x_list_page #infoHolderTop .closeBtn:active {
+  color: var(--theme-navigation-list-close-button-hover-text); /* CHECKEN - geen close button zichtbaar, nog onderzoeken */
+}
+
+/* Styling for Navigator page (multi-navigator) */
+#x_mainHolder.x_nav_page #pageContents.col .textTopHolder + #navHolder:not(.panel):not(.panelColumns),
+#x_mainHolder.x_nav_page #pageContents.col #textHolder + #navHolder:not(.panel):not(.panelColumns),
+#x_mainHolder.x_nav_page #pageContents.col #navHolder:not(.panel):not(.panelColumns) + .textBottomHolder,
+#x_mainHolder.x_columnPage_page .textTopHolder + #columnHolder:not(.panel):not(.panelColumns),
+#x_mainHolder.x_columnPage_page #columnHolder:not(.panel):not(.panelColumns) + .textBottomHolder {
+  border-top: 3px solid var(--theme-multi-navigator-text-holder-border); 
+  margin-top: 1.5em;
+  padding-top: 1.5em;
+}
+
+/* General text fields in page content */
+#pageContents textarea {
+  border-radius: 0;
+  padding: 10px;
+}
+
+/* General input fields in page content */
+#pageContents input {
+  border-radius: 0;
+  padding-left: 10px;
+}
+
+/* Interactivity: Interactive text */
+.x_interactiveText_page #pageContents a.listItem {
+  background-color: var(--theme-interactivity-interactive-text-list-item-background); 
+  padding: 0.2em 1em;
+  border-radius: 0;
+}
+
+/* Interactivity: Interactive text on hover/focus */
+.x_interactiveText_page #passageHolder a.listItem:hover:not(.highlight),
+.x_interactiveText_page #passageHolder a.listItem:focus:not(.highlight) {
+  background-color: var(--theme-interactivity-interactive-text-list-item-hover-background);
+}
+
+/* Interactivity: Interactive text */
+.x_interactiveText_page #passageHolder a.listItem.highlight {
+  background-color: var(--theme-interactivity-interactive-text-highlight-background); /* CHECKEN - Deze regel code: 1053 heeft dezelfde codewerking en werkt alleen met !i */
+}
+
+/* Interactivity: Interactive text */
+.x_interactiveText_page #pageContents.show .listItem,
+.x_interactiveText_page #pageContents.find .listItem,
+.x_interactiveText_page #pageContents.find2 .listItem {
+  margin-right: 0.5em;
+}
+
+/* Interactivity: Interactive text */
+.x_interactiveText_page #more, .x_interactiveText_page #more:visited {
+  color: var(--theme-interactivity-interactive-text-more-link-text); /* CHECKEN- "more" is niet zichtbaar*/
+}
+
+/* Interactivity: Interactive text on hover/focus in the active state */
+.x_interactiveText_page #more:active, .x_interactiveText_page #more:focus, .x_interactiveText_page #more:hover {
+  color: var(--theme-interactivity-interactive-text-more-link-hover-text); /* CHECKEN- "more" is niet zichtbaar */
+}
+
+/* Form/Documentation page */
+.x_documentation_page #pages fieldset {
+  border: 3px solid var(--theme-interactivity-documentation-fieldset-border-color); ; /* --theme-background / component-border */
+}
+
+/* CSS rule for this Xerte interface element */
+#listholder a.listitem, a:visited {
+  color: var(--theme-navigation-list-visited-link-text); /* CHECKEN - werkt alleen met !important en veranderd alle linkkleuren van list items en linkjes */
+}
+
+/* Interactivity: Annotated hotspot */
+.x_annotatedDiagram_page .highlight {
+  background: var(--theme-interactivity-annotated-diagram-highlight-background); /* CHECKEN - ik zie geen verandering bij wijzing dus ik kom hier nog op. En er is geen Annotated hotspot pagina*/
+}
+
+/* Interactivity: Annotated hotspot */
+.x_annotatedDiagram_page .hotspot {
+  background: none;
+}
+
+/* Interactivity: Annotated hotspot */
+.x_annotatedDiagram_page #infoHolder {
+  background: var(--theme-interactivity-annotated-diagram-info-holder-background); /* CHECKEN - Annotated hotspot pagina vinden */
+}
+
+/* Interactivity: Categories */
+#categoryHolder .category {
+  border-radius: 0;
+}
+
+/* Labels for Categories, Drag-and-drop exercise, Gap-fill exercise and Timeline/Pairs */
+.x_categories_page .label.panel,
+.x_dragDropLabel_page .label.panel,
+.x_gapFill_page #labelHolder .label.panel,
+.x_timeline_page .label.panel.ui-draggable {
+  background: var(--theme-label-background); /* CHECKEN - regel: 1161 wordt de background op none gezet */
+  border: solid  var(--theme-label-border);
+  -webkit-box-shadow: 0 10px 6px -6px var(--theme-label-box-shadow);  
+  -moz-box-shadow: 0 10px 6px -6px var(--theme-label-box-shadow); 
+  box-shadow: 0 10px 6px -6px var(--theme-label-box-shadow); 
+}
+
+/* Selected label for Gap-fill exercise */
+.x_gapFill_page #labelHolder .label.panel.selected {
+  border-color: var(--theme-label-selected-border); 
+}
+
+/* Disabled label after drag-and-drop */
+.x_dragDropLabel_page .label.panel.ui-draggable-disabled {
+  -webkit-box-shadow: var(--theme-label-disabled-box-shadow); /* CHECKEN - of dit altijd disabled blijft ook in andere thema's */
+  -moz-box-shadow: var(--theme-label-disabled-box-shadow); /* CHECKEN - of dit altijd disabled blijft ook in andere thema's */
+  box-shadow: var(--theme-label-disabled-box-shadow); /* CHECKEN - of dit altijd disabled blijft ook in andere thema's*/
+}
+
+/* Highlighted drop target for Drag-and-drop labelling */
+.x_dragDropLabel_page #targetHolder .target.highlight {
+  background: var(--theme-interactivity-drag-and-drop-labelling-background); 
+}
+
+#labelHolder .label.focus {
+    border:		2px solid var(--theme-label-selected-border);
+}
+
+#labelHolder .label.selected {
+    border:		2px solid var(--theme-label-selected-border);
+}
+
+/* Interactivity: Categories */
+#categoryHolder .highlight {
+  border-radius: 0;
+  background: var(--interactivity-categories-holder-background);
+}
+
+/* Interactivity: Categories */
+#categoryHolder .highlight.highlightDark, .x_gapFill_page #targetHolder .highlight.highlightDark {
+  background: var(--theme-interactivity-interactive-selected-background);
+}
+
+/* Styling for Drag-and-drop exercise */
+.x_dragDropLabel_page #infoHolder {
+  padding: 0;
+  margin: 1em 0 0 0;
+  background: none; /* hier wordt de achtergrondkleur van de infoholder van de drag-and-drop oefening aangepast, waardoor de achtergrond kleur niet zichtbaar wordt bij regel: 1122 */
+}
+
+/* Correct answer/target for Gap-fill exercise */
+.x_gapFill_page .target.correct {
+  color: var(--theme-feedback-correct-text); /* CHECKEN - Deze regel werkt niet wordt, omdat die wordt overruled door een andere regel en werkt alleen met !important */
+  font-weight: bold;
+  background-color: var(--theme-feedback-correct-background); 
+}
+
+/* Interactivity: Decision tree */
+.x_decision_page .highlight {
+  background: var(--theme-interactivity-interactive-selected-background); 
+}
+
+/* Interactivity: Decision tree */
+.x_decision_page #newBtn .ui-button-icon-primary {
+  margin-left: -0.45em;
+}
+
+/* Interactivity: Dictation */
+.x_dictation_page #answerTxt {
+  width: 98%;
+  margin-bottom: 10px;
+  border-radius: 0;
+  padding: 10px;
+}
+
+/* General drop target for drag-and-drop/matching exercises */
+#targetHolder .target {
+  border-radius: 0;
+}
+
+/* Highlighted drop target for drag-and-drop/matching exercises */
+#targetHolder .highlight {
+  background: var(--theme-interactivity-interactive-target-background); 
+}
+
+/* Hotspot and selected hotspot */
+a.hotspot, a.hotspot.selected {
+  background: none;
+}
+
+/* Information for a hotspot */
+.hsinfo {
+  /*padding:1%;*/
+}
+
+/* Interactivity: Hotspot image */
+.x_hotspotImage_page #infoHolder {
+  background: none;
+}
+
+/* Interactivity: Inventory */
+.x_inventory_page #buttonHolder {
+  margin-top: 1em;
+}
+
+/* Interactivity: Matching texts */
+.x_textMatch_page #dragDropHolder {
+  background: var(--theme-interactivity-matching-text-holder-background);
+  padding: 10px;
+  border-radius: 0;
+}
+
+/* Interactivity: Matching texts */
+.x_textMatch_page .label.panel {
+  background: var(--theme-interactivity-matching-text-label-background); 
+  border: 2px solid var(--theme-interactivity-matching-text-label-border); 
+}
+
+/* Interactivity: Model answer */
+.x_modelAnswer_page #answer {
+  overflow: auto;
+}
+
+/* General input fields in page content */
+.x_opinion_page #pageContents input {
+  padding-left: 0;
+}
+
+/* Interactivity: Opinion */
+.x_opinion_page .labelHolder table tr {
+  background: none;
+}
+
+/* General question panel */
+.qPanel {
+  overflow-x: hidden;
+}
+
+/* Interactivity: Opinion for slider label */
+.sliderHolder .labelHolder a p {
+  color: var(--theme-opinion-slider-label-text);
+}
+
+/* Games: Word search */
+.x_wordsearch_page #puzzle {
+  border-radius: 0;
+  border: 0;
+  background: var(--theme-game-word-search-background);
+}
+
+/* Games: Memory */
+.x_memory_page #cardTopHolder .card.focus {
+  border-width: 2px;
+}
+
+/* Games: Memory */
+.x_memory_page #cardTopHolder .card {
+  background-image: url("card_back.svg") !important;
+}
+
+/* Games: Memory */
+.x_memory_page #pageContents .card {
+  border-radius: 0;
+  border: 2px solid var(--theme-game-memory-border);
+  -webkit-box-shadow: 0 10px 6px -6px var(--theme-game-memory-border);
+  -moz-box-shadow: 0 10px 6px -6px var(--theme-game-memory-border);
+  box-shadow: 0 10px 6px -6px var(--theme-game-memory-border);
+}
+
+/* Games: Memory */
+.x_memory_page #cardTopHolder .card {
+  border: 2px solid var(--theme-game-memory-border);
+}
+
+/* Games: Crossword */
+.x_crossword_page #attempt, .x_crossword_page #attempt h3 {
+  padding-top: 1em;
+}
+
+/* Games: Crossword */
+.x_crossword_page #attempt p:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+/* Games: Hangman */
+.x_hangman_page #clue .dash {
+  border-bottom-width: 2px;
+}
+
+/* Links / Feeds: QR Code */
+div#shorturltodisplay a {
+  color: var(--theme-link-feed-qr-code-link-text); 
+}
+
+/* RSS Feed / RSS download results */
+.x_rss_page #resultsHolder div,
+.x_rssdownload_page #resultsHolder > div {
+  width: 99.2%;
+}
+
+/* RSS Feed / RSS download results */
+.x_rss_page #resultsHolder .s,
+.x_rssdownload_page #resultsHolder > div {
+  background-color: var(--theme-link-feed-rss-feed-results-holder-background); 
+  padding-left: 0.5em;
+}
+
+/* RSS Feed / RSS download results */
+.x_rss_page #resultsHolder div p {
+  color: var(--theme-link-feed-rss-feed-results-holder-text); 
+}
+
+/* RSS Feed / RSS download results */
+.x_rss_page #resultsHolder .shadedDiv,
+.x_rssdownload_page #resultsHolder .shadedDiv {
+  background-color: var(--theme-link-feed-rss-feed-results-holder-background) !important; 
+  margin-bottom: 0.5em;
+  margin-top: 0.5em;
+}
+
+/* Delete button for Audio recorder */
+.x_audioRecord_page .deleteClipBtn {
+  color: var(--theme-interactivity-audio-recorder-delete-button-color); 
+}
+
+@media (min-width: 768px) {
+/* CSS rule for this Xerte interface element */
+  .tick, img.result {
+    width: 2.5vmin;
+  }
+}
+
+/* Footer / navigation bar at the bottom of the learning object */
+#x_footerBlock {
+  font-size: 1em;
+  color: var(--theme-footer-text);
+  background-image: none;
+  background: var(--theme-footer-background); 
+  box-shadow: none;
+}
+
+/* Footer / navigation bar at the bottom of the learning object */
+body:not(.sb_right):not(.sb_left) #x_footerBlock {
+  width: 100%;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+/* Footer background layer */
+#x_footerBg {
+  background-image: none;
+}
+
+/* Page counter in the footer */
+#x_pageNo {
+  background: none;
+}
+
+/* Filled portion of the progress bar */
+.pbBar {
+  background-color: var(--theme-progress-complete); 
+}
+
+/* these buttons will use font awesome icons instead of pngs */
+/* Help icon */
+.ui-button .ui-icon.x_help {
+  background-image: none;
+}
+
+/* Information icon */
+.ui-button .ui-icon.x_info {
+  background-image: none;
+}
+
+/* Home/menu icon */
+.ui-button .ui-icon.x_home {
+  background-image: none;
+}
+
+/* Glossary icon */
+.ui-button .ui-icon.x_glossary {
+  background-image: none;
+}
+
+/* Maximize icon */
+.ui-button .ui-icon.x_maximise {
+  background-image: none;
+}
+
+/* Minimize icon */
+.ui-button .ui-icon.x_minimise {
+  background-image: none;
+}
+
+/* Media icon */
+.ui-button .ui-icon.x_media {
+  background-image: none;
+}
+
+/* Next page icon */
+.ui-button .ui-icon.x_next {
+  background-image: none;
+}
+
+/* Previous page icon */
+.ui-button .ui-icon.x_prev {
+  background-image: none;
+}
+
+/* Previous history icon */
+.ui-button .ui-icon.x_prev_hist {
+  background-image: none;
+}
+
+/* Color/accessibility icon */
+.ui-button .ui-icon.x_colourChanger {
+  background-image: none;
+}
+
+/* Learning object introduction icon */
+.ui-button .ui-icon.x_projectIntro {
+  background-image: none;
+}
+
+/* Save session icon */
+.ui-button .ui-icon.x_saveSession {
+  background-image: none;
+}
+
+/* Next button in the footer */
+#x_nextBtn:not(.customIconBtn) .ui-icon:before {
+  content: "\f138";
+}
+
+/* Previous button in the footer */
+#x_prevBtn:not(.customIconBtn) .ui-icon:before {
+  content: "\f137";
+}
+
+/* Enlarge/reduce button in the footer */
+#x_cssBtn:not(.customIconBtn) .ui-icon:before {
+  content: "\f066";
+}
+
+/* Accessibility/color toggle button in the footer */
+#x_colourChangerBtn:not(.customIconBtn) .ui-icon:before {
+  content: "\f042";
+}
+
+/* Media button in the footer */
+#x_mediaBtn:not(.customIconBtn) .ui-icon:before {
+  content: "\f16a";
+}
+
+/* Glossary button in the footer */
+#x_glossaryBtn:not(.customIconBtn) .ui-icon:before {
+  content: "\f02d";
+}
+
+/* Help button in the footer */
+#x_helpBtn:not(.customIconBtn) .ui-icon:before {
+  content: "\f128";
+}
+
+/* Introduction/information button in the footer */
+#x_introBtn:not(.customIconBtn) .ui-icon:before {
+  content: "\f129";
+}
+
+/* Table of contents/menu or home button in the footer */
+#x_menuBtn:not(.x_home):not(.customIconBtn) .ui-icon:before {
+  content: "\f0c9";
+}
+
+/* Table of contents/menu or home button in the footer */
+#x_menuBtn.x_home:not(.customIconBtn) .ui-icon:before {
+  content: "\f015";
+}
+
+/* Save session button in the footer */
+#x_saveSessionBtn:not(.customIconBtn) .ui-icon:before {
+  content: "\f0c7";
+}
+
+/* Footer / navigation bar at the bottom of the learning object */
+#x_footerBlock button {
+  color: var(--theme-ui-button-background);
+}
+
+/* Footer / navigation bar at the bottom of the learning object on hover/focus */
+#x_footerBlock button.ui-state-hover {
+  color: var(--theme-ui-button-hover-background); 
+}
+
+/* Footer / navigation bar at the bottom of the learning object on hover/focus */
+#x_footerBlock button.ui-state-focus {
+  color: var(--theme-ui-button-hover-background); 
+}
+
+/* Footer / navigation bar at the bottom of the learning object in the active state */
+#x_footerBlock button.ui-state-active {
+  color: var(--theme-ui-button-active-state-color); 
+}
+
+/* Footer / navigation bar at the bottom of the learning object */
+#x_footerBlock button {
+  font-family: var( --theme-secondary-font-family);
+  font-weight: 900;
+  font-size: 1.9em;
+  width: 1.5em;
+  padding-right: 0;
+  margin-left: 5px;
+}
+
+/* Footer / navigation bar at the bottom of the learning object */
+#x_footerBlock button span.ui-button-text {
+  display: none;
+}
+
+/* Footer / navigation bar at the bottom of the learning object */
+#x_footerBlock .x_floatLeft button, #x_footerBlock .x_floatRight button {
+  padding: 0;
+}
+
+/*****footer tools chevron*****/
+/* Chevron for additional footer tools */
+#x_footerChevron {
+  color:  var(--theme-footer-chevron-text);/* CHECKEN - Deze regelt werkt alleen met !important  */
+}
+
+/* Chevron for additional footer tools on hover/focus */
+#x_footerChevron:hover, #x_footerChevron:focus {
+  color:  var(--theme-ui-button-hover-background); 
+}
+
+/*****TOC****/
+/* General dialog / table of contents window */
+.ui-dialog.ui-widget {
+  padding: 0;
+  border: 1px solid var(--theme-dialog-border); 
+  border-radius: 0;
+}
+
+/* Header of general dialogs */
+.ui-dialog .ui-widget-header {
+  border: 1px solid var(--theme-dialog-border); 
+  background: var(--theme-dialog-header-background); 
+  color: var(--theme-dialog-header-text); 
+  font-weight: bold;
+  border-radius: 0;
+}
+
+/* Close button of general dialogs */
+.ui-dialog .ui-dialog-titlebar button.ui-widget {
+  background: var(--theme-dialog-close-background);
+  border: 0; 
+  color: var(--theme-dialog-close-text); 
+}
+
+/* Close button of general dialogs on hover/focus in the active state */
+.ui-dialog .ui-dialog-titlebar button.ui-widget:hover, .ui-dialog .ui-dialog-titlebar button.ui-widget:focus, .ui-dialog .ui-dialog-titlebar button.ui-widget:active {
+  color: var(--theme-dialog-close-hover-text); 
+  border: 0; 
+  padding: 0;
+}
+
+/* Content of general dialogs */
+.ui-dialog .ui-dialog-content {
+  padding: 0.5em;
+}
+
+/* Page items in the table of contents */
+#menuItems .menuItem {
+  background: var( --theme-dialog-menu-item-background);
+  border: 2px solid var( --theme-dialog-menu-item-border);
+}
+
+/* Page items in the table of contents */
+#menuItems .menuItem, #menuItems .chapterItem {
+  color: var( --theme-dialog-menu-item-text); 
+  border-radius: 0;
+}
+
+/* Page items in the table of contents on hover/focus in the active state */
+#menuItems .menuItem:hover, #menuItems .menuItem:focus, #menuItems .menuItem:active,
+#menuItems .chapterItem:hover, #menuItems .chapterItem:focus, #menuItems .chapterItem:active {
+  background: var( --theme-dialog-menu-item-hover-background); 
+  color: var( --theme-dialog-menu-item-hover-text); 
+  border-color: var( --theme-dialog-menu-item-hover-border); 
+}
+
+/* Current page in the table of contents */
+#menuItems .menuItem.current {
+  border: 2px solid var( --theme-dialog-menu-item-current-border); 
+}
+
+/* Page content within a chapter in the table of contents */
+#menuItems .chapterHolder .chapterPageHolder {
+  border-radius: 0;
+  padding: 0;
+}
+
+/* Chapter item in the table of contents CHEKCEN - Geen chapter item zichtbaar in de table of contents */
+#menuItems .chapterHolder .chapterItem a {
+  background: var(--theme-dialog-menu-chapter-link-background);
+  border-color: var(--theme-dialog-menu-chapter-link-border-color);
+  color: var(--theme-dialog-menu-chapter-link-text);
+}
+
+/* Chapter item in the table of contents in the active state CHEKCEN - Geen chapter item zichtbaar in de table of contents */
+#menuItems .chapterHolder .chapterItem.ui-state-active {
+  background:  var(--theme-dialog-menu-chapter-active-background); 
+  border-color: var(--theme-dialog-menu-chapter-active-border-color);
+}
+
+/* Page content within a chapter in the table of contents */
+#menuItems .chapterHolder .chapterPageHolder.ui-accordion-content-active {
+  padding-top: 5px;
+}
+
+/* Glossary table */
+table.glossary tr td:first-child {
+  border-right-color: var(--theme-glossary-tr-border);
+}
+
+/* Glossary table */
+table.glossary tr.shaded {
+  background: var(--theme-glossary-td-shaded-background); 
+}
+
+/* GLOSSARY */
+#x_pageDiv span.x_glossary {
+	font-weight:		bold;
+	text-decoration:	none;
+	color:				var(--theme-glossary-text)  ;
+	border-bottom:		1px dotted;
+}
+
+#x_pageDiv span.x_glossary:link, #x_pageDiv span.x_glossary:visited, #x_pageDiv span.x_glossary:hover, #x_pageDiv span.x_glossary:active {
+	color: var(--theme-glossary-hover-background);
+}
+
+#x_glossaryHover {
+	position: fixed;
+	display:			none;
+	max-width:			200px;
+}
+
+.x_tooltip {
+	position:			absolute;
+	border:				1px solid var(--theme-glossary-tooltip-border);
+	background-color:	var(--theme-glossary-tooltip-background);
+	border-radius:		4px;
+	padding:			2px 5px;
+	color:				var(--theme-glossary-tooltip-text);
+}
+
+/* Sidebar / side navigation bar */
+#x_sideBar {
+  background-color: var(--theme-sidebar-background); 
+  color: var(--theme-sidebar-text); /* CHECKEN - Kleur veranderd niet wanneer je het aanpast*/
+}
+
+/* Button to open/close the sidebar */
+#x_sideBarToggleBtn {
+  background-color: var(--theme-sidebar-toggle-button-background); 
+  color: var( --theme-sidebar-toggle-button-text);
+}
+
+/* Button to open/close the sidebar on hover/focus in the active state */
+#x_sideBarToggleBtn:hover, #x_sideBarToggleBtn:focus, #x_sideBarToggleBtn:active {
+  background-color: var(--theme-sidebar-toggle-button-hover-background); 
+  color: var(--theme-sidebar-toggle-button-hover-text); 
+}
+
+/* Function/navigation buttons in the sidebar */
+#x_sideBarBtnHolder button {
+  color: var(--theme-sidebar-holder-button-text); /* CHEKCEN - Werkt alleen met !important */
+}
+
+/* Function/navigation buttons in the sidebar on hover/focus in the active state */
+#x_sideBar.sideBarSmall #x_sideBarBtnHolder button:hover, #x_sideBar.sideBarSmall #x_sideBarBtnHolder button:focus, #x_sideBar.sideBarSmall #x_sideBarBtnHolder button:active {
+  color: var(--theme-sidebar-holder-button-hover-text); 
+  background: var(--theme-sidebar-holder-button-hover-background); 
+}
+
+/* Function/navigation buttons in the sidebar */
+#x_sideBar.sideBarLarge #x_sideBarBtnHolder button span.ui-icon {
+  background: none;
+  border: 2px solid var(--theme-sidebar-large-button-icon-border-color); /* CHECKEN -  Kleur veranderd niet wanneer ik het verander */
+}
+
+/* Function/navigation buttons in the sidebar on hover/focus in the active state */
+#x_sideBar.sideBarLarge #x_sideBarBtnHolder button:hover span.ui-icon, #x_sideBar.sideBarLarge #x_sideBarBtnHolder button:focus span.ui-icon, #x_sideBar.sideBarLarge #x_sideBarBtnHolder button:active span.ui-icon {
+  background: var(--theme-sidebar-large-button-icon-hover-background); /* CHECKEN - Kleur veranderd niet wanneer ik het verander */
+  color: var(--theme-sidebar-large-button-icon-hover-text); /* CHECKEN - Kleur veranderd niet wanneer ik het verander */
+  border: 2px solid var(--theme-sidebar-large-button-icon-hover-border-color); /* CHECKEN - Kleur veranderd niet wanneer ik het verander */
+}
+
+/* Page timer */
+#x_pageTimer {
+  background: var(--theme-timer-background); 
+  padding: 0.5em;
+}
+
+
+/* Progress bar container/background */
+.pbContainer {
+  background-color: var(--theme-footer-progress-bar-background); 
+}
+
+/* Filled portion of the progress bar */
+.pbBar {
+  background-color: var( --theme-progress-bar-complete); 
+}
+
+@media only screen and (max-width: 600px) {
+/* CSS rule for this Xerte interface element */
+  #x_footerProgress {
+    display: block;
+  }
+/* Page counter in the footer */
+  #x_pageNo {
+    vertical-align: top;
+    text-align: center;
+    display: inline-block;
+    padding: 12px 5px 0 5px;
+    margin-right: -5px;
+    height: 30px;
+    width: auto;
+    z-index: 100;
+    font-size: 12px;
+  }
+/* Footer / navigation bar at the bottom of the learning object */
+  #x_footerBlock button {
+    font-size: 1.4rem;
+    margin-left: 5px;
+  }
+/* Footer / navigation bar at the bottom of the learning object */
+  #x_footerBlock .x_floatLeft button.customIconBtn, #x_footerBlock .x_floatRight button.customIconBtn {
+    font-size: 1.4rem;
+    width: 1em;
+    margin-left: 5px;
+  }
+/* Progress bar container/background */
+  .pbContainer {
+    display: block;
+    margin-top: 1.2em;
+  }
+/* CSS rule for this Xerte interface element */
+  .pbTxt {
+    display: block;
+    text-align: center;
+  }
+}
+@media only screen and (max-width: 320px) {
+/* CSS rule for this Xerte interface element */
+  #x_footerProgress {
+    display: block;
+  }
+/* Page counter in the footer */
+  #x_pageNo {
+    vertical-align: top;
+    text-align: center;
+    display: inline-block;
+    padding-top: 12px;
+    padding-right: 5px;
+    padding-bottom: 0px;
+    padding-left: 5px;
+    margin-right: -5px;
+    height: 30px;
+    width: auto;
+    z-index: 100;
+    font-size: 12px;
+  }
+/* Footer / navigation bar at the bottom of the learning object */
+  #x_footerBlock button {
+    font-size: 1.3em;
+    width: 1.1em;
+    margin-left: 5px;
+  }
+/* Progress bar container/background */
+  .pbContainer {
+    margin-top: 1.2em;
+  }
+/* CSS rule for this Xerte interface element */
+  .pbTxt {
+    text-align: center;
+  }
+}
+/* CSS rule for this Xerte interface element */
+#x_pageHolder {
+  /*.label.panel.ui-draggable{
+
+    transform: scale(1);
+    transition: transform 0.5s ease-out 0s,box-shadow 0.5s ease-out 0s;
+    &.ui-draggable-dragging{
+
+      transform: scale(1.25);
+      box-shadow: 2px 4px 1px #888888;
+    }
+  }*/
+  /*#feedback {
+    animation: fadePop 0.25s linear;
+  }*/
+  /*#infoHolder p {
+    animation: fadePop 0.25s linear;
+  }*/
+}
+@keyframes fadePop {
+  0% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/*start here and set the default values for all the variables*/
+/*You should not edit the editorstyles.css file directly or change values directly unless you wish to override something*/
+/* Editor/content style Panel 1 */
+.panel1 {
+  border-radius: 0;
+  display: table;
+  padding: 10px;
+  font-style: normal;
+  background-color:  var(--theme-panel-1-background);
+  color: var(--theme-panel-1-text); /* --theme-header-text / component-text */
+}
+
+/* Links within Editor/content style Panel 1 */
+.panel1 a {
+  color: var(--theme-panel-1-link-text) !important;
+}
+
+/* Editor/content style Panel 2 */
+.panel2 {
+  border-radius: 0;
+  display: table;
+  padding: 10px;
+  font-style: normal;
+  background-color: var(--theme-panel-2-background);
+  color: var(--theme-panel-2-text); /* --theme-header-text / component-text */
+}
+
+/* Links within Editor/content style Panel 2 */
+.panel2 a {
+  color: var(--theme-panel-2-link-text) !important;
+}
+
+/* Editor/content style Panel 3 */
+.panel3 {
+  border-radius: 0;
+  display: table;
+  padding: 10px;
+  font-style: normal;
+  background-color: var(--theme-panel-3-background);
+  color: var(--theme-panel-3-text); /* --theme-header-text / component-text */
+}
+
+/* Links within Editor/content style Panel 3 */
+.panel3 a {
+  color: var(--theme-panel-3-link-text) !important;
+}
+
+/* Editor/content style Panel 4 */
+.panel4 {
+  border-radius: 0;
+  display: table;
+  padding: 10px;
+  font-style: normal;
+  background-color: var(--theme-panel-4-background); 
+  color: var(--theme-panel-4-text); 
+}
+
+/* Links within Editor/content style Panel 4 */
+.panel4 a {
+  color: var(--theme-panel-4-link-text) !important;
+}
+
+/* Editor/content style Panel 5 */
+.panel5 {
+  border-radius: 0;
+  display: table;
+  padding: 10px;
+  font-style: normal;
+  background-color: var(--theme-panel-5-background); /* --theme-primary / --theme-text (depending on the component) */
+  color: var(--theme-panel-5-text); /* --theme-header-text / component-text */
+  display: table;
+}
+
+/* Links within Editor/content style Panel 5 */
+.panel5 a {
+  color: var(--theme-panel-5-link-text) !important;
+}
+
+/* Editor/content style Panel 6 */
+.panel6 {
+  border-radius: 0;
+  display: table;
+  padding: 10px;
+  font-style: normal;
+  background-color: var(--theme-panel-6-background);
+  color: var(--theme-panel-6-text); /* --theme-header-text / component-text */
+}
+
+/* Links within Editor/content style Panel 6 */
+.panel6 a {
+  color: var(--theme-panel-6-link-text) !important;
+}
+
+/* Editor/content style Highlight 1 */
+.highlight1 {
+  font-family: var(--theme-font-family);
+  background: var(--theme-highlight-1-background); /* --theme-background */
+  display: table;
+  font-weight: normal;
+  margin-bottom: 7px;
+  margin-top: 5px;
+  padding: 10px;
+  border-left: 5px solid;
+  -webkit-box-shadow: 0 1px 3px var(--theme-highlight-1-box-shadow-color-1), 0 1px 2px var(--theme-highlight-1-box-shadow-color-2);
+  box-shadow: 0 1px 3px var(--theme-highlight-1-box-shadow-color-1), 0 1px 2px var(--theme-highlight-1-box-shadow-color-2);
+  border-color: var(--theme-highlight-2-border-color); 
+}
+
+/* Editor/content style Highlight 2 */
+.highlight2 {
+  font-family:var(--theme-font-family);
+  background: var(--theme-highlight-2-background); /* --theme-background */
+  display: table;
+  font-weight: normal;
+  margin-bottom: 7px;
+  margin-top: 5px;
+  padding: 10px;
+  border-left: 5px solid;
+  -webkit-box-shadow: 0 1px 3px var(--theme-highlight-2-box-shadow-color-1), 0 1px 2px var(--theme-highlight-2-box-shadow-color-2);
+  box-shadow: 0 1px 3px var(--theme-highlight-2-box-shadow-color-1), 0 1px 2px var(--theme-highlight-2-box-shadow-color-2);
+  border-color: var(--theme-highlight-2-border-color);
+}
+
+/* Editor/content style Highlight 3 */
+.highlight3 {
+  font-family: var(--theme-font-family);
+  background: var(--theme-highlight-3-background); /* --theme-background */
+  display: table;
+  font-weight: normal;
+  margin-bottom: 7px;
+  margin-top: 5px;
+  padding: 10px;
+  border-left: 5px solid;
+  -webkit-box-shadow: 0 1px 3px var(--theme-highlight-3-box-shadow-color-1), 0 1px 2px var(--theme-highlight-3-box-shadow-color-2);
+  box-shadow: 0 1px 3px var(--theme-highlight-3-box-shadow-color-1), 0 1px 2px var(--theme-highlight-3-box-shadow-color-2);
+  border-color: var(--theme-highlight-3-border-color);
+}
+
+/* Editor/content style Highlight 4 */
+.highlight4 {
+  font-family: var(--theme-font-family);
+  background: var(--theme-highlight-4-background); /* --theme-background */
+  display: table;
+  font-weight: normal;
+  margin-bottom: 7px;
+  margin-top: 5px;
+  padding: 10px;
+  border-left: 5px solid;
+  -webkit-box-shadow: 0 1px 3px var(--theme-highlight-4-box-shadow-color-1), 0 1px 2px var(--theme-highlight-4-box-shadow-color-2);
+  box-shadow: 0 1px 3px var(--theme-highlight-4-box-shadow-color-1), 0 1px 2px var(--theme-highlight-4-box-shadow-color-2);
+  color: #000000; 
+  border-color: var(--theme-highlight-4-border-color); 
+}
+
+/* Editor/content style Highlight 5 */
+.highlight5 {
+  font-family: var(--theme-font-family);
+  background: var(--theme-highlight-5-background); /* --theme-background */
+  display: table;
+  font-weight: normal;
+  margin-bottom: 7px;
+  margin-top: 5px;
+  padding: 10px;
+  border-left: 5px solid;
+  -webkit-box-shadow: 0 1px 3px var(--theme-highlight-5-box-shadow-color-1), 0 1px 2px var(--theme-highlight-5-box-shadow-color-2);
+  box-shadow: 0 1px 3px var(--theme-highlight-5-box-shadow-color-1), 0 1px 2px var(--theme-highlight-5-box-shadow-color-2);
+  border-color: var(--theme-highlight-5-border-color);
+}
+
+/* Editor/content style Highlight 6 */
+.highlight6 {
+  font-family:var(--theme-font-family);
+  background: var(--theme-highlight-6-background); /* --theme-background */
+  display: table;
+  font-weight: normal;
+  margin-bottom: 7px;
+  margin-top: 5px;
+  padding: 10px;
+  border-left: 5px solid;
+  -webkit-box-shadow: 0 1px 3px var(--theme-highlight-6-box-shadow-color-1), 0 1px 2px var(--theme-highlight-6-box-shadow-color-2);
+  box-shadow: 0 1px 3px var(--theme-highlight-6-box-shadow-color-1), 0 1px 2px var(--theme-highlight-6-box-shadow-color-2);
+  border-color: var(--theme-highlight-6-border-color);
+}
+
+/* General blockquote/quotation style */
+blockquote {
+  font: 400 14px/24px var(--theme-font-family);
+  border-left: 10px solid;
+  margin: 1.5em 10px;
+  padding: 0.5em 10px;
+  quotes: "“" "”";
+  background: var(--theme-blockquote-background);
+  border-color: var(--theme-blockquote-border-color);
+}
+
+/* Opening quotation mark of a blockquote */
+blockquote:before {
+  content: open-quote;
+  font-size: 4rem;
+  line-height: 0.1em;
+  margin-right: 0.25em;
+  vertical-align: -0.4em;
+  color: var(--theme-blockquote-opening-quote-text);
+}
+
+/* Text inside a blockquote */
+blockquote p {
+  display: inline;
+}
+
+/* Closing quotation mark of a blockquote */
+blockquote:after {
+  content: close-quote;
+  font-size: 4rem;
+  line-height: 0.1em;
+  margin-left: 0.1em;
+  vertical-align: -0.6em;
+  color: var(--theme-blockquote-closing-quote-text); 
+}
+
+/* Blockquote variant 1 */
+.bq1 {
+  border-color: var(--theme-blockquote-1-border-color);
+}
+
+/* Blockquote variant 1 opening/closing quotation mark */
+.bq1:after {
+  content: close-quote;
+  font-size: 4rem;
+  line-height: 0.1em;
+  margin-left: 0.1em;
+  vertical-align: -0.6em;
+  color: var(--theme-blockquote-1-closing-quote-text);
+}
+
+/* Blockquote variant 1 opening/closing quotation mark */
+.bq1:before {
+  content: open-quote;
+  font-size: 4rem;
+  line-height: 0.1em;
+  margin-right: 0.25em;
+  vertical-align: -0.4em;
+  color: var(--theme-blockquote-1-opening-quote-text);
+}
+
+/* Blockquote variant 2 */
+.bq2 {
+  border-color: var(--theme-blockquote-2-border-color);
+}
+
+/* Blockquote variant 2 opening/closing quotation mark */
+.bq2:after {
+  content: close-quote;
+  font-size: 4rem;
+  line-height: 0.1em;
+  margin-left: 0.1em;
+  vertical-align: -0.6em;
+  color: var(--theme-blockquote-2-closing-quote-text);
+}
+
+/* Blockquote variant 2 opening/closing quotation mark */
+.bq2:before {
+  content: open-quote;
+  font-size: 4rem;
+  line-height: 0.1em;
+  margin-right: 0.25em;
+  vertical-align: -0.4em;
+  color: var(--theme-blockquote-2-opening-quote-text);
+}
+
+/* Blockquote variant 3 */
+.bq3 {
+  border-color:  var(--theme-blockquote-3-border-color);
+}
+
+/* Blockquote variant 3 opening/closing quotation mark */
+.bq3:after {
+  content: close-quote;
+  font-size: 4rem;
+  line-height: 0.1em;
+  margin-left: 0.1em;
+  vertical-align: -0.6em;
+  color: var(--theme-blockquote-3-closing-quote-text); /* --theme-link */
+}
+
+/* Blockquote variant 3 opening/closing quotation mark */
+.bq3:before {
+  content: open-quote;
+  font-size: 4rem;
+  line-height: 0.1em;
+  margin-right: 0.25em;
+  vertical-align: -0.4em;
+  color: var(--theme-blockquote-3-opening-quote-text); /* --theme-link */
+}
+
+/* Blockquote variant 4 */
+.bq4 {
+  border-color: var(--theme-blockquote-4-border-color);
+}
+
+/* Blockquote variant 4 opening/closing quotation mark */
+.bq4:after {
+  content: close-quote;
+  font-size: 4rem;
+  line-height: 0.1em;
+  margin-left: 0.1em;
+  vertical-align: -0.6em;
+  color: var(--theme-blockquote-4-closing-quote-text);
+}
+
+/* Blockquote variant 4 opening/closing quotation mark */
+.bq4:before {
+  content: open-quote;
+  font-size: 4rem;
+  line-height: 0.1em;
+  margin-right: 0.25em;
+  vertical-align: -0.4em;
+  color: var(--theme-blockquote-4-opening-quote-text);
+}
+
+/* Blockquote variant 5 */
+.bq5 {
+  border-color: var(--theme-blockquote-5-border-color);
+}
+
+/* Blockquote variant 5 opening/closing quotation mark */
+.bq5:after {
+  content: close-quote;
+  font-size: 4rem;
+  line-height: 0.1em;
+  margin-left: 0.1em;
+  vertical-align: -0.6em;
+  color: var(--theme-blockquote-5-closing-quote-text);
+}
+
+/* Blockquote variant 5 opening/closing quotation mark */
+.bq5:before {
+  content: open-quote;
+  font-size: 4rem;
+  line-height: 0.1em;
+  margin-right: 0.25em;
+  vertical-align: -0.4em;
+  color: var(--theme-blockquote-5-opening-quote-text);
+}
+
+/* Blockquote variant 6 */
+.bq6 {
+  border-color: var(--theme-blockquote-6-border-color);
+}
+
+/* Blockquote variant 6 opening/closing quotation mark */
+.bq6:after {
+  content: close-quote;
+  font-size: 4rem;
+  line-height: 0.1em;
+  margin-left: 0.1em;
+  vertical-align: -0.6em;
+  color: var(--theme-blockquote-6-closing-quote-text);
+}
+
+/* Blockquote variant 6 opening/closing quotation mark */
+.bq6:before {
+  content: open-quote;
+  font-size: 4rem;
+  line-height: 0.1em;
+  margin-right: 0.25em;
+  vertical-align: -0.4em;
+  color: var(--theme-blockquote-6-opening-quote-text);
+}
+
+/* Speech bubble variant 1 */
+.speech-bubble1 {
+  background: var(--theme-speech-bubble-1-background);
+  color: var(--theme-speech-bubble-1-text); 
+}
+
+/* Speech bubble variant 1 arrow */
+.speech-bubble1:after {
+  border-right-color: var(--theme-speech-bubble-1-arrow-border-right-color);
+}
+
+/* Speech bubble variant 2 */
+.speech-bubble2 {
+  background:  var(--theme-speech-bubble-2-background);
+  color: var(--theme-speech-bubble-2-text);
+}
+
+/* Speech bubble variant 2 arrow */
+.speech-bubble2:after {
+  border-left-color:  var(--theme-speech-bubble-2-arrow-border-left-color);
+}
+
+/* Speech bubble variant 3 */
+.speech-bubble3 {
+  background: var(--theme-speech-bubble-3-background); 
+  color: var(--theme-speech-bubble-3-text); /* --theme-header-text / component-text */
+}
+
+/* Speech bubble variant 3 arrow */
+.speech-bubble3:after {
+  border-right-color: var(--theme-speech-bubble-3-arrow-border-right-color);
+}
+
+/* Speech bubble variant 4 */
+.speech-bubble4 {
+  background:  var(--theme-speech-bubble-4-background); 
+  color: var(--theme-speech-bubble-4-text);/* --theme-text */
+}
+
+/* Speech bubble variant 4 arrow */
+.speech-bubble4:after {
+  border-left-color: var(--theme-speech-bubble-4-arrow-border-left-color);
+}
+
+/* Speech bubble variant 5 */
+.speech-bubble5 {
+  background: var(--theme-speech-bubble-5-background); 
+  color: var(--theme-speech-bubble-5-text); 
+}
+
+/* Speech bubble variant 5 arrow */
+.speech-bubble5:after {
+  border-top-color: var(--theme-speech-bubble-5-arrow-border-top-color); 
+}
+
+/* Speech bubble variant 6 */
+.speech-bubble6 {
+  background: var(--theme-speech-bubble-6-background);
+  color: var(--theme-speech-bubble-6-text); 
+}
+
+/* Speech bubble variant 6 arrow */
+.speech-bubble6:after {
+  font-family:var(--theme-font-family);
+  border-top-color: var(--theme-speech-bubble-6-arrow-border-top-color);
+}
+
+/* Speech bubble variant 1 links */
+.speech-bubble1 a, .speech-bubble2 a, .speech-bubble3 a, .speech-bubble5 a, .speech-bubble6 a {
+  color: var(--theme-speech-bubble-link-text) !important;
+  text-decoration: underline;
+}
+
+/* Speech bubble variant 4 links */
+.speech-bubble4 a {
+  color: var(--theme-speech-bubble-4-link-text) !important;
+  text-decoration: underline;
+}
+
+/* Highlighted text style from the editor */
+.marker {
+  font-family: var(--theme-font-family);
+  background-color: var(--theme-marker-background);
+  color: var(--theme-marker-text); 
+  border-radius: 0;
+  display: table;
+  padding: 10px;
+}
+
+/* Variable/code-like text style */
+var {
+  font-family: var(--theme-font-family);
+  background-color: var(--theme-code-variable-background);
+  color: var(--theme-code-variable-text); 
+  display: table;
+  border-radius: 0;
+  font-style: normal;
+  padding: 10px;
+}
+
+/* Keyboard text style */
+kbd {
+  font-family: var(--theme-font-family);
+  background-color: var(--theme-code-keyboard-background); 
+  color: var(--theme-code-keyboard-text);  /* --theme-text */
+  display: table;
+  border-radius: 0;
+  font-style: normal;
+  padding: 10px;
+}
+
+/* Sample output/code output style */
+samp {
+  font-family: var(--theme-font-family);
+  background-color: var(--theme-code-sample-background);
+  color:  var(--theme-code-sample-text); 
+  display: table;
+  border-radius: 0;
+  font-style: normal;
+  padding: 10px;
+}
+
+/* Inline quotation */
+q {
+  border-bottom: 1px solid var(--theme-inline-quote-border-bottom-color);
+  border-top: 1px solid var(--theme-inline-quote-border-top-color);
+  color: var(--theme-inline-quote-text);
+  display: block;
+  padding: 10px;
+}
+
+/* Source reference/citation */
+cite {
+  font-family: var(--theme-font-family);
+  font-size: 14px;
+  font-style: normal;
+  padding: 10px;
+}
+
+/* Monospace/teletype text style */
+tt {
+  font-family: var(--theme-font-family);
+  background-color: var(--theme-code-teletype-background);
+  color: var(--theme-code-teletype-text); /* --theme-header-text / component-text */
+  display: table;
+  border-radius: 0;
+  font-style: normal;
+  padding: 10px;
+}
+
+/* CSS rule for this Xerte interface element */
+tt a, kbd a, samp a, code a, .marker a, var a {
+  color: var(--theme-code-link-text) !important;
+  text-decoration: underline;
+}
+
+/* General scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+/* Scrollbar background track */
+::-webkit-scrollbar-track {
+  background: var(--theme-webkit-scrollbar-track-background);
+  -webkit-box-shadow: var(--theme-webkit-scrollbar-track-box-shadow);
+  -webkit-border-radius: 10px;
+  border-radius: 10px;
+}
+
+/*scrollbar thumb*/
+::-webkit-scrollbar-thumb {
+  -webkit-border-radius: 10px;
+  border-radius: 10px;
+  background: var(--theme-webkit-scrollbar-thumb-background);
+  -webkit-box-shadow: var(--theme-webkit-scrollbar-thumb-box-shadow);
+}
+
+::-webkit-scrollbar-thumb:window-inactive {
+  background: var(--theme-webkit-scrollbar-thumb-inactive); 
+}
+
+[type=range] {
+  -webkit-appearance: none;
+  margin: 12px 0;
+}
+[type=range]:focus {
+  outline: 0;
+}
+[type=range]:focus::-webkit-slider-thumb {
+  border-color: var(--theme-input-range-thumb-focus-border-color);
+}
+[type=range]:active::-webkit-slider-thumb {
+  border-color: var(--theme-input-range-thumb-active-border-color);
+}
+[type=range]:hover::-webkit-slider-thumb {
+  border-color: var(--theme-input-range-thumb-hover-border-color);
+}
+[type=range]::-webkit-slider-runnable-track {
+  cursor: pointer;
+  height: 8px;
+  transition: all 0.2s ease;
+   box-shadow: 1px 1px 1px var(--theme-input-range-track-box-shadow-color-1), 0 0 1px var(--theme-input-range-track-box-shadow-color-2);
+  background: var(--theme-input-range-track-background);
+  border-radius: 5px;
+}
+[type=range]::-webkit-slider-thumb {
+  box-shadow: 4px 4px 4px var(--theme-input-range-thumb-box-shadow-color-1), 0 0 4px var(--theme-input-range-thumb-box-shadow-color-2);
+  background: var(--theme-opinion-icon-background);
+  border: 2px solid var(--theme-opinion-icon-border);
+  border-radius: 12px;
+  cursor: pointer;
+  height: 24px;
+  width: 24px;
+  -webkit-appearance: none;
+  margin-top: -10px;
+}
+[type=range]::-moz-range-track {
+  cursor: pointer;
+  height: 8px;
+  transition: all 0.2s ease;
+  box-shadow: 1px 1px 1px var(--theme-input-range-track-box-shadow-color-1), 0 0 1px var(--theme-input-range-track-box-shadow-color-2);
+  background: var(--theme-input-range-track-background);
+  border: 2px solid var(--theme-input-range-track-border-color);
+  border-radius: 5px;
+}
+[type=range]::-moz-range-thumb {
+  box-shadow: 4px 4px 4px var(--theme-input-range-thumb-box-shadow-color-1), 0 0 4px var(--theme-input-range-thumb-box-shadow-color-2);
+  background: var(--theme-input-range-thumb-background);
+  border: 2px solid var(--theme-input-range-thumb-border-color);
+  border-radius: 12px;
+  cursor: pointer;
+  height: 24px;
+  width: 24px;
+}
+[type=range]::-ms-track {
+  cursor: pointer;
+  height: 8px;
+  transition: all 0.2s ease;
+  background: var(--theme-input-range-legacy-track-background);
+  border-color: var(--theme-input-range-legacy-track-border-color); 
+  border-width: 12px 0;
+  color: var(--theme-input-range-legacy-track-text);
+}
+[type=range]::-ms-fill-lower {
+  box-shadow: 1px 1px 1px var(--theme-input-range-legacy-fill-lower-box-shadow-color-1), 0 0 1px var(--theme-input-range-legacy-fill-lower-box-shadow-color-2);
+  background: var(--theme-input-range-legacy-fill-lower-background); 
+  border: 2px solid var(--theme-input-range-legacy-fill-lower-border-color);
+  border-radius: 10px;
+}
+[type=range]::-ms-fill-upper {
+  box-shadow: 1px 1px 1px var(--theme-input-range-legacy-fill-upper-box-shadow-color-1), 0 0 1px var(--theme-input-range-legacy-fill-upper-box-shadow-color-2);
+  background: var(--theme-input-range-legacy-fill-upper-background);
+  border: 2px solid var(--theme-input-range-legacy-fill-upper-border-color);
+  border-radius: 10px;
+}
+[type=range]::-ms-thumb {
+  box-shadow: 4px 4px 4px var(--theme-input-range-legacy-thumb-box-shadow-color-1), 0 0 4px var(--theme-input-range-legacy-thumb-box-shadow-color-2);
+  background: var(--theme-input-range-legacy-thumb-background); 
+  border: 2px solid var(--theme-input-range-legacy-thumb-border-color); 
+  border-radius: 12px;
+  cursor: pointer;
+  height: 24px;
+  width: 24px;
+  margin-top: 0;
+}
+
+
+/* General jQuery UI-slider */
+.ui-slider {
+  cursor: pointer;
+  height: 8px;
+  transition: all 0.2s ease;
+  box-shadow: var(--theme-media-image-sequence-ui-slider-box-shadow);
+  background: var( --theme-media-image-sequence-ui-slider-background); 
+  border: 0;
+  border-radius: 5px;
+}
+
+/* jQuery UI slider handle */
+.ui-slider .ui-slider-handle,
+.x_imageSequence_page .sliderBar.ui-slider .ui-slider-handle {
+  border: 0;
+  box-shadow:  var(--theme-media-image-sequence-ui-slider-handle-box-shadow);
+  background: var(--theme-media-image-sequence-ui-slider-handle-background);
+  border:  var(--theme-media-image-sequence-ui-slider-handle-border); 
+  border-radius: 12px;
+  cursor: pointer;
+  height: 24px;
+  width: 24px;
+  height: 20px;
+  width: 20px;
+  margin-top: -4px;
+}
+
+/* jQuery UI slider handle */
+.ui-slider .ui-slider-handle:hover, .ui-slider .ui-slider-handle:focus, .ui-slider .ui-slider-handle:active {
+  border-color: var(--theme-media-image-sequence-ui-slider-handle-hover-border); 
+}
+
+/* Vertical jQuery UI-slider */
+.sliderBar.ui-slider-vertical {
+  width: 8px;
+  height: auto;
+}
+
+/* Important note: unlike some other Xerte themes this theme has been developed using sass and scss files */
+/*You should not edit the .css files directly or change values directly unless you wish to override something*/
+/*Use SASS and the file in the scss folder name _allvariables.scss to start any customisation*/
+/* General page/body of the theme */
+body {
+  background: var(--theme-body-background);
+  color: var(--theme-body-text);
+  font-family: var(--theme-font-family);
+}
+
+/* Content area of the CKEditor editor */
+.cke_editable {
+  background: var(--theme-editor-content-background);
+}
+
+/* General Xerte/jQuery UI button */
+.ui-button .ui-button-text {
+  font-family: var(--theme-font-family);
+}
+
+/*Note: these font-sizes will be ignored when responsive text is on*/
+/* General paragraph text */
+p {
+  font-size: 1.1em;
+}
+
+/* Heading level 1 */
+h1 {
+  font-size: 1em;
+  margin: 0;
+}
+
+/* Heading level 2 */
+h2 {
+  font-size: 1.2em;
+  margin: 5px 0 0 0;
+}
+
+/* Heading level 3 */
+h3 {
+  font-size: 1.2em;
+  margin: 0;
+}
+
+/* General links */
+a {
+  color: var(--theme-link); 
+}
+
+/* Visited general links */
+a:visited {
+  color: var(--theme-link-visited); 
+}
+
+/* General links on hover */
+a:hover {
+  color: var(--theme-link-hover); 
+}
+
+/* Main container of the Xerte learning object */
+#x_mainHolder {
+  background: var(--theme-background);
+  border: none !important; 
+}
+
+/* CSS rule for this Xerte interface element */
+body:not(.sb_right):not(.sb_left) #x_mainHolder {
+  border-radius: 0;
+}
+
+/* Main container of the Xerte learning object */
+#x_mainHolder {
+  margin: auto;
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+}
+
+/* Container of the current Xerte page */
+#x_pageDiv {
+  padding-top: 1%;
+  padding-left: 1%;
+  padding-right: 1%;
+  padding-bottom: 10px;
+}
+
+/* General information/content panel */
+#infoHolder {
+  /*border-radius:$mediumroundedcorners;
+  background: $lightgrey;*/
+}
+
+/* General panel style */
+.panel {
+  border-radius: 0;
+  background: var(--theme-panel-background); 
+  box-shadow: none;
+  border-color: var(--theme-panel-border); 
+}
+
+/* General tabs */
+.panel .panel.editorStyle,
+.ui-accordion-content .panel.editorStyle,
+.ui-tabs-panel .panel.editorStyle {
+  background: var(--theme-panel-nested-editor-background);
+  border-color: var(--theme-panel-nested-editor-border-color);
+}
+
+/* Panel forming an entire content section/page */
+.panelPage {
+  padding: 1%;
+}
+
+/* General images */
+img {  
+  border-radius: 0;
+}
+
+/* CHECKEN - Dit is de rand van de media transcript lezer. Accessible focus border */
+.focusBorder {
+  border-color: var(--theme-media-transcript-reader-border); 
+}
+
+/* Alternating/zebra table row */
+table tr.shaded {
+  background: var(--theme-table-tr-shaded-background); 
+}
+
+/* Full table with cell borders */
+table.full td {
+  border-color: var(--theme-table-full-grid-border-color);
+}
+
+/* Header/footer of a shaded table */
+table.full.shaded th,
+table.footer.shaded.full tbody tr:last-child td {
+  border-color: var(--theme-table-full-grid--shaded-th-tr-last-child-td-border-color); 
+}
+
+/* Simple table style */
+table.simple {
+  border-top-color: var(--theme-table-simple-border-top-color); 
+  border-bottom-color: var(--theme-table-simple-border-bottom-color); 
+}
+
+/* Horizontal table variant */
+table.horizontal tr {
+  border-bottom-color: var(--theme-table-horizontal-tr-border-bottom-color); 
+}
+
+/* Vertical table variant */
+table.vertical td {
+  border-right-color:  var(--theme-table-vertical-td-border-right-color); 
+}
+
+/* Header/footer of a shaded table */
+table.vertical.shaded th,
+table.footer.shaded.vertical tbody tr:last-child td {
+  border-right-color: var(--theme-table-vertical-shaded-th-tr-last-child-border-right-color); 
+}
+
+/* Table with an outer border only */
+table.outside {
+  border-color: var(--theme-table-outside-border-color); 
+}
+
+/* General table row */
+table tr {
+  background: var(--theme-table-tr-background); /* --theme-table-background */
+  color: var(--theme-table-tr-text); 
+}
+
+/* Header/footer of a shaded table */
+table.header.shaded thead tr:first-child,
+table.header.shaded tr.header,
+table.header.shaded :not(tbody) > tr:first-child,
+table.footer.shaded tbody tr:last-child {
+  background: var(--theme-table-header-footer-background);
+  color: var(--theme-table-header-footer-text); 
+}
+
+/* Header column of a shaded table */
+table.headerCol.shaded td.header {
+  background-color: inherit;
+}
+
+#sceneLinkHolder {
+		position: absolute;
+		background: var(--theme-media-image-360-button-scene-link-holder-background);
+	}
+
+button.pannellumBtn.sceneMenu .sceneLink {
+		display: block;
+		width: 100%;
+		text-align: left;
+		background-color: var(--theme-media-image-360-button-scene-link-background);
+		border: none;
+		box-sizing: border-box;
+		padding: 4px 6px;
+		cursor: pointer;
+		outline: none;
+	}
+	
+	button.pannellumBtn.sceneMenu .sceneLink:not(:last-of-type) {
+		border-bottom: 1px solid var(--theme-media-image-360-button-scene-link-hover-border-bottom);
+	}
+	
+	button.pannellumBtn.sceneMenu .sceneLink.current {
+		background-color: var(--theme-media-image-360-button-scene-link-current-background);
+		color: var(--theme-media-image-360-button-scene-link-current-text);
+	}
+	
+	button.pannellumBtn.sceneMenu .sceneLink:hover, button.pannellumBtn.sceneMenu .sceneLink:focus {
+		background-color: var(--theme-media-image-360-button-scene-link-hover-background);
+	}
+	
+	button.pannellumBtn.sceneMenu .sceneLink.current:hover, button.pannellumBtn.sceneMenu .sceneLink.current:focus {
+		background-color: var(--theme-media-image-360-button-scene-link-current-hover-background);
+	}
+	
+	button.pannellumBtn.fullScreen .pnlm-control, button.pannellumBtn.sceneMenu .pnlm-control {
+		margin-top: 0px;
+	}
+
+  .pnlm-controls {
+    margin-top: 4px;
+    background-color: var(--theme-media-image-360-pannellum-control-background);
+    border: 1px solid var(--theme-media-image-360-pannellum-control-border);
+    border-color: var(--theme-media-image-360-pannellum-control-border-color);
+    border-radius: 3px;
+    cursor: pointer;
+    z-index: 2;
+    -webkit-transform: translateZ(9999px);
+    transform: translateZ(9999px)
+}
+
+ .highlighted .crossword-input[type=text]{
+     background-color: var(--theme-game-crossword-highlight-background);
+ }
+
+ /* indicates when a square has been selected */
+#puzzle .selected {
+  background-color: var(--theme-game-word-search-puzzle-selected-background) !important;
+}
+
+/* indicates that the square is part of a word that has been found */ 
+#puzzle .found {
+  background-color: var(--theme-game-word-search-puzzle-found-background) !important;
+  color: var(--theme-game-word-search-puzzle-found-text) !important;
+}
+
+#puzzle .solved {
+  background-color: var(--theme-game-word-search-puzzle-solved-background)!important;
+  color: var(--theme-game-word-search-puzzle-solved-text)!important;
+}
+
+/* indicates that all words have been found */
+#puzzle .complete {
+  background-color: var(--theme-game-word-search-puzzle-complete-background)!important;
+}
+
+/* highlight the word in the puzzle */
+#puzzle .highlight {
+  background-color: var(--theme-game-word-search-puzzle-highlight-background) !important;
+  color: var(--theme-game-word-search-puzzle-highlight-text) !important;
+}
+
+/* indicates that the word has been found */
+#words .wordFound {
+  text-decoration: line-through;
+  color: var(--theme-game-word-search-words-word-found-text)!important;
+}
+
+/*Results page table styling*/
+th {
+		background-color: var(--theme-table-result-page-th-background);
+		color: var(--theme-table-result-page-th-text);
+	}
+
+  /*Results page table styling*/
+	tr.alt td {
+		background-color: var(--theme-table-result-page-tr-alt-td-background);
+	}
+
+  /*Results page table styling*/
+  .alt td
+	{
+		background-color: var(--theme-table-result-page-tr-alt-td-background);
+	}
+
+  /*Results page table styling*/
+	.notLast{
+		background-color: var(--theme-table-result-page-not-last-background);
+	}
+
+  /*Results page table styling*/
+  .blue
+  {
+    color: var(--theme-table-result-page-details-icon-color);
+  }
+
+@media (min-width: 1366px) {
+  /*tablet and above css below here*/
+/* CSS rule for this Xerte interface element */
+  body:not(.sb_right):not(.sb_left) #x_mainHolder {
+    margin: auto;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+  }
+}
+@media only screen and (min-device-width: 768px) and (max-device-width: 1024px) and (orientation: portrait) {
+/* CSS rule for this Xerte interface element */
+  body:not(.sb_right):not(.sb_left) #x_mainHolder {
+    margin: auto;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+  }
+}
+
+/*# sourceMappingURL=xot1.css.map */
+

@@ -624,7 +624,7 @@
 
   --theme-input-range-legacy-thumb-box-shadow-color-2: rgba(13, 13, 13, 0.2); 
 
-  --theme-input-range-legacy-thumb-background: #f86718; 
+  --theme-input-range-legacy-thumb-background: var(--color-secondary); 
 
   --theme-input-range-legacy-thumb-border-color: #ffffff; 
 

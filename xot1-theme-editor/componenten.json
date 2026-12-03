@@ -1,0 +1,1782 @@
+{
+    "brand": {
+        "name": "Brand colors",
+        "selector": "#x_headerBlock, .ui-dialog .ui-widget-header, .x_list_page #infoHolderTop .closeBtn, #x_headerProgress .progressMarker, #x_footerBlock button.ui-state-active, table.header.shaded thead tr:first-child, table.header.shaded tr.header, table.header.shaded :not(tbody) > tr:first-child, table.footer.shaded tbody tr:last-child, table.vertical td, table.outside, table.full td, table.simple, table.horizontal tr, .ui-slider, .ui-dialog .ui-dialog-titlebar button.ui-widget, #x_headerBlock #x_pageIntroBtn.ui-button.ui-state-hover, #x_headerBlock #x_pageIntroBtn.ui-button.ui-state-focus, #x_headerBlock #x_pageIntroBtn.ui-state-active, #x_headerBlock #x_pageIntroBtn.pageIntroBg.ui-button.ui-state-hover, #x_headerBlock #x_pageIntroBtn.pageIntroBg.ui-button.ui-state-focus, #x_headerBlock #x_pageIntroBtn.pageIntroBg.ui-state-active, .x_interactiveText_page #more, .x_imageSequence_page #seriesBtnLeft, .x_imageSequence_page #seriesBtnRight, .x_perspectives_page #prevBtn, .x_perspectives_page #nextBtn, .x_thumbnailViewer_page #prevBtn, .x_thumbnailViewer_page #nextBtn, .x_perspectives_page #mainInfoHolder #gridBack, .x_flashCards_page #cardCtrls .btnHolder button, .x_flashCards_page .circleBtn.ui-button, #x_mainHolder.x_SictTimeline_page .tl-slidenav-next .tl-slidenav-icon, #x_mainHolder.x_SictTimeline_page .tl-slidenav-previous .tl-slidenav-icon, #x_footerBlock button.ui-state-hover, #x_footerBlock button.ui-state-focus, #x_footerChevron, .x_imageSequence_page #seriesHolder .thumbs.highlighted, .x_perspectives_page #thumbBar .thumbs.highlighted, .x_thumbnailViewer_page #thumbHolder .thumbs.highlighted, .x_imageSequence_page #viewHolder #viewOption button.highlighted, .focusBorder, .ui-slider .ui-slider-handle, .x_imageSequence_page .sliderBar.ui-slider .ui-slider-handle, #x_pageResourcesBtn .resourceNumber, #x_mainHolder, .x_imageSequence_page #infoHolder, .x_hotSpotQuestion_page #infoHolder, #x_headerBlock #x_pageIntroBtn, #x_headerBlock #x_pageIntroBtn.pageIntroBg, #x_footerBlock, .x_nav_page #pageContents.button button.selected, .x_interactiveText_page #passageHolder a.listItem.highlight, #targetHolder .highlight, .x_annotatedDiagram_page #infoHolder, .x_categories_page .label.panel, .x_dragDropLabel_page .label.panel, .x_gapFill_page #labelHolder .label.panel, .x_timeline_page .label.panel.ui-draggable, table tr, #x_sideBar, [type=range], .panel, .ui-tabs .ui-tabs-panel, .x_dragDropLabel_page #textHolder hr, .x_hotspotImage_page #infoHolder hr, .x_hotSpotQuestion_page #infoHolder hr, .x_inventory_page .chart hr, .x_modelAnswerResults_page #textHolder hr, #x_mainHolder.x_nav_page #pageContents.acc #infoHolder .navChildTitle, #x_mainHolder.x_nav_page #pageContents.acc #infoHolder .navChild, .ui-tabs .ui-tabs-nav > li.ui-state-default a, .x_tabNavExtra_page a.topic, .x_list_page #listHolder a.listItem, .x_annotatedDiagram_page #listHolder a.listItem, #x_mainHolder.x_nav_page #pageContents.col .textTopHolder + #navHolder:not(.panel):not(.panelColumns), #x_mainHolder.x_nav_page #pageContents.col #textHolder + #navHolder:not(.panel):not(.panelColumns), #x_mainHolder.x_nav_page #pageContents.col #navHolder:not(.panel):not(.panelColumns) + .textBottomHolder, #x_mainHolder.x_columnPage_page .textTopHolder + #columnHolder:not(.panel):not(.panelColumns), #x_mainHolder.x_columnPage_page #columnHolder:not(.panel):not(.panelColumns) + .textBottomHolder, .x_textMatch_page #dragDropHolder, .x_dragDropLabel_page #targetHolder .target.highlight, #categoryHolder .highlight, .x_annotatedDiagram_page .highlight, .pbContainer, table.full.shaded th, table.footer.shaded.full tbody tr:last-child td, #menuItems .menuItem, .x_audioRecord_page .deleteClipBtn, .x_pdf_page #pdfPage #pdfLink, .ui-button, .ui-widget-content .ui-button, .ui-button.ui-state-active, .ui-button.ui-state-hover, .ui-widget-content .ui-button.ui-state-active, .ui-widget-content .ui-button.ui-state-hover, #x_pagePswdBtn, #x_mainHolder.x_nav_page #pageContents.acc #infoHolder .navChildTitle .ui-icon, .ui-state-default a, .ui-state-active a, .x_thumbnailViewer #nextBtn, #x_footerBlock button, .x_thumbnailViewer_page #panelTxt div, #x_sideBarToggleBtn, #x_sideBarBtnHolder button, #x_sideBar.sideBarSmall #x_sideBarBtnHolder button, #x_sideBar.sideBarLarge #x_sideBarBtnHolder button span.ui-icon, .sliderHolder .labelHolder a p, #menuItems .chapterItem, #menuItems .chapterHolder .chapterItem a, #x_pageResourcesBtn.ui-button-icon-only .resourceNumber, #x_mainHolder.x_nav_page #pageContents.acc #infoHolder .navChildTitle.ui-state-hover:not(.ui-accordion-header-active), #x_mainHolder.x_nav_page #pageContents.acc #infoHolder .navChildTitle.ui-state-focus:not(.ui-accordion-header-active), .ui-tabs .ui-tabs-nav > li.ui-state-default.ui-state-hover:not(.ui-tabs-active) a, .ui-tabs .ui-tabs-nav > li.ui-state-default.ui-state-focus:not(.ui-tabs-active) a, .x_interactiveText_page #pageContents a.listItem, #pageContents.button button.selected, #categoryHolder .highlight.highlightDark, .x_gapFill_page #targetHolder .highlight.highlightDark, .x_decision_page .highlight, .x_textMatch_page .label.panel, table tr.shaded, .highlight, #menuItems .chapterHolder .chapterItem.ui-state-active, #x_mainHolder.x_nav_page #pageContents.acc #infoHolder .navChildTitle.ui-accordion-header-active, .ui-tabs .ui-tabs-nav, #x_mainHolder.x_nav_page #pageContents.tab #tabHolder, .ui-tabs .ui-tabs-nav > li.ui-state-default.ui-tabs-active a, .x_tabNavExtra_page a.topic.highlight, .x_list_page #listHolder a.listItem.highlight, .x_annotatedDiagram_page #listHolder a.listItem.highlight, .x_interactiveText_page #passageHolder a.listItem:not(.highlight)",
+        "variables": [
+            {
+                "name": "--color-primary",
+                "label": "Primary",
+                "property": null
+            },
+            {
+                "name": "--color-secondary",
+                "label": "Secondary",
+                "property": null
+            },
+            {
+                "name": "--color-background",
+                "label": "Background",
+                "property": null
+            },
+            {
+                "name": "--color-surface",
+                "label": "Surface",
+                "property": null
+            },
+            {
+                "name": "--color-text",
+                "label": "Text",
+                "property": null
+            },
+            {
+                "name": "--color-text-on-primary",
+                "label": "Text on primary",
+                "property": "color"
+            },
+            {
+                "name": "--color-accent-1",
+                "label": "Accent 1",
+                "property": null
+            },
+            {
+                "name": "--color-accent-2",
+                "label": "Accent 2",
+                "property": null
+            },
+            {
+                "name": "--color-accent-3",
+                "label": "Accent 3",
+                "property": null
+            },
+            {
+                "name": "--color-accent-4",
+                "label": "Accent 4",
+                "property": null
+            },
+            {
+                "name": "--color-accent-5",
+                "label": "Accent 5",
+                "property": null
+            },
+            {
+                "name": "--color-accent-6",
+                "label": "Accent 6",
+                "property": null
+            },
+            {
+                "name": "--color-accent-7",
+                "label": "Accent 7",
+                "property": null
+            },
+            {
+                "name": "--color-accent-8",
+                "label": "Accent 8",
+                "property": null
+            }
+        ]
+    },
+    "general": {
+        "name": "General",
+        "selector": "#x_mainHolder, .x_imageSequence_page #infoHolder, .x_hotSpotQuestion_page #infoHolder, .x_audioRecord_page .deleteClipBtn, .highlight1, .highlight2, .highlight3, .highlight4, .highlight5, .highlight6, blockquote, .speech-bubble6, .marker, var, kbd, samp, cite, tt, body, .ui-button .ui-button-text, #x_mainHolder.x_SictTimeline_page .tl-slidenav-next .tl-slidenav-icon, #x_mainHolder.x_SictTimeline_page .tl-slidenav-previous .tl-slidenav-icon, #x_footerBlock button",
+        "variables": [
+            {
+                "name": "--theme-background",
+                "label": "Background",
+                "property": "background"
+            },
+            {
+                "name": "--theme-primary-text",
+                "label": "Primary text color",
+                "property": "color"
+            },
+            {
+                "name": "--theme-secondary-text",
+                "label": "Secondary text color",
+                "property": null
+            },
+            {
+                "name": "--theme-font-family",
+                "label": "Font family",
+                "property": null
+            },
+            {
+                "name": "--theme-secondary-font-family",
+                "label": "Secondary font family",
+                "property": "font-family"
+            },
+            {
+                "name": "--theme-webkit-scrollbar-track-background",
+                "label": "Webkit scrollbar track background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-webkit-scrollbar-track-box-shadow",
+                "label": "Webkit scrollbar track box shadow",
+                "property": "box-shadow"
+            },
+            {
+                "name": "--theme-webkit-scrollbar-thumb-background",
+                "label": "Webkit scrollbar thumb background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-webkit-scrollbar-thumb-box-shadow",
+                "label": "Webkit scrollbar thumb box shadow",
+                "property": "box-shadow"
+            },
+            {
+                "name": "--theme-webkit-scrollbar-thumb-inactive",
+                "label": "Webkit scrollbar thumb inactive",
+                "property": "background"
+            },
+            {
+                "name": "--theme-body-background",
+                "label": "Body background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-body-text",
+                "label": "Body text color",
+                "property": "color"
+            }
+        ]
+    },
+    "button": {
+        "name": "Button",
+        "selector": ".x_pdf_page #pdfPage #pdfLink, .ui-button, .ui-widget-content .ui-button, .ui-button.ui-state-active, .ui-button.ui-state-hover, .ui-widget-content .ui-button.ui-state-active, .ui-widget-content .ui-button.ui-state-hover, #x_pagePswdBtn",
+        "variables": [
+            {
+                "name": "--theme-button-background",
+                "label": "Background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-button-text",
+                "label": "Text color",
+                "property": "color"
+            },
+            {
+                "name": "--theme-button-border",
+                "label": "Border",
+                "property": "border"
+            },
+            {
+                "name": "--theme-button-hover-background",
+                "label": "Hover background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-button-hover-text",
+                "label": "Hover text color",
+                "property": "color"
+            },
+            {
+                "name": "--theme-button-hover-border",
+                "label": "Hover border",
+                "property": "border"
+            },
+            {
+                "name": "--theme-button-active-background",
+                "label": "Active background color",
+                "property": null
+            },
+            {
+                "name": "--theme-button-active-text",
+                "label": "Active text color",
+                "property": null
+            },
+            {
+                "name": "--theme-button-active-border",
+                "label": "Active border",
+                "property": null
+            }
+        ]
+    },
+    "header": {
+        "name": "Header",
+        "selector": "#x_headerBlock",
+        "variables": [
+            {
+                "name": "--theme-header-background",
+                "label": "Background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-header-text",
+                "label": "Text color",
+                "property": "color"
+            }
+        ]
+    },
+    "header_intro_button": {
+        "name": "Header introduction button",
+        "selector": "#x_headerBlock #x_pageIntroBtn, #x_headerBlock #x_pageIntroBtn.ui-button.ui-state-hover, #x_headerBlock #x_pageIntroBtn.ui-button.ui-state-focus, #x_headerBlock #x_pageIntroBtn.ui-state-active, #x_headerBlock #x_pageIntroBtn.pageIntroBg, #x_headerBlock #x_pageIntroBtn.pageIntroBg.ui-button.ui-state-hover, #x_headerBlock #x_pageIntroBtn.pageIntroBg.ui-button.ui-state-focus, #x_headerBlock #x_pageIntroBtn.pageIntroBg.ui-state-active",
+        "variables": [
+            {
+                "name": "--theme-header-page-intro-button-text",
+                "label": "Header page intro button text color",
+                "property": "color"
+            },
+            {
+                "name": "--theme-header-page-intro-button-hover-text",
+                "label": "Header page intro button hover text color",
+                "property": "color"
+            },
+            {
+                "name": "--theme-header-page-intro-button-background",
+                "label": "Header page intro button background color",
+                "property": "background-color"
+            },
+            {
+                "name": "--theme-header-page-intro-button-with-background-text",
+                "label": "Header page intro button with background text color",
+                "property": "color"
+            },
+            {
+                "name": "--theme-header-page-intro-button-hover-background",
+                "label": "Header page intro button hover background color",
+                "property": "background-color"
+            },
+            {
+                "name": "--theme-header-page-intro-button-with-background-hover-text",
+                "label": "Header page intro button with background hover text color",
+                "property": "color"
+            }
+        ]
+    },
+    "footer": {
+        "name": "Footer",
+        "selector": "#x_footerBlock",
+        "variables": [
+            {
+                "name": "--theme-footer-background",
+                "label": "Background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-footer-text",
+                "label": "Text color",
+                "property": "color"
+            },
+            {
+                "name": "--theme-footer-chevron-text",
+                "label": "Footer chevron text color",
+                "property": "color"
+            }
+        ]
+    },
+    "panels": {
+        "name": "Panels",
+        "selector": ".panel, .ui-tabs .ui-tabs-panel, .x_dragDropLabel_page #textHolder hr, .x_hotspotImage_page #infoHolder hr, .x_hotSpotQuestion_page #infoHolder hr, .x_inventory_page .chart hr, .x_modelAnswerResults_page #textHolder hr",
+        "variables": [
+            {
+                "name": "--theme-panel-background",
+                "label": "Panel background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-panel-text",
+                "label": "Panel text color",
+                "property": null
+            },
+            {
+                "name": "--theme-panel-border",
+                "label": "Panel border",
+                "property": "border-color"
+            },
+            {
+                "name": "--theme-panel-divider-background",
+                "label": "Panel divider background color",
+                "property": "background"
+            }
+        ]
+    },
+    "navigators_tabs_accordions_and_interactive_lists": {
+        "name": "Navigators, tabs and accordions",
+        "selector": "#x_mainHolder.x_nav_page #pageContents.acc #infoHolder .navChildTitle, #x_mainHolder.x_nav_page #pageContents.acc #infoHolder .navChild, #x_mainHolder.x_nav_page #pageContents.acc #infoHolder .navChildTitle.ui-state-hover:not(.ui-accordion-header-active), #x_mainHolder.x_nav_page #pageContents.acc #infoHolder .navChildTitle.ui-state-focus:not(.ui-accordion-header-active), #x_mainHolder.x_nav_page #pageContents.acc #infoHolder .navChildTitle.ui-accordion-header-active, #x_mainHolder.x_nav_page #pageContents.acc #infoHolder .navChildTitle .ui-icon, .x_list_page #infoHolderTop .closeBtn, #listholder a.listitem, a, .ui-tabs .ui-tabs-nav, #x_mainHolder.x_nav_page #pageContents.tab #tabHolder, .ui-tabs .ui-tabs-nav > li.ui-state-default a, .ui-state-default a, .ui-tabs .ui-tabs-panel, .ui-tabs .ui-tabs-nav > li.ui-state-default.ui-tabs-active a, .x_tabNavExtra_page a.topic.highlight, .x_list_page #listHolder a.listItem.highlight, .x_annotatedDiagram_page #listHolder a.listItem.highlight, .ui-tabs .ui-tabs-nav > li.ui-state-default.ui-state-hover:not(.ui-tabs-active) a, .ui-tabs .ui-tabs-nav > li.ui-state-default.ui-state-focus:not(.ui-tabs-active) a, .x_interactiveText_page #pageContents a.listItem, .x_interactiveText_page #passageHolder a.listItem:not(.highlight), .x_nav_page #pageContents.button button.selected, .x_tabNavExtra_page a.topic, .x_list_page #listHolder a.listItem, .x_annotatedDiagram_page #listHolder a.listItem, #x_mainHolder.x_nav_page #pageContents.col .textTopHolder + #navHolder:not(.panel):not(.panelColumns), #x_mainHolder.x_nav_page #pageContents.col #textHolder + #navHolder:not(.panel):not(.panelColumns), #x_mainHolder.x_nav_page #pageContents.col #navHolder:not(.panel):not(.panelColumns) + .textBottomHolder, #x_mainHolder.x_columnPage_page .textTopHolder + #columnHolder:not(.panel):not(.panelColumns), #x_mainHolder.x_columnPage_page #columnHolder:not(.panel):not(.panelColumns) + .textBottomHolder, #pageContents.button button.selected",
+        "variables": [
+            {
+                "name": "--theme-navigator-accordion-background",
+                "label": "Navigator accordion background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-navigation-accordion-text",
+                "label": "Navigation accordion text color",
+                "property": null
+            },
+            {
+                "name": "--theme-navigation-accordion-hover-background",
+                "label": "Navigation accordion hover background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-navigation-accordion-active-background",
+                "label": "Navigation accordion active background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-navigation-accordion-active-text",
+                "label": "Navigation accordion active text color",
+                "property": null
+            },
+            {
+                "name": "--theme-navigation-accordion-icon-color",
+                "label": "Navigation accordion icon color",
+                "property": "color"
+            },
+            {
+                "name": "--theme-navigation-content-background",
+                "label": "Navigation content background color",
+                "property": null
+            },
+            {
+                "name": "--theme-navigation-content-text",
+                "label": "Navigation content text color",
+                "property": null
+            },
+            {
+                "name": "--theme-navigation-list-close-button-text",
+                "label": "Navigation list close button text color",
+                "property": "color"
+            },
+            {
+                "name": "--theme-navigation-list-close-button-hover-text",
+                "label": "Navigation list close button hover text color",
+                "property": "color"
+            },
+            {
+                "name": "--theme-navigation-list-visited-link-text",
+                "label": "Navigation list visited link text color",
+                "property": "color"
+            },
+            {
+                "name": "--theme-tab-navigator-tab-holder-background",
+                "label": "Tab navigator tab holder background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-tab-navigator-tab-holder-border-bottom",
+                "label": "Tab navigator tab holder border bottom",
+                "property": "border-bottom"
+            },
+            {
+                "name": "--theme-tab-navigator-background",
+                "label": "Tab navigator background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-tab-navigator-text",
+                "label": "Tab navigator text color",
+                "property": "color"
+            },
+            {
+                "name": "--theme-tab-navigator-content-background",
+                "label": "Tab navigator content background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-tab-navigator-border",
+                "label": "Tab navigator border",
+                "property": null
+            },
+            {
+                "name": "--theme-tab-navigator-active-background",
+                "label": "Tab navigator active background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-tab-navigator-hover-background",
+                "label": "Tab navigator hover background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-interactivity-interactive-text-list-item-background",
+                "label": "Interactivity interactive text list item background color",
+                "property": "background-color"
+            },
+            {
+                "name": "--theme-interactivity-interactive-text-list-item-hover-background",
+                "label": "Interactivity interactive text list item hover background color",
+                "property": "background-color"
+            },
+            {
+                "name": "--theme-button-navigator-background-selected",
+                "label": "Button navigator background selected",
+                "property": "background-color"
+            },
+            {
+                "name": "--theme-navigator-interactive-list-item-background",
+                "label": "Navigator interactive list item background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-navigator-interactive-list-item-text",
+                "label": "Navigator interactive list item text color",
+                "property": "color"
+            },
+            {
+                "name": "--theme-navigator-interactive-list-item-hover-background",
+                "label": "Navigator interactive list item hover background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-navigator-interactive-list-item-hover-text",
+                "label": "Navigator interactive list item hover text color",
+                "property": "color"
+            },
+            {
+                "name": "--theme-multi-navigator-text-holder-border",
+                "label": "Multi navigator text holder border",
+                "property": "border-top"
+            },
+            {
+                "name": "--theme-button-navigator-content-selected-background",
+                "label": "Button navigator content selected background color",
+                "property": "background-color"
+            }
+        ]
+    },
+    "interactivity": {
+        "name": "Interactivity",
+        "selector": ".ui-state-active a, .x_interactiveText_page #passageHolder a.listItem.highlight, .x_interactiveText_page #more, .x_documentation_page #pages fieldset, #categoryHolder .highlight.highlightDark, .x_gapFill_page #targetHolder .highlight.highlightDark, .x_decision_page .highlight, #targetHolder .highlight, .x_textMatch_page #dragDropHolder, .x_textMatch_page .label.panel, .x_audioRecord_page .deleteClipBtn, .x_textGraphics_page #imgCaption.transcript, .x_nav_page #pageContents.slide #btnHolder.top, .x_tabNavExtra_page .paneList, .x_rss_page #resultsHolder .s:not(:last-of-type), .x_rssdownload_page #resultsHolder > div:not(:last-of-type), .x_decision_page #overviewHolder .overviewStep, .x_documentation_page #pages:not(:last-child), .x_interactiveText_page #pageContents.show #btnHolder, .x_interactiveText_page #pageContents.find #btnHolder, .x_interactiveText_page #pageContents.find2 #btnHolder, .x_interactiveVideo_page .videoPanel.panel h3, .x_mediaLesson_page .layoutPanel.panel h3, .x_youtuberss_page #resultsHolder .shadedDiv, .x_table_page #footnote, .x_nav_page #pageContents.slide #btnHolder:not(.top), .x_gapFill_page #labelHolder, .x_gapFill_page #feedbackTxt, .x_mcq_page #feedback h3, .x_quiz_page #feedbackGroup h3, .x_textCorrection_page h3.fbLabel, .x_interactiveText_page #pageContents.show2 #btnHolder, .x_dragDropLabel_page #targetHolder .target.highlight, #categoryHolder .highlight, .x_annotatedDiagram_page .highlight, .x_annotatedDiagram_page #infoHolder",
+        "variables": [
+            {
+                "name": "--theme-interactivity-interactive-video-link-background",
+                "label": "Interactivity interactive video link background color",
+                "property": null
+            },
+            {
+                "name": "--theme-interactivity-interactive-video-link-text",
+                "label": "Interactivity interactive video link text color",
+                "property": "color"
+            },
+            {
+                "name": "--theme-interactivity-interactive-video-link-border",
+                "label": "Interactivity interactive video link border",
+                "property": null
+            },
+            {
+                "name": "--theme-interactivity-interactive-text-highlight-background",
+                "label": "Interactivity interactive text highlight background color",
+                "property": "background-color"
+            },
+            {
+                "name": "--theme-interactivity-interactive-text-more-link-text",
+                "label": "Interactivity interactive text more link text color",
+                "property": "color"
+            },
+            {
+                "name": "--theme-interactivity-interactive-text-more-link-hover-text",
+                "label": "Interactivity interactive text more link hover text color",
+                "property": "color"
+            },
+            {
+                "name": "--theme-interactivity-documentation-fieldset-border-color",
+                "label": "Interactivity documentation fieldset border color",
+                "property": "border"
+            },
+            {
+                "name": "--theme-interactivity-interactive-selected-background",
+                "label": "Interactivity interactive selected background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-interactivity-interactive-target-background",
+                "label": "Interactivity interactive target background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-interactivity-matching-text-holder-background",
+                "label": "Interactivity matching text holder background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-interactivity-matching-text-label-background",
+                "label": "Interactivity matching text label background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-interactivity-matching-text-label-border",
+                "label": "Interactivity matching text label border",
+                "property": "border"
+            },
+            {
+                "name": "--theme-interactivity-audio-recorder-delete-button-color",
+                "label": "Interactivity audio recorder delete button color",
+                "property": "color"
+            },
+            {
+                "name": "--theme-interactivity-interactive-text-divider-background",
+                "label": "Interactivity interactive text divider background color",
+                "property": null
+            },
+            {
+                "name": "--theme-interactivity-drag-and-drop-labelling-background",
+                "label": "Interactivity drag and drop labelling background color",
+                "property": "background"
+            },
+            {
+                "name": "--interactivity-categories-holder-background",
+                "label": "Interactivity categories holder background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-interactivity-annotated-diagram-highlight-background",
+                "label": "Interactivity annotated diagram highlight background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-interactivity-annotated-diagram-info-holder-background",
+                "label": "Interactivity annotated diagram info holder background color",
+                "property": "background"
+            }
+        ]
+    },
+    "progress_bar": {
+        "name": "Progress bar",
+        "selector": ".pbContainer, #x_headerProgress .progressMarker, #x_headerProgress .progressMarker.complete, .pbBar",
+        "variables": [
+            {
+                "name": "--theme-footer-progress-bar-background",
+                "label": "Footer progress bar background color",
+                "property": "background-color"
+            },
+            {
+                "name": "--theme-header-progress-bar-border-color",
+                "label": "Header progress bar border color",
+                "property": "border-color"
+            },
+            {
+                "name": "--theme-header-progress-bar-background",
+                "label": "Header progress bar background color",
+                "property": "background-color"
+            },
+            {
+                "name": "--theme-progress-bar-complete",
+                "label": "Progress bar complete",
+                "property": null
+            }
+        ]
+    },
+    "ui_icons_buttons": {
+        "name": "Icon buttons",
+        "selector": ".x_imageSequence_page #seriesBtnLeft, .x_imageSequence_page #seriesBtnRight, .x_perspectives_page #prevBtn, .x_perspectives_page #nextBtn, .x_thumbnailViewer_page #prevBtn, .x_thumbnailViewer #nextBtn, .x_perspectives_page #mainInfoHolder #gridBack, .x_flashCards_page #cardCtrls .btnHolder button, .x_flashCards_page .circleBtn.ui-button, #x_mainHolder.x_SictTimeline_page .tl-slidenav-next .tl-slidenav-icon, #x_mainHolder.x_SictTimeline_page .tl-slidenav-previous .tl-slidenav-icon, #x_footerBlock button, .x_thumbnailViewer_page #nextBtn, #x_footerBlock button.ui-state-hover, #x_footerBlock button.ui-state-focus, #x_footerChevron, #x_footerBlock button.ui-state-active",
+        "variables": [
+            {
+                "name": "--theme-ui-button-background",
+                "label": "Ui button background color",
+                "property": null
+            },
+            {
+                "name": "--theme-ui-button-text",
+                "label": "Ui button text color",
+                "property": null
+            },
+            {
+                "name": "--theme-ui-button-border",
+                "label": "Ui button border",
+                "property": null
+            },
+            {
+                "name": "--theme-ui-button-hover-background",
+                "label": "Ui button hover background color",
+                "property": null
+            },
+            {
+                "name": "--theme-ui-button-hover-text",
+                "label": "Ui button hover text color",
+                "property": null
+            },
+            {
+                "name": "--theme-ui-button-hover-border",
+                "label": "Ui button hover border",
+                "property": null
+            },
+            {
+                "name": "--theme-ui-button-active-state-color",
+                "label": "Ui button active state color",
+                "property": "color"
+            },
+            {
+                "name": "--theme-ui-button-active-text",
+                "label": "Ui button active text color",
+                "property": null
+            },
+            {
+                "name": "--theme-ui-button-active-border",
+                "label": "Ui button active border",
+                "property": null
+            }
+        ]
+    },
+    "labels": {
+        "name": "Labels",
+        "selector": ".x_categories_page .label.panel, .x_dragDropLabel_page .label.panel, .x_gapFill_page #labelHolder .label.panel, .x_timeline_page .label.panel.ui-draggable, .x_gapFill_page #labelHolder .label.panel.selected, #labelHolder .label.focus, #labelHolder .label.selected, .x_dragDropLabel_page .label.panel.ui-draggable-disabled",
+        "variables": [
+            {
+                "name": "--theme-label-background",
+                "label": "Label background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-label-text",
+                "label": "Label text color",
+                "property": null
+            },
+            {
+                "name": "--theme-label-border",
+                "label": "Label border",
+                "property": "border"
+            },
+            {
+                "name": "--theme-label-box-shadow",
+                "label": "Label box shadow",
+                "property": "box-shadow"
+            },
+            {
+                "name": "--theme-label-selected-background",
+                "label": "Label selected background color",
+                "property": null
+            },
+            {
+                "name": "--theme-label-selected-text",
+                "label": "Label selected text color",
+                "property": null
+            },
+            {
+                "name": "--theme-label-selected-border",
+                "label": "Label selected border",
+                "property": null
+            },
+            {
+                "name": "--theme-label-dragging-background",
+                "label": "Label dragging background color",
+                "property": null
+            },
+            {
+                "name": "--theme-label-dragging-text",
+                "label": "Label dragging text color",
+                "property": null
+            },
+            {
+                "name": "--theme-label-dragging-border",
+                "label": "Label dragging border",
+                "property": null
+            },
+            {
+                "name": "--theme-label-disabled-background",
+                "label": "Label disabled background color",
+                "property": null
+            },
+            {
+                "name": "--theme-label-disabled-text",
+                "label": "Label disabled text color",
+                "property": null
+            },
+            {
+                "name": "--theme-label-disabled-border",
+                "label": "Label disabled border",
+                "property": null
+            },
+            {
+                "name": "--theme-label-disabled-box-shadow",
+                "label": "Label disabled box shadow",
+                "property": "box-shadow"
+            }
+        ]
+    },
+    "thumbnails": {
+        "name": "Thumbnails",
+        "selector": ".x_imageSequence_page #seriesHolder .thumbs.selected, .x_perspectives_page #thumbHolder .thumbBox.selected, .x_perspectives_page #thumbHolder .thumbBox.current, .x_thumbnailViewer_page #thumbHolder .thumbBox.selected, .x_thumbnailViewer_page #thumbHolder .thumbBox.current, .x_imageSequence_page #seriesHolder .thumbs.highlighted, .x_perspectives_page #thumbBar .thumbs.highlighted, .x_thumbnailViewer_page #thumbHolder .thumbs.highlighted, .x_imageSequence_page #viewHolder #viewOption button.highlighted, .x_thumbnailViewer_page #panelTxt div",
+        "variables": [
+            {
+                "name": "--theme-thumbnail-item-background",
+                "label": "Thumbnail item background color",
+                "property": null
+            },
+            {
+                "name": "--theme-thumbnail-item-text",
+                "label": "Thumbnail item text color",
+                "property": null
+            },
+            {
+                "name": "--theme-thumbnail-item-border",
+                "label": "Thumbnail item border",
+                "property": null
+            },
+            {
+                "name": "--theme-thumbnail-current-background",
+                "label": "Thumbnail current background color",
+                "property": "background-color"
+            },
+            {
+                "name": "--theme-thumbnail-current-text",
+                "label": "Thumbnail current text color",
+                "property": null
+            },
+            {
+                "name": "--theme-thumbnail-current-border",
+                "label": "Thumbnail current border",
+                "property": "border-color"
+            },
+            {
+                "name": "--theme-thumbnail-highlight-background",
+                "label": "Thumbnail highlight background color",
+                "property": "background-color"
+            },
+            {
+                "name": "--theme-thumbnail-highlight-text",
+                "label": "Thumbnail highlight text color",
+                "property": null
+            },
+            {
+                "name": "--theme-thumbnail-highlight-border",
+                "label": "Thumbnail highlight border",
+                "property": "border-color"
+            },
+            {
+                "name": "--theme-thumbnail-viewer-panel-background",
+                "label": "Thumbnail viewer panel background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-thumbnail-viewer-panel-text",
+                "label": "Thumbnail viewer panel text color",
+                "property": "color"
+            },
+            {
+                "name": "--theme-thumbnail-control-background",
+                "label": "Thumbnail control background color",
+                "property": null
+            },
+            {
+                "name": "--theme-thumbnail-control-text",
+                "label": "Thumbnail control text color",
+                "property": null
+            },
+            {
+                "name": "--theme-thumbnail-control-hover-background",
+                "label": "Thumbnail control hover background color",
+                "property": null
+            },
+            {
+                "name": "--theme-thumbnail-control-hover-text",
+                "label": "Thumbnail control hover text color",
+                "property": null
+            }
+        ]
+    },
+    "tables": {
+        "name": "Tables",
+        "selector": "table.header.shaded thead tr:first-child, table.header.shaded tr.header, table.header.shaded :not(tbody) > tr:first-child, table.footer.shaded tbody tr:last-child, table tr, table tr.shaded, table.vertical td, table.vertical.shaded th, table.footer.shaded.vertical tbody tr:last-child td, table.outside, table.full td, table.full.shaded th, table.footer.shaded.full tbody tr:last-child td, table.simple, table.horizontal tr, th, tr.alt td, .alt td, .notLast, .blue",
+        "variables": [
+            {
+                "name": "--theme-table-header-footer-background",
+                "label": "Table header footer background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-table-header-footer-text",
+                "label": "Table header footer text color",
+                "property": "color"
+            },
+            {
+                "name": "--theme-table-tr-background",
+                "label": "Table tr background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-table-tr-text",
+                "label": "Table tr text color",
+                "property": "color"
+            },
+            {
+                "name": "--theme-table-tr-shaded-background",
+                "label": "Table tr shaded background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-table-vertical-td-border-right-color",
+                "label": "Table vertical td border right color",
+                "property": "border-right-color"
+            },
+            {
+                "name": "--theme-table-vertical-shaded-th-tr-last-child-border-right-color",
+                "label": "Table vertical shaded th tr last child border right color",
+                "property": "border-right-color"
+            },
+            {
+                "name": "--theme-table-outside-border-color",
+                "label": "Table outside border color",
+                "property": "border-color"
+            },
+            {
+                "name": "--theme-table-full-grid-border-color",
+                "label": "Table full grid border color",
+                "property": "border-color"
+            },
+            {
+                "name": "--theme-table-full-grid--shaded-th-tr-last-child-td-border-color",
+                "label": "Table full grid  shaded th tr last child td border color",
+                "property": "border-color"
+            },
+            {
+                "name": "--theme-table-simple-border-top-color",
+                "label": "Table simple border top color",
+                "property": "border-top-color"
+            },
+            {
+                "name": "--theme-table-simple-border-bottom-color",
+                "label": "Table simple border bottom color",
+                "property": "border-bottom-color"
+            },
+            {
+                "name": "--theme-table-horizontal-tr-border-bottom-color",
+                "label": "Table horizontal tr border bottom color",
+                "property": "border-bottom-color"
+            },
+            {
+                "name": "--theme-table-result-page-th-background",
+                "label": "Table result page th background color",
+                "property": "background-color"
+            },
+            {
+                "name": "--theme-table-result-page-th-text",
+                "label": "Table result page th text color",
+                "property": "color"
+            },
+            {
+                "name": "--theme-table-result-page-tr-alt-td-background",
+                "label": "Table result page tr alt td background color",
+                "property": "background-color"
+            },
+            {
+                "name": "--theme-table-result-page-not-last-background",
+                "label": "Table result page not last background color",
+                "property": "background-color"
+            },
+            {
+                "name": "--theme-table-result-page-details-icon-color",
+                "label": "Table result page details icon color",
+                "property": "color"
+            }
+        ]
+    },
+    "feedback": {
+        "name": "Feedback",
+        "selector": ".x_gapFill_page .target.correct",
+        "variables": [
+            {
+                "name": "--theme-feedback-correct-background",
+                "label": "Feedback correct background color",
+                "property": "background-color"
+            },
+            {
+                "name": "--theme-feedback-correct-text",
+                "label": "Feedback correct text color",
+                "property": "color"
+            },
+            {
+                "name": "--theme-feedback-content-border",
+                "label": "Feedback content border",
+                "property": null
+            },
+            {
+                "name": "--theme-feedback-selected-background",
+                "label": "Feedback selected background color",
+                "property": null
+            },
+            {
+                "name": "--theme-feedback-selected-text",
+                "label": "Feedback selected text color",
+                "property": null
+            },
+            {
+                "name": "--theme-feedback-selected-border",
+                "label": "Feedback selected border",
+                "property": null
+            },
+            {
+                "name": "--theme-feedback-correct-border",
+                "label": "Feedback correct border",
+                "property": null
+            },
+            {
+                "name": "--theme-feedback-incorrect-background",
+                "label": "Feedback incorrect background color",
+                "property": null
+            },
+            {
+                "name": "--theme-feedback-incorrect-text",
+                "label": "Feedback incorrect text color",
+                "property": null
+            },
+            {
+                "name": "--theme-feedback-incorrect-border",
+                "label": "Feedback incorrect border",
+                "property": null
+            },
+            {
+                "name": "--theme-feedback-highlight-background",
+                "label": "Feedback highlight background color",
+                "property": null
+            },
+            {
+                "name": "--theme-feedback-highlight-text",
+                "label": "Feedback highlight text color",
+                "property": null
+            },
+            {
+                "name": "--theme-feedback-highlight-border",
+                "label": "Feedback highlight border",
+                "property": null
+            }
+        ]
+    },
+    "links": {
+        "name": "Links",
+        "selector": ".x_links_page #linkHolder a, a",
+        "variables": [
+            {
+                "name": "--theme-link",
+                "label": "Link",
+                "property": "color"
+            },
+            {
+                "name": "--theme-link-hover",
+                "label": "Link hover",
+                "property": "color"
+            },
+            {
+                "name": "--theme-link-visited",
+                "label": "Link visited",
+                "property": "color"
+            }
+        ]
+    },
+    "sidebar": {
+        "name": "Sidebar",
+        "selector": "#x_sideBar, #x_sideBarToggleBtn, #x_sideBarBtnHolder button, #x_sideBar.sideBarSmall #x_sideBarBtnHolder button, #x_sideBar.sideBarLarge #x_sideBarBtnHolder button span.ui-icon",
+        "variables": [
+            {
+                "name": "--theme-sidebar-background",
+                "label": "Sidebar background color",
+                "property": "background-color"
+            },
+            {
+                "name": "--theme-sidebar-text",
+                "label": "Sidebar text color",
+                "property": "color"
+            },
+            {
+                "name": "--theme-sidebar-hover-background",
+                "label": "Sidebar hover background color",
+                "property": null
+            },
+            {
+                "name": "--theme-sidebar-toggle-button-background",
+                "label": "Sidebar toggle button background color",
+                "property": "background-color"
+            },
+            {
+                "name": "--theme-sidebar-toggle-button-text",
+                "label": "Sidebar toggle button text color",
+                "property": "color"
+            },
+            {
+                "name": "--theme-sidebar-toggle-button-hover-background",
+                "label": "Sidebar toggle button hover background color",
+                "property": "background-color"
+            },
+            {
+                "name": "--theme-sidebar-toggle-button-hover-text",
+                "label": "Sidebar toggle button hover text color",
+                "property": "color"
+            },
+            {
+                "name": "--theme-sidebar-holder-button-text",
+                "label": "Sidebar holder button text color",
+                "property": "color"
+            },
+            {
+                "name": "--theme-sidebar-holder-button-hover-background",
+                "label": "Sidebar holder button hover background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-sidebar-holder-button-hover-text",
+                "label": "Sidebar holder button hover text color",
+                "property": "color"
+            },
+            {
+                "name": "--theme-sidebar-item-background",
+                "label": "Sidebar item background color",
+                "property": null
+            },
+            {
+                "name": "--theme-sidebar-item-text",
+                "label": "Sidebar item text color",
+                "property": null
+            },
+            {
+                "name": "--theme-sidebar-item-hover-background",
+                "label": "Sidebar item hover background color",
+                "property": null
+            },
+            {
+                "name": "--theme-sidebar-item-hover-text",
+                "label": "Sidebar item hover text color",
+                "property": null
+            },
+            {
+                "name": "--theme-sidebar-item-active-background",
+                "label": "Sidebar item active background color",
+                "property": null
+            },
+            {
+                "name": "--theme-sidebar-item-active-text",
+                "label": "Sidebar item active text color",
+                "property": null
+            },
+            {
+                "name": "--theme-sidebar-item-active-border",
+                "label": "Sidebar item active border",
+                "property": null
+            },
+            {
+                "name": "--theme-sidebar-large-button-icon-border-color",
+                "label": "Sidebar large button icon border color",
+                "property": "border"
+            },
+            {
+                "name": "--theme-sidebar-large-button-icon-hover-background",
+                "label": "Sidebar large button icon hover background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-sidebar-large-button-icon-hover-text",
+                "label": "Sidebar large button icon hover text color",
+                "property": "color"
+            },
+            {
+                "name": "--theme-sidebar-large-button-icon-hover-border-color",
+                "label": "Sidebar large button icon hover border color",
+                "property": "border"
+            }
+        ]
+    },
+    "opinion": {
+        "name": "Opinion",
+        "selector": ".sliderHolder .labelHolder a p, [type=range], .x_opinion_page .qSeparator hr, .x_documentation_page #pages .item hr, .x_mediaLesson_page .contentBlock hr",
+        "variables": [
+            {
+                "name": "--theme-opinion-background",
+                "label": "Opinion background color",
+                "property": null
+            },
+            {
+                "name": "--theme-opinion-text",
+                "label": "Opinion text color",
+                "property": null
+            },
+            {
+                "name": "--theme-opinion-border",
+                "label": "Opinion border",
+                "property": null
+            },
+            {
+                "name": "--theme-opinion-slider-label-text",
+                "label": "Opinion slider label text color",
+                "property": "color"
+            },
+            {
+                "name": "--theme-opinion-icon-background",
+                "label": "Opinion icon background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-opinion-icon-border",
+                "label": "Opinion icon border",
+                "property": "border"
+            },
+            {
+                "name": "--theme-opinion-icon-hover-background",
+                "label": "Opinion icon hover background color",
+                "property": null
+            },
+            {
+                "name": "--theme-opinion-icon-hover-border",
+                "label": "Opinion icon hover border",
+                "property": null
+            },
+            {
+                "name": "--theme-opinion-separator-background",
+                "label": "Opinion separator background color",
+                "property": "background"
+            }
+        ]
+    },
+    "media_image_360": {
+        "name": "360° image",
+        "selector": "#sceneLinkHolder, button.pannellumBtn.sceneMenu .sceneLink, button.pannellumBtn.sceneMenu .sceneLink:not(:last-of-type), button.pannellumBtn.sceneMenu .sceneLink.current, .pnlm-controls",
+        "variables": [
+            {
+                "name": "--theme-media-image-360-button-scene-link-holder-background",
+                "label": "Media image 360 button scene link holder background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-media-image-360-button-scene-link-background",
+                "label": "Media image 360 button scene link background color",
+                "property": "background-color"
+            },
+            {
+                "name": "--theme-media-image-360-button-scene-link-hover-border-bottom",
+                "label": "Media image 360 button scene link hover border bottom",
+                "property": "border-bottom"
+            },
+            {
+                "name": "--theme-media-image-360-button-scene-link-hover-background",
+                "label": "Media image 360 button scene link hover background color",
+                "property": "background-color"
+            },
+            {
+                "name": "--theme-media-image-360-button-scene-link-current-hover-background",
+                "label": "Media image 360 button scene link current hover background color",
+                "property": "background-color"
+            },
+            {
+                "name": "--theme-media-image-360-button-scene-link-current-background",
+                "label": "Media image 360 button scene link current background color",
+                "property": "background-color"
+            },
+            {
+                "name": "--theme-media-image-360-button-scene-link-current-text",
+                "label": "Media image 360 button scene link current text color",
+                "property": "color"
+            },
+            {
+                "name": "--theme-media-image-360-pannellum-control-background",
+                "label": "Media image 360 pannellum control background color",
+                "property": "background-color"
+            },
+            {
+                "name": "--theme-media-image-360-pannellum-control-border",
+                "label": "Media image 360 pannellum control border",
+                "property": "border"
+            },
+            {
+                "name": "--theme-media-image-360-pannellum-control-border-color",
+                "label": "Media image 360 pannellum control border color",
+                "property": "border-color"
+            }
+        ]
+    },
+    "media_transcript_reader": {
+        "name": "Transcript reader",
+        "selector": ".x_transcriptReader_page .highlight, .focusBorder",
+        "variables": [
+            {
+                "name": "--theme-media-transcript-reader-selected-background",
+                "label": "Media transcript reader selected background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-media-transcript-reader-border",
+                "label": "Media transcript reader border",
+                "property": "border-color"
+            }
+        ]
+    },
+    "media_image_sequence_hotspot_question": {
+        "name": "Image sequence and hotspot question",
+        "selector": ".x_imageSequence_page #infoHolder, .x_hotSpotQuestion_page #infoHolder, .ui-slider, .ui-slider .ui-slider-handle, .x_imageSequence_page .sliderBar.ui-slider .ui-slider-handle, .x_imageSequence_page .slider.round, .x_imageSequence_page #controlBar, .x_SictTimeline_page #pageContents .tl-text .tl-headline-date, .x_SictTimeline_page #pageContents .tl-text h3.tl-headline-date, .x_results_page #txtHolder, .x_interactiveText_page #groupInfo h3, .x_interactiveText_page #questionHolder, .x_results_page #general_summary + #specific",
+        "variables": [
+            {
+                "name": "--theme-media-image-sequence-hotspot-question-background",
+                "label": "Media image sequence hotspot question background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-media-image-sequence-hotspot-question-text",
+                "label": "Media image sequence hotspot question text color",
+                "property": null
+            },
+            {
+                "name": "--theme-media-image-sequence-hotspot-question-border",
+                "label": "Media image sequence hotspot question border",
+                "property": null
+            },
+            {
+                "name": "--theme-media-image-sequence-ui-slider-background",
+                "label": "Media image sequence ui slider background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-media-image-sequence-ui-slider-box-shadow",
+                "label": "Media image sequence ui slider box shadow",
+                "property": "box-shadow"
+            },
+            {
+                "name": "--theme-media-image-sequence-ui-slider-handle-background",
+                "label": "Media image sequence ui slider handle background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-media-image-sequence-ui-slider-handle-border",
+                "label": "Media image sequence ui slider handle border",
+                "property": "border"
+            },
+            {
+                "name": "--theme-media-image-sequence-ui-slider-handle-box-shadow",
+                "label": "Media image sequence ui slider handle box shadow",
+                "property": "box-shadow"
+            },
+            {
+                "name": "--theme-media-image-sequence-ui-slider-handle-hover-border",
+                "label": "Media image sequence ui slider handle hover border",
+                "property": "border-color"
+            },
+            {
+                "name": "--theme-media-image-sequence-search-off-background",
+                "label": "Media image sequence search off background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-media-image-sequence-divider-background",
+                "label": "Media image sequence divider background color",
+                "property": null
+            }
+        ]
+    },
+    "highlight": {
+        "name": "Highlight",
+        "selector": ".highlight",
+        "variables": [
+            {
+                "name": "--theme-highlight-background",
+                "label": "Highlight background color",
+                "property": "background"
+            }
+        ]
+    },
+    "games": {
+        "name": "Games",
+        "selector": ".x_wordsearch_page #puzzle, .x_memory_page #pageContents .card, .x_memory_page #cardTopHolder .card, .highlighted .crossword-input[type=text], #puzzle .selected, #puzzle .found, #puzzle .solved, #puzzle .complete, #puzzle .highlight, #words .wordFound",
+        "variables": [
+            {
+                "name": "--theme-game-word-search-background",
+                "label": "Game word search background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-game-memory-border",
+                "label": "Game memory border",
+                "property": null
+            },
+            {
+                "name": "--theme-game-crossword-highlight-background",
+                "label": "Game crossword highlight background color",
+                "property": "background-color"
+            },
+            {
+                "name": "--theme-game-word-search-puzzle-selected-background",
+                "label": "Game word search puzzle selected background color",
+                "property": "background-color"
+            },
+            {
+                "name": "--theme-game-word-search-puzzle-found-background",
+                "label": "Game word search puzzle found background color",
+                "property": "background-color"
+            },
+            {
+                "name": "--theme-game-word-search-puzzle-found-text",
+                "label": "Game word search puzzle found text color",
+                "property": "color"
+            },
+            {
+                "name": "--theme-game-word-search-puzzle-solved-background",
+                "label": "Game word search puzzle solved background color",
+                "property": "background-color"
+            },
+            {
+                "name": "--theme-game-word-search-puzzle-solved-text",
+                "label": "Game word search puzzle solved text color",
+                "property": "color"
+            },
+            {
+                "name": "--theme-game-word-search-puzzle-complete-background",
+                "label": "Game word search puzzle complete background color",
+                "property": "background-color"
+            },
+            {
+                "name": "--theme-game-word-search-puzzle-highlight-background",
+                "label": "Game word search puzzle highlight background color",
+                "property": "background-color"
+            },
+            {
+                "name": "--theme-game-word-search-puzzle-complete-text",
+                "label": "Game word search puzzle complete text color",
+                "property": null
+            },
+            {
+                "name": "--theme-game-word-search-puzzle-word-found-text",
+                "label": "Game word search puzzle word found text color",
+                "property": null
+            },
+            {
+                "name": "--theme-game-word-search-words-word-found-text",
+                "label": "Game word search words word found text color",
+                "property": "color"
+            }
+        ]
+    },
+    "links_feeds": {
+        "name": "Links and feeds",
+        "selector": "div#shorturltodisplay a, .x_rss_page #resultsHolder .s, .x_rssdownload_page #resultsHolder > div, .x_rss_page #resultsHolder .shadedDiv, .x_rssdownload_page #resultsHolder .shadedDiv, .x_rss_page #resultsHolder div p",
+        "variables": [
+            {
+                "name": "--theme-link-feed-qr-code-link-text",
+                "label": "Link feed qr code link text color",
+                "property": "color"
+            },
+            {
+                "name": "--theme-link-feed-rss-feed-results-holder-background",
+                "label": "Link feed rss feed results holder background color",
+                "property": "background-color"
+            },
+            {
+                "name": "--theme-link-feed-rss-feed-results-holder-text",
+                "label": "Link feed rss feed results holder text color",
+                "property": "color"
+            }
+        ]
+    },
+    "extra_properties": {
+        "name": "Extra properties",
+        "selector": null,
+        "variables": []
+    },
+    "lightbox": {
+        "name": "Lightbox",
+        "selector": null,
+        "variables": []
+    },
+    "dialog": {
+        "name": "Dialogs",
+        "selector": ".ui-dialog .ui-widget-header, .ui-dialog.ui-widget, .ui-dialog .ui-dialog-titlebar button.ui-widget, #menuItems .menuItem, #menuItems .chapterItem, #menuItems .menuItem.current, #menuItems .chapterHolder .chapterItem a, #menuItems .chapterHolder .chapterItem.ui-state-active",
+        "variables": [
+            {
+                "name": "--theme-dialog-header-background",
+                "label": "Dialog header background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-dialog-header-text",
+                "label": "Dialog header text color",
+                "property": "color"
+            },
+            {
+                "name": "--theme-dialog-border",
+                "label": "Dialog border",
+                "property": "border"
+            },
+            {
+                "name": "--theme-dialog-close-background",
+                "label": "Dialog close background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-dialog-close-text",
+                "label": "Dialog close text color",
+                "property": "color"
+            },
+            {
+                "name": "--theme-dialog-close-border",
+                "label": "Dialog close border",
+                "property": null
+            },
+            {
+                "name": "--theme-dialog-close-hover-text",
+                "label": "Dialog close hover text color",
+                "property": "color"
+            },
+            {
+                "name": "--theme-dialog-menu-item-background",
+                "label": "Dialog menu item background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-dialog-menu-item-text",
+                "label": "Dialog menu item text color",
+                "property": "color"
+            },
+            {
+                "name": "--theme-dialog-menu-item-border",
+                "label": "Dialog menu item border",
+                "property": "border"
+            },
+            {
+                "name": "--theme-dialog-menu-item-hover-background",
+                "label": "Dialog menu item hover background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-dialog-menu-item-hover-text",
+                "label": "Dialog menu item hover text color",
+                "property": "color"
+            },
+            {
+                "name": "--theme-dialog-menu-item-hover-border",
+                "label": "Dialog menu item hover border",
+                "property": "border-color"
+            },
+            {
+                "name": "--theme-dialog-menu-item-current-border",
+                "label": "Dialog menu item current border",
+                "property": "border"
+            },
+            {
+                "name": "--theme-dialog-menu-chapter-link-background",
+                "label": "Dialog menu chapter link background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-dialog-menu-chapter-link-border-color",
+                "label": "Dialog menu chapter link border color",
+                "property": "border-color"
+            },
+            {
+                "name": "--theme-dialog-menu-chapter-link-text",
+                "label": "Dialog menu chapter link text color",
+                "property": "color"
+            },
+            {
+                "name": "--theme-dialog-menu-chapter-active-background",
+                "label": "Dialog menu chapter active background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-dialog-menu-chapter-active-border-color",
+                "label": "Dialog menu chapter active border color",
+                "property": "border-color"
+            }
+        ]
+    },
+    "resources": {
+        "name": "Resources",
+        "selector": "#x_pageResourcesBtn.ui-button-icon-only, #x_pageResourcesBtn .resourceNumber, #x_pageResourcesBtn.ui-button-icon-only .resourceNumber",
+        "variables": [
+            {
+                "name": "--theme-resources-button-icon",
+                "label": "Resources button icon",
+                "property": "color"
+            },
+            {
+                "name": "--theme-resources-badge-background",
+                "label": "Resources badge background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-resources-badge-text",
+                "label": "Resources badge text color",
+                "property": "color"
+            },
+            {
+                "name": "--theme-resources-badge-hover-background",
+                "label": "Resources badge hover background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-resources-badge-hover-text",
+                "label": "Resources badge hover text color",
+                "property": "color"
+            }
+        ]
+    },
+    "glossary": {
+        "name": "Glossary",
+        "selector": ".x_tooltip, #x_pageDiv span.x_glossary, table.glossary tr td:first-child, table.glossary tr.shaded",
+        "variables": [
+            {
+                "name": "--theme-glossary-tooltip-background",
+                "label": "Glossary tooltip background color",
+                "property": "background-color"
+            },
+            {
+                "name": "--theme-glossary-tooltip-text",
+                "label": "Glossary tooltip text color",
+                "property": "color"
+            },
+            {
+                "name": "--theme-glossary-tooltip-border",
+                "label": "Glossary tooltip border",
+                "property": "border"
+            },
+            {
+                "name": "--theme-glossary-text",
+                "label": "Glossary text color",
+                "property": "color"
+            },
+            {
+                "name": "--theme-glossary-hover-background",
+                "label": "Glossary hover background color",
+                "property": "color"
+            },
+            {
+                "name": "--theme-glossary-tr-border",
+                "label": "Glossary tr border",
+                "property": "border-right-color"
+            },
+            {
+                "name": "--theme-glossary-td-shaded-background",
+                "label": "Glossary td shaded background color",
+                "property": "background"
+            }
+        ]
+    },
+    "audio": {
+        "name": "Audio",
+        "selector": null,
+        "variables": [
+            {
+                "name": "--theme-audio-background",
+                "label": "Audio background color",
+                "property": null
+            }
+        ]
+    },
+    "page_timer": {
+        "name": "Page timer",
+        "selector": "#x_pageTimer",
+        "variables": [
+            {
+                "name": "--theme-timer-background",
+                "label": "Timer background color",
+                "property": "background"
+            }
+        ]
+    },
+    "hotspot_option_highlighting": {
+        "name": "Hotspot options",
+        "selector": null,
+        "variables": [
+            {
+                "name": "--theme-hotspot-option-background",
+                "label": "Hotspot option background color",
+                "property": null
+            },
+            {
+                "name": "--theme-hotspot-option-text",
+                "label": "Hotspot option text color",
+                "property": null
+            },
+            {
+                "name": "--theme-hotspot-option-border",
+                "label": "Hotspot option border",
+                "property": null
+            },
+            {
+                "name": "--theme-hotspot-option-hover-border",
+                "label": "Hotspot option hover border",
+                "property": null
+            }
+        ]
+    },
+    "image_sequence_view_menu": {
+        "name": "Image sequence view menu",
+        "selector": null,
+        "variables": [
+            {
+                "name": "--theme-thumbnail-menu-background",
+                "label": "Thumbnail menu background color",
+                "property": null
+            },
+            {
+                "name": "--theme-thumbnail-menu-selected-border",
+                "label": "Thumbnail menu selected border",
+                "property": null
+            }
+        ]
+    },
+    "image_magnifier": {
+        "name": "Image magnifier",
+        "selector": null,
+        "variables": [
+            {
+                "name": "--theme-image-magnifier-border",
+                "label": "Image magnifier border",
+                "property": null
+            }
+        ]
+    },
+    "play_all": {
+        "name": "Play all",
+        "selector": null,
+        "variables": [
+            {
+                "name": "--theme-playall-thumbnail-border",
+                "label": "Playall thumbnail border",
+                "property": null
+            },
+            {
+                "name": "--theme-playall-thumbnail-hover-border",
+                "label": "Playall thumbnail hover border",
+                "property": null
+            },
+            {
+                "name": "--theme-playall-thumbnail-selected-border",
+                "label": "Playall thumbnail selected border",
+                "property": null
+            }
+        ]
+    },
+    "subpage_navigation": {
+        "name": "Subpage navigation",
+        "selector": null,
+        "variables": [
+            {
+                "name": "--theme-subpage-navigation-background",
+                "label": "Subpage navigation background color",
+                "property": null
+            },
+            {
+                "name": "--theme-subpage-navigation-text",
+                "label": "Subpage navigation text color",
+                "property": null
+            },
+            {
+                "name": "--theme-subpage-navigation-selected-background",
+                "label": "Subpage navigation selected background color",
+                "property": null
+            }
+        ]
+    },
+    "input_range": {
+        "name": "Range sliders",
+        "selector": "[type=range]",
+        "variables": [
+            {
+                "name": "--theme-input-range-thumb-focus-border-color",
+                "label": "Input range thumb focus border color",
+                "property": "border-color"
+            },
+            {
+                "name": "--theme-input-range-thumb-active-border-color",
+                "label": "Input range thumb active border color",
+                "property": "border-color"
+            },
+            {
+                "name": "--theme-input-range-thumb-hover-border-color",
+                "label": "Input range thumb hover border color",
+                "property": "border-color"
+            },
+            {
+                "name": "--theme-input-range-track-box-shadow-color-1",
+                "label": "Input range track box shadow color 1",
+                "property": "box-shadow"
+            },
+            {
+                "name": "--theme-input-range-track-box-shadow-color-2",
+                "label": "Input range track box shadow color 2",
+                "property": "box-shadow"
+            },
+            {
+                "name": "--theme-input-range-track-background",
+                "label": "Input range track background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-input-range-thumb-box-shadow-color-1",
+                "label": "Input range thumb box shadow color 1",
+                "property": "box-shadow"
+            },
+            {
+                "name": "--theme-input-range-thumb-box-shadow-color-2",
+                "label": "Input range thumb box shadow color 2",
+                "property": "box-shadow"
+            },
+            {
+                "name": "--theme-input-range-track-border-color",
+                "label": "Input range track border color",
+                "property": "border"
+            },
+            {
+                "name": "--theme-input-range-legacy-track-background",
+                "label": "Input range legacy track background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-input-range-legacy-track-border-color",
+                "label": "Input range legacy track border color",
+                "property": "border-color"
+            },
+            {
+                "name": "--theme-input-range-legacy-track-text",
+                "label": "Input range legacy track text color",
+                "property": "color"
+            },
+            {
+                "name": "--theme-input-range-legacy-fill-lower-box-shadow-color-1",
+                "label": "Input range legacy fill lower box shadow color 1",
+                "property": "box-shadow"
+            },
+            {
+                "name": "--theme-input-range-legacy-fill-lower-box-shadow-color-2",
+                "label": "Input range legacy fill lower box shadow color 2",
+                "property": "box-shadow"
+            },
+            {
+                "name": "--theme-input-range-legacy-fill-lower-background",
+                "label": "Input range legacy fill lower background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-input-range-legacy-fill-lower-border-color",
+                "label": "Input range legacy fill lower border color",
+                "property": "border"
+            },
+            {
+                "name": "--theme-input-range-legacy-fill-upper-box-shadow-color-1",
+                "label": "Input range legacy fill upper box shadow color 1",
+                "property": "box-shadow"
+            },
+            {
+                "name": "--theme-input-range-legacy-fill-upper-box-shadow-color-2",
+                "label": "Input range legacy fill upper box shadow color 2",
+                "property": "box-shadow"
+            },
+            {
+                "name": "--theme-input-range-legacy-fill-upper-background",
+                "label": "Input range legacy fill upper background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-input-range-legacy-fill-upper-border-color",
+                "label": "Input range legacy fill upper border color",
+                "property": "border"
+            },
+            {
+                "name": "--theme-input-range-legacy-thumb-box-shadow-color-1",
+                "label": "Input range legacy thumb box shadow color 1",
+                "property": "box-shadow"
+            },
+            {
+                "name": "--theme-input-range-legacy-thumb-box-shadow-color-2",
+                "label": "Input range legacy thumb box shadow color 2",
+                "property": "box-shadow"
+            },
+            {
+                "name": "--theme-input-range-legacy-thumb-background",
+                "label": "Input range legacy thumb background color",
+                "property": "background"
+            },
+            {
+                "name": "--theme-input-range-legacy-thumb-border-color",
+                "label": "Input range legacy thumb border color",
+                "property": "border"
+            }
+        ]
+    }
+}

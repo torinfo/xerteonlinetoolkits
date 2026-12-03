@@ -1,0 +1,53 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="stylesheet" href="editor.css">
+     <script src="editor.js" defer></script>
+    <title>XOT1 Thema editor</title>
+</head>
+<body>
+   <header>
+    <div>
+        <h1>XOT1 Thema editor</h1>
+        <p>Pas je thema aan in een leerobject-preview</p>
+    </div>
+    <div class="actions">
+        <button id="open">CSS-bestand openen</button>
+        <button id="save" class="primary" disabled>Opslaan</button>
+        <button id="reset">Herstellen</button>
+        <button id="download" class="primary">Download</button>
+    </div>
+   </header>
+   <main>
+    <section class="card">
+        <div class="bar">
+            <h2>Live voorbeeld</h2>
+            <div class="muted">Klik een onderdeel om de bijhorende variabelen te bekijken.</div>
+            <button id="all" style="margin-top: 10px;">Alle variabelen</button>
+            <span id="status" class="muted">
+            </span>
+        </div>
+        <div class="bar">
+            <label for="component">Onderdeel bekijken</label>
+            <select id="component" style="max-width: 100%;padding: 8px;">
+            </select>
+            <p class="muted">Kies een voorbeeldscherm. Klik op een onderdeel voor de kleuren</p>
+        </div>
+        <iframe id="preview" title="Voorbeeld van xot1 thema" sandbox="allow-same-origin">
+        </iframe>
+    </section>
+    <aside class="card">
+        <div class="bar">
+            <h2 id="selection">Alle variabelen</h2>
+            <input id="search" type="search" placeholder="Zoek bijvoorbeeld header of footer" aria-label="Zoek variabelen">
+            <div id="count" class="muted" style="margin-top: 8px;">
+            </div>
+            <div class="warn">Wijzigingen verschijnen direct. Gebruik Download om je CSS-bestand op te slaan. Kies eerst CSS-bestand openen. Opslaan werkt daarna rechtstreeks het gekozen bestand bij. Download blijft ook beschikbaar </div>
+        </div>
+        <div id="controls" class="controls">
+        </div>
+    </aside>
+   </main>
+</body>
+</html>
