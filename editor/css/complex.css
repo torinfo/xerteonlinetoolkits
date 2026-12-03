@@ -1118,6 +1118,10 @@ div.hotspotEditor, div.synchPointPicker {
 	background-color: #f0f0f2;
 }
 
+div.synchPointPicker:not(.audio) {
+	width: min(850px, 85vw);
+}
+
 div.synchPointPicker .synchPointPicker__body {
 	margin: 10px;
 	padding: 10px;
@@ -1135,7 +1139,7 @@ div.synchPointPicker:not(.audio) .synchPointPicker__mediaHolder {
 	aspect-ratio: 16 / 9;
 }
 
-div.synchPointPicker .popcornMedia.embed {
+div.synchPointPicker .popcornMedia {
 	width: 100%;
 	height: 100%;
 }
@@ -1162,10 +1166,6 @@ div.synchPointPicker .popcornMedia {
 
 table.synchPointField td {
 	vertical-align: middle;
-}
-
-.synchPointPicker.featherlight-inner .mejs__time {
-	height: auto;
 }
 
 .instructions{

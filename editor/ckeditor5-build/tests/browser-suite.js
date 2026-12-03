@@ -12,6 +12,7 @@ export const browserChecks = [
 	{ name: 'Site uploaded-video playback', url: 'site-media-playback.html' },
 	{ name: 'Site native video fullscreen return', url: 'site-native-fullscreen.html' },
 	{ name: 'Nottingham video panel sizing', url: 'nottingham-video-sizing.html' },
+	{ name: 'Sync point picker uploaded video', url: 'sync-point-picker.html' },
 	{ name: 'Native video fullscreen return', url: 'native-video-fullscreen.html' },
 	{ name: 'Established video and audio skin', url: 'player-skin.html' },
 	{ name: 'General iframe insertion and legacy properties', url: 'iframe-properties.html' },
