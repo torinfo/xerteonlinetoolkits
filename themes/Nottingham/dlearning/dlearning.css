@@ -421,6 +421,18 @@ body:not(.sb_right):not(.sb_left) #x_headerBlock {
 /* Styling for Button Navigator page */
 .x_nav_page #pageContents.button button.selected {
   background-color: var(--theme-button-navigator-background-selected); 
+  color: var(--theme-button-navigator-text-selected);
+}
+
+/* Button Navigator - Hover button text color */
+.x_nav_page #pageContents.button button:not(.selected):hover,
+.x_nav_page #pageContents.button button:not(.selected):focus {
+  color: var(--theme-button-navigator-text-hover);
+  background-color: var(--theme-button-navigator-background-hover);
+}
+/* Button Navigator - Default button text color */
+.x_nav_page #pageContents.button button:not(.selected) {
+  color: var(--theme-button-navigator-text);
 }
 
 /* Round control button of Flashcards */

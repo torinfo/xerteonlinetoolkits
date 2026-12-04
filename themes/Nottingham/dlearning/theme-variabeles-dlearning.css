@@ -107,49 +107,61 @@
   /*
      Navigators, tabs, accordions and interactive lists - General styling of the navigators, tabs, accordions and interactive lists in the theme
   */
-  --theme-navigator-accordion-background: var(--color-surface); /*Background color of the navigator accordion*/
-  --theme-navigation-accordion-text: var(--color-text); /*Text color of the navigator accordion*/
-  --theme-navigation-accordion-hover-background: var(--color-accent-1); /*Background color of the navigator accordion on hover/focus/active*/
-  --theme-navigation-accordion-active-background: var(--color-accent-2); /*Background color of the active navigation item*/
-  --theme-navigation-accordion-active-text: var(--color-text); /*Text color of the active navigation item*/
+  --theme-navigator-background: var(--color-surface); /*Background color of the navigator*/
+  --theme-navigator-text: var(--color-text); /*Text color of the navigator*/
+  --theme-navigator-hover-background: var(--color-accent-1); /*Background color of the navigator on hover/focus/active*/
+  --theme-navigator-hover-text: var(--color-text); /*Text color of the navigator on hover/focus/active*/
+  --theme-navigator-active-background: var(--color-accent-2); /*Background color of the active navigation item*/
+  --theme-navigator-active-text: var(--color-text); /*Text color of the active navigation item*/
+
+
+
+  --theme-navigator-accordion-background: var(--theme-navigator-background); /*Background color of the navigator accordion*/
+  --theme-navigation-accordion-text: var(--theme-navigator-text); /*Text color of the navigator accordion*/
+  --theme-navigation-accordion-hover-background: var(--theme-navigator-hover-background);/*Background color of the navigator accordion on hover/focus/active*/
+  --theme-navigation-accordion-active-background: var(--theme-navigator-active-background);/*Background color of the active navigation item*/
+  --theme-navigation-accordion-active-text: var(--theme-navigator-active-text); /*Text color of the active navigation item*/
   --theme-navigation-accordion-icon-color: var(--color-text); /*Color of the icon in the navigator accordion*/
 
+  --theme-navigation-accordion-content-background: var(--theme-panel-background); /*Background color of content below the navigator accordion*/
 
   --theme-navigation-content-background: var(--theme-panel-background); /*Background color of content below tabs/accordion*/
-  --theme-navigation-content-text: var(--color-text); /*Text color of content below tabs/accordion*/
+  --theme-navigation-content-text: var(--theme-primary-text); /*Text color of content below tabs/accordion*/
 
-  --theme-navigation-list-close-button-text: var(--color-primary); /*Text color of the close button in the navigation list*/
+  --theme-navigation-list-close-button-text: #222222; /*Text color of the close button in the navigation list*/
   --theme-navigation-list-close-button-hover-text: #4078C0; /*Text color of the close button in the navigation list on hover/focus/active*/
   --theme-navigation-list-visited-link-text: #4078C0; /*Text color of the visited link in the navigation list*/
 
   --theme-tab-navigator-tab-holder-background: none; /*Background color of the tab holder in the tab navigator*/
-  --theme-tab-navigator-tab-holder-border-bottom: var(--color-accent-2); /*Border color of the tab holder in the tab navigator*/
+  --theme-tab-navigator-tab-holder-border-bottom: var(--color-surface); /*Border color of the tab holder in the tab navigator*/
   
-  --theme-tab-navigator-background: var(--color-surface); /*Background color of the tab navigator*/
-  --theme-tab-navigator-text: var(--color-text); /*Text color of the tab navigator*/
+  --theme-tab-navigator-background: var(--theme-navigator-background); /*Background color of the tab navigator*/
+  --theme-tab-navigator-text: var(--theme-navigator-text); /*Text color of the tab navigator*/
   --theme-tab-navigator-content-background: var(--theme-panel-background); /*Background color of content below the tab navigator*/
   --theme-tab-navigator-border: none; /*Border color of the tab navigator*/
-  --theme-tab-navigator-active-background: var(--color-accent-2); /*Background color of the active tab in the tab navigator*/
-  --theme-tab-navigator-hover-background: var(--color-accent-1); /*Background color of the tab in the tab navigator on hover/focus/active*/
+  --theme-tab-navigator-active-background: var(--theme-navigator-active-background); /*Background color of the active tab in the tab navigator*/
+  --theme-tab-navigator-hover-background: var(--theme-navigator-hover-background); /*Background color of the tab in the tab navigator on hover/focus/active*/
 
-  
-  --theme-interactivity-interactive-text-list-item-background:  var(--color-accent-1); /*Background color of the list item in the interactive text*/
-  --theme-interactivity-interactive-text-list-item-hover-background: var(--color-accent-2); /*Background color of the list item in the interactive text on hover/focus/active*/
+  --theme-interactivity-interactive-text-list-item-background: var(--theme-navigator-background);/*Background color of the list item in the interactive text*/
+  --theme-interactivity-interactive-text-list-item-hover-background: var(--theme-navigator-hover-background); /*Background color of the list item in the interactive text on hover/focus/active*/
 
-  --theme-button-navigator-background-selected: var(--color-background); /*Background color of the selected button in the button navigator*/
+  --theme-button-navigator-text: var(--theme-navigator-text); /*Text color of the button in the button navigator*/
+  --theme-button-navigator-background-selected: #ffffff;/*Background color of the selected button in the button navigator*/
+  --theme-button-navigator-text-selected: var(--theme-navigator-active-text); /*Text color of the selected button in the button navigator*/
+ 
+  --theme-button-navigator-background-hover: var(--theme-navigator-hover-background); /*Background color of the button in the button navigator on hover/focus/active*/
+  --theme-button-navigator-text-hover: var(--theme-navigator-hover-text); /*Text color of the button in the button navigator on hover/focus/active*/
 
-  --theme-navigator-interactive-list-item-background: var(--color-surface); /*Background color of the navigator and interactive list*/
-  --theme-navigator-interactive-list-item-text: var(--color-text); /*Text color of the navigator and interactive list*/
-  --theme-navigator-interactive-list-item-hover-background: var(--color-accent-1); /*Background color of the navigator and interactive list on hover/focus/active*/
-  --theme-navigator-interactive-list-item-hover-text: var(--color-text); /*Text color of the navigator and interactive list on hover/focus/active*/
+  --theme-navigator-interactive-list-item-background: var(--theme-navigator-background); /*Background color of the navigator and interactive list*/
+  --theme-navigator-interactive-list-item-text: var(--theme-navigator-text); /*Text color of the navigator and interactive list*/
+  --theme-navigator-interactive-list-item-hover-background: var(--theme-navigator-hover-background); /*Background color of the navigator and interactive list on hover/focus/active*/
+  --theme-navigator-interactive-list-item-hover-text: var(--theme-navigator-hover-text); /*Text color of the navigator and interactive list on hover/focus/active*/
 
-  --theme-multi-navigator-text-holder-border: var(--color-surface); /*Border color of the text holder in the multi navigator*/
+  --theme-multi-navigator-text-holder-border: #ebebeb; /*Border color of the text holder in the multi navigator*/
 
-
-  --theme-button-navigator-content-selected-background: var(--color-accent-1);  /*Background color of the selected button in the button navigator.*/
+  --theme-button-navigator-content-selected-background: #cfcfcf;  /*Background color of the selected button in the button navigator.*/
 
  
-
 
   /*
     Interactivity - General styling of the interactivity in the theme

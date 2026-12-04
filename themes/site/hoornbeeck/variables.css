@@ -2,12 +2,14 @@
 
     /* COLOR VARIABLES OF THIS THEME */
     --color-primary:  #00a9a3; /* Primary color */
+    --color-primary-2: #99ddda; /* Primary color 2 */
+    --color-primary-lighter: rgba(0, 169, 163, 0.3);
     --color-primary-white: #ffffff; /* Primary color white */
     --color-secondary: #f5ba36; /* Secondary color */
 
     --color-surface: #e0ecec;  /* Background for cards and sections */
 
-    --color-dark-text: #000000; /* Dark text color */
+    --color-dark-text: #232323; /* Dark text color */
 
     --color-accent-1: #0092FF;        /* Additional accent color 1 */
     --color-accent-2: #6F41AB;        /* Additional accent color 2 */
@@ -44,11 +46,11 @@
 
 
     /* NAVBAR */
-    --navbar-inverse-inner-background-color: var(--color-primary); /* Background color of the navbar */
-    --navbar-inverse-inner-background-image: url("./images/Logo.png"); /* Background image of the navbar */
-    --navbar-inverse-inner-border-color: var(--color-primary); /* Border color of the navbar */
+    --navbar-inverse-inner-background-color: var(--color-primary-2); /* Background color of the navbar */
+    --navbar-inverse-inner-background-image: url("./images/Hoornbeeck_logo.png"); /* Background image of the navbar */
+    --navbar-inverse-inner-border-color: var(--color-primary-2); /* Border color of the navbar */
 
-    --navbar-inverse-inner-nav-li-a-text-color: var(--color-primary-white); /* Text color of the navbar links */
+    --navbar-inverse-inner-nav-li-a-text-color: var(--color-dark-text); /* Text color of the navbar links */
 
     --navbar-inverse-inner-nav-li-a-hover-text-color: var(--color-dark-text); /* Text color of the navbar links on hover */
     --navbar-inverse-inner-nav-li-a-hover-background-color: var(--color-secondary); /* Background color of the navbar links on hover */
@@ -60,46 +62,57 @@
     --navbar-inverse-inner-nav-li-active-page-text-color: var(--color-dark-text); /* Text color of the active page link in the navbar */
 
     --navbar-inverse-text-color: var(--color-primary-white); /* Brand and navigation link text color */
-    --navbar-inverse-text-shadow-color: rgba(0, 0, 0, 0.25); /* Brand and navigation link text shadow 
+    --navbar-inverse-text-shadow-color: rgba(0, 0, 0, 0.25); /* Brand and navigation link text shadow */
+
+    --navbar-inverse-icon-bar-background-color: var(--color-primary); /* Background color of the navbar icon bars */    
 
 
     /* JUMBOTRON */
-    --jumbotron-background-color: #009a9a; /* Background color of the jumbotron */
-    --jumbotron-text-color: var(  --color-primary-white); /* Text color of the jumbotron */
-    --jumbotron-h1-color: var(  --color-primary-white);/* Color of the h1 in the jumbotron */
+    --jumbotron-background-color: var(--color-primary-2); /* Background color of the jumbotron */
+    --jumbotron-text-color: var(--color-dark-text); /* Text color of the jumbotron */
+    --jumbotron-h1-color: var(--color-dark-text);/* Color of the h1 in the jumbotron */
 
     
     /*TABLE OF CONTENTS*/
-    --toc-navigator-sidebar-background-color: #f4f4f4; /* Background color of the sidebar in the navigator */
+    --toc-navigator-sidebar-background-color: var(--color-primary-2); /* Background color of the sidebar in the navigator */
     --toc-navigator-sidebar-border-color: var(--color-primary); /* Border color of the sidebar in the navigator */
 
     --toc-active-text-shadow-color: rgba(0, 0, 0, 0.15); /* Active link text shadow color */
     --toc-active-box-shadow-left-color: rgba(0, 0, 0, 0.1); /* Active link left inner shadow color */
     --toc-active-box-shadow-right-color: rgba(0, 0, 0, 0.1); /* Active link right inner shadow color */
 
-    --toc-navigator-nav-list-active-background-color: var(--color-primary); /* Background color of the active link in the navigator */
-    
-    --toc-navigator-nav-list-hover-background-color: var(--color-secondary); /* Background color of the link on hover in the navigator */
-    --toc-navigator-nav-list-hover-text-color: var(--color-primary-white); /* Text color of the link on hover in the navigator */
+    --toc-navigator-nav-list-background-color: ; /* Background color of the navigator */
+    --toc-navigator-nav-list-text-color: var(--color-dark-text); /* Text color of the navigator */
 
+    --toc-navigator-nav-list-active-background-color: var(--color-secondary); /* Background color of the active link in the navigator */
+    --toc-navigator-nav-list-active-text-color: var(--color-dark-text); /* Text color of the active link in the navigator */
+    --toc-navigator-nav-list-active-border-color: none; /* Border color of the active link in the navigator */
+
+    --toc-navigator-nav-list-hover-background-color: var(--color-secondary); /* Background color of the link on hover in the navigator */
+    --toc-navigator-nav-list-hover-text-color: var(--color-dark-text); /* Text color of the link on hover in the navigator */
+
+    
     /*Heading and other text changes*/
     --h1-h2-section-title-color: var(--color-primary); /* Color of h1 and h2 section titles */
-    --h2-h3-h4-h5-h6-text-color: var(--color-dark-text); /* Color of h2, h3, h4, h5, and h6 headings */
-    --link-color: var(--color-primary); /* Color of links */
-    --link-hover-color: var(--color-secondary); /* Color of links on hover */
+    --h2-h3-h4-h5-h6-text-color: var(--color-primary); /* Color of h2, h3, h4, h5, and h6 headings */
+    --link-color: var(--color-dark-text); /* Color of links */
+    --link-hover-color: var(--color-primary); /* Color of links on hover */
 
 
     /* ACCORDION */
     --accordion-heading-background-color: var(--color-primary); /* Background color of the accordion heading */
     --accordion-heading-text-color: var(--color-primary-white); /* Text color of the accordion heading */
 
+    --accordion-heading-hover-background-color: var(--color-secondary); /* Background color of the accordion heading on hover */
+    --accordion-heading-hover-text-color: var(--color-primary-white); /* Text color of the accordion heading on hover */
+
     /* TABS */
     --nav-tabs-background-color: var(--color-primary); /* Background color of the tabs */
     --nav-tabs-text-color: var(--color-primary-white); /* Text color of the tabs */
     --nav-tabs-border-color: var(--color-primary); /* Border color of the tabs */
 
-    --nav-tabs-hover-background-color: #eeeeee; /* Background color of the tabs on hover */
-    --nav-tabs-hover-text-color: ; /* Text color of the
+    --nav-tabs-hover-background-color: var(--color-secondary); /* Background color of the tabs on hover */
+    --nav-tabs-hover-text-color: var(--color-primary-white); /* Text color of the tabs on hover */
 
     /* FOOTER */
     --footer-background-color: var(--color-primary); /* Background color of the footer */
@@ -108,7 +121,10 @@
     --footer-border-color: #ffffff; /* Border color of the footer */
 
     /* NAV-PILLS */
-    --nav-pills-active-background-color: var(--color-primary); /* Background color of the active pill */
+    --nav-pills-background-color: var(--color-primary); /* Background color of the pills */
+    --nav-pills-text-color: var(--color-primary-white); /* Text color of the pills */
+
+    --nav-pills-active-background-color: var(--color-secondary); /* Background color of the active pill */
     --nav-pills-active-text-color: var(--color-primary-white); /* Text color of the active pill */
     --nav-pills-hover-background-color: var(--color-secondary); /* Background color of the hover pill */
     --nav-pills-hover-text-color: var(--color-primary-white); /* Text color of the hover pill */
@@ -130,13 +146,13 @@
 
     /*TOP-ROUND*/
     --top-round-background-color: #e5e5e5; /* Background color of the top-round element */
-    --top-round-text-color: #575757; /* Text color of the top-round element */
+    --top-round-text-color: var(--color-primary); /* Text color of the top-round element */
 
     --top-round-hover-background-color: #e0e0e0; /* Background color of the top-round element on hover */
-    --top-round-hover-text-color: #424242; /* Text color of the top-round element on hover */
+    --top-round-hover-text-color: var(--color-primary); /* Text color of the top-round element on hover */
 
     /* GLOSSARY */
-    --glossary-link-color: var(--color-accent-3); /* Color of glossary links */
+    --glossary-link-color: var(--color-dark-text); /* Color of glossary links */
 
     --glossary-background-color: var(--color-primary); /* Background color of glossary tips */
     --glossary-text-color: var(--color-primary-white); /* Text color of glossary tips */
@@ -146,13 +162,15 @@
     --table-striped-text-color: var(--color-primary-white); /* Text color of striped table rows */
 
     /* ALTERNATING SECTIONS */
-    --section-even-background-color: #fbfbfb; /* Even section background color */
-    --section-odd-background-color: #e9e9e9;  /* Odd section background color */
+    --section-even-background-color: #f1f1f1; /* Even section background color */
+    --section-odd-background-color: #e0ecec; /* Odd section background color */
 
     /* BACK TO TOP SKIP LINK */
-    --skip-link-background-color: #000000; /* Background color of the skip link */
+    --skip-link-background-color: var(--color-primary); /* Background color of the skip link */
     --skip-link-text-color: var(--color-primary-white); /* Text color of the skip link */
   
+    /* BULLETS - General styling of the bullets in the theme */
+    --custom-bullet-color: var(--color-primary);  /*Color of the bullets symbol in the theme*/
 
 
     

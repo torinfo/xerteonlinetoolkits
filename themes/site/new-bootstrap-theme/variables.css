@@ -64,8 +64,12 @@
     --toc-active-box-shadow-left-color: rgba(0, 0, 0, 0.1); /* Active link left inner shadow color */
     --toc-active-box-shadow-right-color: rgba(0, 0, 0, 0.1); /* Active link right inner shadow color */
 
+    --toc-navigator-nav-list-background-color: var(--color-primary-lighter); /* Background color of the navigator */
+    --toc-navigator-nav-list-text-color: var(--color-primary); /* Text color of
+
     --toc-navigator-nav-list-active-background-color: var(--color-primary); /* Background color of the active link in the navigator */
-    
+    --toc-navigator-nav-list-active-text-color: var(--color-light-text); /* Text color of the active link in the navigator */
+
     --toc-navigator-nav-list-hover-background-color: var(--color-secondary); /* Background color of the link on hover in the navigator */
     --toc-navigator-nav-list-hover-text-color: var(  --color-light-text); /* Text color of the link on hover in the navigator */
 

@@ -516,6 +516,7 @@ a:hover {
 
 .nav-list > .active > a, .nav-list > .active > a:hover, .nav-list > .active > a:focus {
   background-color: var(--toc-navigator-nav-list-active-background-color);
+  color: var(--toc-navigator-nav-list-active-text-color);
 }
 
 .nav-list > li > a, .nav-list .nav-header {
@@ -524,6 +525,8 @@ a:hover {
 
 .bs-docs-sidenav > li > a {
   border: 1px solid var(--toc-navigator-sidebar-border-color);
+  background-color: var(--toc-navigator-nav-list-background-color);
+  color: var(--toc-navigator-nav-list-text-color);
 }
 
 .bs-docs-sidenav > li:first-child > a {
@@ -547,8 +550,8 @@ a:hover {
 }
 
 .bs-docs-sidenav > li > a:hover {
-  background-color: var(--toc-navigator-nav-list-hover-background-color);
-  color: var(--toc-navigator-nav-list-hover-text-color);
+  background-color: var(--toc-navigator-nav-list-hover-background-color) !important;
+  color: var(--toc-navigator-nav-list-hover-text-color) !important;
 }
 
 .bs-docs-sidenav a:hover .icon-chevron-right {
@@ -643,6 +646,7 @@ a:hover {
 /* --GLOSSARY-------------------------------------------------------------- */
 a.glossary:link, a.glossary:visited, a.glossary:hover, a.glossary:active {
   color: var(--glossary-link-color);
+  font-weight: bold;
 }
 
 .glossaryTip {

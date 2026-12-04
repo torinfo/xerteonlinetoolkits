@@ -48,6 +48,14 @@
   font-display: swap;
 }
 
+/* Hoornbeeck bullet font */
+@font-face {
+  font-family: "HBC Bullet Points";
+  src: url("./fonts/HBC_Bullet_Points_Kleiner.ttf") format("truetype");
+}
+
+
+
 /*start here and set the default values for all the variables*/
 .panel1 {
   border-radius: 1vmin;
@@ -522,9 +530,9 @@ a:hover {
   background-color: var(--navbar-inverse-inner-background-color);
   background-image: var(--navbar-inverse-inner-background-image);
   background-repeat: no-repeat;
-  background-position: 15px center;
+  background-position: left top;
   background-size: 160px auto;
-  min-height: 55px;
+  min-height: 85px;
   border-color: var(--navbar-inverse-inner-border-color);
   filter: none;
 }
@@ -568,6 +576,15 @@ a:hover {
   text-decoration: none;
 }
 
+.navbar .btn-navbar .icon-bar {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background-color: var(--navbar-inverse-icon-bar-background-color);
+  border-radius: 1px;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+}
+
 /* --TABLE OF CONTENTS-------------------------------------------------------------- */
 .bs-docs-sidenav {
   background-color: var(--toc-navigator-sidebar-background-color);
@@ -578,6 +595,8 @@ a:hover {
 
 .nav-list > .active > a, .nav-list > .active > a:hover, .nav-list > .active > a:focus {
   background-color: var(--toc-navigator-nav-list-active-background-color);
+   color: var(--toc-navigator-nav-list-active-text-color);
+  /* border: var(--toc-navigator-nav-list-active-border-color);*/
 }
 
 .nav-list > li > a, .nav-list .nav-header {
@@ -586,6 +605,12 @@ a:hover {
 
 .bs-docs-sidenav > li > a {
   border: 1px solid var(--toc-navigator-sidebar-border-color);
+  background-color: var(--toc-navigator-nav-list-background-color);
+  color: var(--toc-navigator-nav-list-text-color);
+  
+}
+.bs-docs-sidenav > li + li > a {
+  border-top: 0;
 }
 
 .bs-docs-sidenav > li:first-child > a {
@@ -609,9 +634,11 @@ a:hover {
 }
 
 .bs-docs-sidenav > li > a:hover {
-  background-color: var(--toc-navigator-nav-list-hover-background-color);
-  color: var(--toc-navigator-nav-list-hover-text-color);
+  background-color: var(--toc-navigator-nav-list-hover-background-color) !important;
+  color: var(--toc-navigator-nav-list-hover-text-color) !important;
 }
+
+
 
 .bs-docs-sidenav a:hover .icon-chevron-right {
   opacity: 0.5;
@@ -637,6 +664,11 @@ a:hover {
   color: var(--accordion-heading-text-color);
 }
 
+.accordion-heading a:active, .accordion-heading a:hover, .accordion-heading a:focus {
+  background: var(--accordion-heading-hover-background-color);
+  color: var(--accordion-heading-hover-text-color);
+}
+
 .accordion-group {
   margin-bottom: 2px;
   border: none;
@@ -650,11 +682,16 @@ a:hover {
 .nav-tabs > .active > a, .nav-tabs > .active > a:hover, .nav-tabs > .active > a:focus {
   color: var(--nav-tabs-text-color);
   cursor: default;
-  background-color: var(--nav-tabs-background-color);
-  border: 1px solid var(--nav-tabs-background-color);
+  background-color: var(--nav-tabs-hover-background-color);
+  border: 1px solid var(--nav-tabs-hover-background-color);
   border-bottom-color: transparent;
 }
 
+.nav-tabs > li > a{
+  color: var(--nav-tabs-text-color);
+  background-color: var(--nav-tabs-background-color);
+  border: 1px solid var(--nav-tabs-background-color);
+}
 /* --PANELS-------------------------------------------------------------- */
 .panel:not(.editorStyle) {
   background-color: var(--panel-background-color);
@@ -718,6 +755,7 @@ a:hover {
 /* --GLOSSARY-------------------------------------------------------------- */
 a.glossary:link, a.glossary:visited, a.glossary:hover, a.glossary:active {
   color: var(--glossary-link-color);
+  font-weight: bold;
 }
 
 .glossaryTip {
@@ -728,6 +766,11 @@ a.glossary:link, a.glossary:visited, a.glossary:hover, a.glossary:active {
 .nav-pills > .active > a, .nav-pills > .active > a:hover, .nav-pills > .active > a:focus {
   color: var(--nav-pills-active-text-color);
   background-color: var(--nav-pills-active-background-color);
+}
+
+.nav-pills > li > a {
+  color: var(--nav-pills-text-color);
+  background-color: var(--nav-pills-background-color);
 }
 
 .top-round {
@@ -744,10 +787,16 @@ a.glossary:link, a.glossary:visited, a.glossary:hover, a.glossary:active {
 /* alternating section backgrounds */
 .evenSection {
   background: var(--section-even-background-color);
+   position: relative; 
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  z-index: 1;
 }
 
 .oddSection {
   background: var(--section-odd-background-color);
+  position: relative;
+   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+   z-index: 2;
 }
 
 .nav > li > a:hover, .nav > li > a:focus{
@@ -768,16 +817,22 @@ a.glossary:link, a.glossary:visited, a.glossary:hover, a.glossary:active {
     transition: transform 0.3s;
 }
 
+/* Custom bullet symbols */
+ul:not(.nav):not(.dropdown-menu):not(.unstyled):not(.inline) > li::marker {
+  content: "\00CF  ";
+  font-family: "HBC Bullet Points";
+  color: var(--custom-bullet-color);
+}
+
 /* Bootstrap navigation on smaller screens */
 @media (max-width: 979px) {
 
   .navbar-inverse .navbar-inner {
     position: relative;
     min-height: 0;
-    padding-top: 70px;
-
+    padding-top: 90px;
     background-repeat: no-repeat;
-    background-position: 15px 10px;
+    background-position: left top;
     background-size: 165px auto;
   }
 
@@ -787,6 +842,7 @@ a.glossary:link, a.glossary:visited, a.glossary:hover, a.glossary:active {
     top: 10px;
     right: 10px;
     margin: 0;
+   
   }
 
   /* Navigation links appear below the logo */

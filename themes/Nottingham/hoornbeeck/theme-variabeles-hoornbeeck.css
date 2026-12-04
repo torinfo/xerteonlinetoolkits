@@ -3,12 +3,13 @@
   BRAND -General brand colors. Other component variables can reference these
   */
   --color-primary: #00A9A3;         /* Main brand color */
+  --color-primary-2: #99ddda;       /* Secondary brand color */
   --color-secondary: #F5BA36;       /* Supporting brand color */
 
   --color-background: #FFFFFF;     /* Main page background */
-  --color-surface: #e0ecec;         /* Background for cards and sections */
+  --color-surface: #f1f1f1;       /* Background for cards and sections */
 
-  --color-text: #000000;           /* Default body text */
+  --color-text: #232323;           /* Default body text */
   --color-text-on-primary: #FFFFFF; /* Text on primary-colored backgrounds */
   
 
@@ -19,7 +20,7 @@
   --color-accent-5: #DF5A53;        /* Additional accent color 5 */
   --color-accent-6: #A73D8E;        /* Additional accent color 6 */
   --color-accent-7: #084887;        /* Additional accent color 7 */
-  --color-accent-8: #E1F4FD;        /* Additional accent color 8 */
+  --color-accent-8: #f1f1f1;        /* Additional accent color 8 */
 
 
 
@@ -30,7 +31,7 @@
   /* General background color of the theme */
   --theme-background: #ffffff;
 
-  --theme-primary-text: #000000; /*General text color */
+  --theme-primary-text: #232323; /*General text color */
 
   --theme-secondary-text: #ffffff; /*General text color */
 
@@ -54,14 +55,14 @@
     BUTTONS -General Xerte .
   */
   --theme-button-background:  var(--color-primary);  /*Background color of general buttons.*/
-  --theme-button-text: var(--theme-primary-text);  /*Text color of general buttons.*/
+  --theme-button-text: var(--color-text-on-primary);  /*Text color of general buttons.*/
   --theme-button-border: none;  /*Border color of general buttons.*/
 
-  --theme-button-hover-background: var(--color-secondary); /*Background color on hover/focus/active.*/
-  --theme-button-hover-text: var(--theme-primary-text); /*Text color on hover/focus/active.*/
+  --theme-button-hover-background: #00908a; /*Background color on hover/focus/active.*/
+  --theme-button-hover-text: var(--color-text-on-primary); /*Text color on hover/focus/active.*/
   --theme-button-hover-border: none; /*Border color on hover/focus/active.*/
 
-  --theme-button-active-background: var(--color-secondary);  /*Background color of general buttons when active.*/
+  --theme-button-active-background: #00908a; /*Background color of general buttons when active.*/
   --theme-button-active-text: var(--theme-primary-text);  /*Text color of general buttons when active.*/
   --theme-button-active-border: none;  /*Border color of general buttons when active.*/
   
@@ -69,7 +70,7 @@
   /* 
      HEADER - Top bar of the Nottingham theme
   */
-  --theme-header-background: var(--color-primary);  /*Background color of the header.*/
+  --theme-header-background: var(--color-primary-2);  /*Background color of the header.*/
   --theme-header-text: var(--color-text);  /*Text and icon color in the header*/
 
 
@@ -88,7 +89,7 @@
   /*
      FOOTER -Navigation bar at the bottom of the project
   */
-  --theme-footer-background: var(--color-primary); /* Background color of the footer*/
+  --theme-footer-background: var(--color-primary-2); /* Background color of the footer*/
   --theme-footer-text: var(--color-text); /*Text and icon color of the footer*/
 
   --theme-footer-chevron-text: #000000; /* Text color of the chevron in the footer */
@@ -107,13 +108,23 @@
   /*
      Navigators, tabs, accordions and interactive lists - General styling of the navigators, tabs, accordions and interactive lists in the theme
   */
-  --theme-navigator-accordion-background: var(--color-primary); /*Background color of the navigator accordion*/
-  --theme-navigation-accordion-text: var(--color-text); /*Text color of the navigator accordion*/
-  --theme-navigation-accordion-hover-background: var(--color-secondary);/*Background color of the navigator accordion on hover/focus/active*/
-  --theme-navigation-accordion-active-background: var(--color-secondary);/*Background color of the active navigation item*/
-  --theme-navigation-accordion-active-text: var(--color-text); /*Text color of the active navigation item*/
+  --theme-navigator-background: var(--color-primary); /*Background color of the navigator*/
+  --theme-navigator-text: var(--color-text-on-primary); /*Text color of the navigator*/
+  --theme-navigator-hover-background: var(--color-secondary); /*Background color of the navigator on hover/focus/active*/
+  --theme-navigator-hover-text: var(--color-text); /*Text color of the navigator on hover/focus/active*/
+  --theme-navigator-active-background: var(--color-secondary); /*Background color of the active navigation item*/
+  --theme-navigator-active-text: var(--color-text-on-primary); /*Text color of the active navigation item*/
+
+
+
+  --theme-navigator-accordion-background: var(--theme-navigator-background); /*Background color of the navigator accordion*/
+  --theme-navigation-accordion-text: var(--theme-navigator-text); /*Text color of the navigator accordion*/
+  --theme-navigation-accordion-hover-background: var(--theme-navigator-hover-background);/*Background color of the navigator accordion on hover/focus/active*/
+  --theme-navigation-accordion-active-background: var(--theme-navigator-active-background);/*Background color of the active navigation item*/
+  --theme-navigation-accordion-active-text: var(--theme-navigator-active-text); /*Text color of the active navigation item*/
   --theme-navigation-accordion-icon-color: var(--color-text); /*Color of the icon in the navigator accordion*/
 
+  --theme-navigation-accordion-content-background: var(--theme-panel-background); /*Background color of content below the navigator accordion*/
 
   --theme-navigation-content-background: var(--theme-panel-background); /*Background color of content below tabs/accordion*/
   --theme-navigation-content-text: var(--theme-primary-text); /*Text color of content below tabs/accordion*/
@@ -123,24 +134,29 @@
   --theme-navigation-list-visited-link-text: #4078C0; /*Text color of the visited link in the navigation list*/
 
   --theme-tab-navigator-tab-holder-background: none; /*Background color of the tab holder in the tab navigator*/
-  --theme-tab-navigator-tab-holder-border-bottom: #bdbdbd; /*Border color of the tab holder in the tab navigator*/
+  --theme-tab-navigator-tab-holder-border-bottom: var(--color-surface); /*Border color of the tab holder in the tab navigator*/
   
-  --theme-tab-navigator-background: var(--color-primary); /*Background color of the tab navigator*/
-  --theme-tab-navigator-text: var(--color-text); /*Text color of the tab navigator*/
+  --theme-tab-navigator-background: var(--theme-navigator-background); /*Background color of the tab navigator*/
+  --theme-tab-navigator-text: var(--theme-navigator-text); /*Text color of the tab navigator*/
   --theme-tab-navigator-content-background: var(--theme-panel-background); /*Background color of content below the tab navigator*/
   --theme-tab-navigator-border: none; /*Border color of the tab navigator*/
-  --theme-tab-navigator-active-background: var(--color-secondary); /*Background color of the active tab in the tab navigator*/
-  --theme-tab-navigator-hover-background: var(--color-secondary); /*Background color of the tab in the tab navigator on hover/focus/active*/
+  --theme-tab-navigator-active-background: var(--theme-navigator-active-background); /*Background color of the active tab in the tab navigator*/
+  --theme-tab-navigator-hover-background: var(--theme-navigator-hover-background); /*Background color of the tab in the tab navigator on hover/focus/active*/
 
-  --theme-interactivity-interactive-text-list-item-background: var(--color-primary);/*Background color of the list item in the interactive text*/
-  --theme-interactivity-interactive-text-list-item-hover-background: var(--color-secondary); /*Background color of the list item in the interactive text on hover/focus/active*/
+  --theme-interactivity-interactive-text-list-item-background: var(--theme-navigator-background);/*Background color of the list item in the interactive text*/
+  --theme-interactivity-interactive-text-list-item-hover-background: var(--theme-navigator-hover-background); /*Background color of the list item in the interactive text on hover/focus/active*/
 
-  --theme-button-navigator-background-selected: var(--color-secondary); /*Background color of the selected button in the button navigator*/
+  --theme-button-navigator-text: var(--theme-navigator-text); /*Text color of the button in the button navigator*/
+  --theme-button-navigator-background-selected: var(--theme-navigator-active-background);/*Background color of the selected button in the button navigator*/
+  --theme-button-navigator-text-selected: var(--theme-navigator-active-text); /*Text color of the selected button in the button navigator*/
+ 
+  --theme-button-navigator-background-hover: var(--theme-navigator-hover-background); /*Background color of the button in the button navigator on hover/focus/active*/
+  --theme-button-navigator-text-hover: var(--theme-navigator-hover-text); /*Text color of the button in the button navigator on hover/focus/active*/
 
-  --theme-navigator-interactive-list-item-background: var(--color-primary); /*Background color of the navigator and interactive list*/
-  --theme-navigator-interactive-list-item-text: var(--color-text); /*Text color of the navigator and interactive list*/
-  --theme-navigator-interactive-list-item-hover-background: var(--color-secondary); /*Background color of the navigator and interactive list on hover/focus/active*/
-  --theme-navigator-interactive-list-item-hover-text: var(--color-text); /*Text color of the navigator and interactive list on hover/focus/active*/
+  --theme-navigator-interactive-list-item-background: var(--theme-navigator-background); /*Background color of the navigator and interactive list*/
+  --theme-navigator-interactive-list-item-text: var(--theme-navigator-text); /*Text color of the navigator and interactive list*/
+  --theme-navigator-interactive-list-item-hover-background: var(--theme-navigator-hover-background); /*Background color of the navigator and interactive list on hover/focus/active*/
+  --theme-navigator-interactive-list-item-hover-text: var(--theme-navigator-hover-text); /*Text color of the navigator and interactive list on hover/focus/active*/
 
   --theme-multi-navigator-text-holder-border: #ebebeb; /*Border color of the text holder in the multi navigator*/
 
@@ -156,15 +172,14 @@
   --theme-interactivity-interactive-video-link-text: var(--theme-primary-text); /*Text color of the link to video in the interactive video page*/
   --theme-interactivity-interactive-video-link-border: #ebebeb; /*Border color of the link to video in the interactive video page*/
 
-  
-  --theme-interactivity-interactive-text-highlight-background: #ffffff; /*Background color of the highlight in the interactive text page*/
+  --theme-interactivity-interactive-text-highlight-background: var(--color-secondary); /*Background color of the highlight in the interactive text page*/
   --theme-interactivity-interactive-text-more-link-text: #000000; /*Text color of the "more" link in the interactive text page*/
   --theme-interactivity-interactive-text-more-link-hover-text: #f86718; /*Text color of the "more" link in the interactive text page on hover/focus/active*/
 
   --theme-interactivity-documentation-fieldset-border-color: #ffffff; /*Border color of the fieldset in the documentation page*/
 
 
-  --theme-interactivity-interactive-selected-background: var(--color-accent-8); /*Background color of the selected item in the interactive pages*/
+  --theme-interactivity-interactive-selected-background: var(--color-surface); /*Background color of the selected item in the interactive pages*/
 
   --theme-interactivity-interactive-target-background: #ffffff; /*Background color of the target in the interactive pages*/
 
@@ -192,7 +207,7 @@
   --theme-header-progress-bar-border-color: #ebebeb; /*Border color of the progress bar in the header*/
   --theme-header-progress-bar-background: #222222; /*Background color of the progress bar in the header*/
 
-  --theme-progress-bar-complete: #2196F3; /*Color of the progress bar*/
+  --theme-progress-bar-complete: var(--color-secondary); /*Color of the progress bar*/
   
   /*
     UI ICONS BUTTONS -General Xerte / jQuery UI icon buttons.
@@ -482,17 +497,17 @@
   --theme-dialog-header-text: var( --theme-header-text);  /*Text color of the dialog header*/
   --theme-dialog-border: #222222;  /*Border color of the dialog*/
   
-  --theme-dialog-close-background:#009a9a;  /*Background color of the dialog close button*/
-  --theme-dialog-close-text: #202020;  /*Text color of the dialog close button*/
+  --theme-dialog-close-background:#99DDDA;  /*Background color of the dialog close button*/
+  --theme-dialog-close-text: var(--color-text);  /*Text color of the dialog close button*/
   --theme-dialog-close-border: none;  /*Border color of the dialog close button*/
-  --theme-dialog-close-hover-text: #ffffff;  /*Text color of the dialog close button on hover/focus*/
+  --theme-dialog-close-hover-text: var(--color-text);   /*Text color of the dialog close button on hover/focus*/
 
   --theme-dialog-menu-item-background: #99DDDA;  /*Background color of the dialog menu item*/
   --theme-dialog-menu-item-text: #000000;  /*Text color of the dialog menu item*/
   --theme-dialog-menu-item-border: #ebebeb;  /*Border color of the dialog menu item*/
 
-  --theme-dialog-menu-item-hover-background: #00908a;  /*Background color of the dialog menu item on hover/focus/active*/
-  --theme-dialog-menu-item-hover-text: #ffffff;  /*Text color of the dialog menu item on hover/focus/active*/
+  --theme-dialog-menu-item-hover-background: var(--color-secondary);  /*Background color of the dialog menu item on hover/focus/active*/
+  --theme-dialog-menu-item-hover-text: var(--color-text);  /*Text color of the dialog menu item on hover/focus/active*/
   --theme-dialog-menu-item-hover-border: #FFFFFF;  /*Border color of the dialog menu item on hover/focus/active*/
   --theme-dialog-menu-item-current-border: #000000;  /*Border color of the current/selected dialog menu item*/
 
@@ -517,7 +532,7 @@
    GLOSSARY - General glossary in the theme
   */
   --theme-glossary-tooltip-background: var(--color-primary);  /*Background color of the glossary tooltip*/
-  --theme-glossary-tooltip-text: var(--color-text);  /*Text color of the glossary tooltip*/
+  --theme-glossary-tooltip-text: var(--color-text-on-primary);  /*Text color of the glossary tooltip*/
   --theme-glossary-tooltip-border: var(--color-primary);  /*Border color of the glossary tooltip*/
 
   --theme-glossary-text: #010101;  /*Text color of the glossary*/
@@ -579,6 +594,9 @@
   --theme-subpage-navigation-text: var(--color-text);  /*Text color of the subpage navigation*/
   --theme-subpage-navigation-selected-background: black;  /*Background color of the selected subpage navigation*/
 
+
+  /* BULLETS - General styling of the bullets in the theme */
+  --theme-bullets-symbol-color: var(--color-primary);  /*Color of the bullets symbol in the theme*/
 
   /* INPUT-RANGE - General styling of the input range in the theme */
    --theme-input-range-thumb-focus-border-color: #000000; 

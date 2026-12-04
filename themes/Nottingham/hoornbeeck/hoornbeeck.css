@@ -65,6 +65,15 @@
   font-display: swap;
 }
 
+/* Hoornbeeck bullet points font */
+@font-face {
+  font-family: "HBC Bullet Points";
+  src: url("./fonts/HBC_Bullet_Points_Kleiner.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 
 /* Header / top bar of the learning object */
 #x_headerBlock {
@@ -393,8 +402,15 @@ body:not(.sb_right):not(.sb_left) #x_headerBlock {
 /* Accordion Navigator */
 #x_mainHolder.x_nav_page #pageContents.acc #infoHolder .navChildTitle,
 #x_mainHolder.x_nav_page #pageContents.acc #infoHolder .navChild {
-  background: none var( --theme-navigator-accordion-background);
+  background:  var( --theme-navigator-accordion-background);
   border: 0; 
+}
+
+/* Accordion Navigator - Content */
+#x_mainHolder.x_nav_page #pageContents.acc #infoHolder .navChild,
+#x_mainHolder.x_nav_page #pageContents.acc #infoHolder .ui-accordion-content {
+  background: var(--theme-navigation-accordion-content-background);
+  border: 0;
 }
 
 /* Accordion Navigator */
@@ -467,7 +483,21 @@ body:not(.sb_right):not(.sb_left) #x_headerBlock {
 /* Styling for Button Navigator page */
 .x_nav_page #pageContents.button button.selected {
   background-color: var(--theme-button-navigator-background-selected); 
+  color: var(--theme-button-navigator-text-selected);
 }
+
+/* Button Navigator - Default button text color */
+.x_nav_page #pageContents.button button:not(.selected) {
+  color: var(--theme-button-navigator-text);
+}
+
+/* Button Navigator - Hover button text color */
+.x_nav_page #pageContents.button button:not(.selected):hover,
+.x_nav_page #pageContents.button button:not(.selected):focus {
+  color: var(--theme-button-navigator-text-hover);
+  background-color: var(--theme-button-navigator-background-hover);
+}
+
 
 /* Round control button of Flashcards */
 .x_flashCards_page .circleBtn.ui-button {
@@ -2441,6 +2471,22 @@ th {
   /* Hangman - Hoornbeeck image */
 .x_hangman_page #img {
   background-image: url("./hangman.png") !important;
+}
+
+/* Bullets page - Custom Hoornbeeck bullet symbols */
+.x_bullets_page #holder li.bullet {
+  list-style: none;
+  padding-left: 1.5em;
+}
+
+/* Bullets page - Bullet symbol */
+.x_bullets_page #holder li.bullet::before {
+  content: "\00CF"; /* The Hoornbeeck bullet font contains only two bullet symbols: \00CF and \00B7. */
+  font-family: "HBC Bullet Points";
+  color: var(--theme-bullets-symbol-color);
+  display: inline-block;
+  width: 1.5em;
+  margin-left: -1.5em;
 }
 
 @media (min-width: 1366px) {
