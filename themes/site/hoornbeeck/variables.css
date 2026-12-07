@@ -74,7 +74,7 @@
 
     
     /*TABLE OF CONTENTS*/
-    --toc-navigator-sidebar-background-color: var(--color-primary-2); /* Background color of the sidebar in the navigator */
+    --toc-navigator-sidebar-background-color: #ffffff; /* Background color of the sidebar in the navigator */
     --toc-navigator-sidebar-border-color: var(--color-primary); /* Border color of the sidebar in the navigator */
 
     --toc-active-text-shadow-color: rgba(0, 0, 0, 0.15); /* Active link text shadow color */

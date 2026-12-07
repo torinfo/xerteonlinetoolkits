@@ -388,6 +388,24 @@ body:not(.sb_right):not(.sb_left) #x_headerBlock {
   background: var(--theme-navigation-accordion-hover-background); 
 }
 
+
+/* Accordion Navigator text on hover/focus */
+#x_mainHolder.x_nav_page #pageContents.acc #infoHolder .navChildTitle.ui-state-hover:not(.ui-accordion-header-active) a,
+#x_mainHolder.x_nav_page #pageContents.acc #infoHolder .navChildTitle.ui-state-focus:not(.ui-accordion-header-active) a {
+  color: var(--theme-navigation-accordion-hover-text);
+}
+
+/* Accordion Navigator icon on hover/focus */
+#x_mainHolder.x_nav_page #pageContents.acc #infoHolder .navChildTitle.ui-state-hover:not(.ui-accordion-header-active) .ui-icon,
+#x_mainHolder.x_nav_page #pageContents.acc #infoHolder .navChildTitle.ui-state-focus:not(.ui-accordion-header-active) .ui-icon {
+  color: var(--theme-navigation-accordion-icon-hover-color);
+}
+
+/* Accordion Navigator icon when active */
+#x_mainHolder.x_nav_page #pageContents.acc #infoHolder .navChildTitle.ui-accordion-header-active .ui-icon {
+  color: var(--theme-navigation-accordion-icon-active-color);
+}
+
 /* Accordion Navigator */
 #x_mainHolder.x_nav_page #pageContents.acc .ui-accordion-content {
   border-bottom-left-radius: 0;
@@ -432,6 +450,7 @@ body:not(.sb_right):not(.sb_left) #x_headerBlock {
 }
 /* Button Navigator - Default button text color */
 .x_nav_page #pageContents.button button:not(.selected) {
+  background-color: var(--theme-button-navigator-background);
   color: var(--theme-button-navigator-text);
 }
 
@@ -554,8 +573,8 @@ body:not(.sb_right):not(.sb_left) #x_headerBlock {
   text-decoration: none;
   padding: 0.2em 1em;
   border-radius: 0;
-  background: var(--theme-navigator-interactive-list-item-background); 
-  color: var(--theme-navigator-interactive-list-item-text); 
+  background: var(--theme-tab-navigator-background); 
+  color: var(--theme-tab-navigator-text); 
   margin-bottom: 5px;
 }
 
@@ -564,8 +583,15 @@ body:not(.sb_right):not(.sb_left) #x_headerBlock {
 .x_annotatedDiagram_page #listHolder a.listItem:hover, .x_annotatedDiagram_page #listHolder a.listItem:focus, .x_annotatedDiagram_page #listHolder a.listItem:active,
 .x_list_page #listHolder a.listItem:hover, .x_list_page #listHolder a.listItem:focus, .x_list_page #listHolder a.listItem:active {
   border-radius: 0;
-  background: var(--theme-navigator-interactive-list-item-hover-background); 
-  color: var(--theme-navigator-interactive-list-item-hover-text); 
+  background: var(--theme-tab-navigator-hover-background); 
+  color: var(--theme-tab-navigator-hover-text); 
+}
+
+/* Navigation items of Tab Navigator Extra and Interactive List - Active text */
+.x_tabNavExtra_page a.topic.highlight,
+.x_annotatedDiagram_page #listHolder a.listItem.highlight,
+.x_list_page #listHolder a.listItem.highlight {
+  color: var(--theme-navigator-interactive-list-item-active-text);
 }
 
 /* Navigation items and interactive list items of Tab navigator extra and interactive list pages */
@@ -611,6 +637,7 @@ body:not(.sb_right):not(.sb_left) #x_headerBlock {
 /* Interactivity: Interactive text */
 .x_interactiveText_page #pageContents a.listItem {
   background-color: var(--theme-interactivity-interactive-text-list-item-background); 
+  color: var(--theme-interactivity-interactive-text-list-item-text) !important;
   padding: 0.2em 1em;
   border-radius: 0;
 }
@@ -619,11 +646,13 @@ body:not(.sb_right):not(.sb_left) #x_headerBlock {
 .x_interactiveText_page #passageHolder a.listItem:hover:not(.highlight),
 .x_interactiveText_page #passageHolder a.listItem:focus:not(.highlight) {
   background-color: var(--theme-interactivity-interactive-text-list-item-hover-background);
+  color: var(--theme-interactivity-interactive-text-list-item-hover-text) !important;
 }
 
 /* Interactivity: Interactive text */
 .x_interactiveText_page #passageHolder a.listItem.highlight {
-  background-color: var(--theme-interactivity-interactive-text-highlight-background); /* CHECKEN - Deze regel code: 1053 heeft dezelfde codewerking en werkt alleen met !i */
+  background-color: var(--theme-interactivity-interactive-text-active-background); 
+  color: var(--theme-interactivity-interactive-text-active-text) !important;
 }
 
 /* Interactivity: Interactive text */
@@ -678,7 +707,8 @@ body:not(.sb_right):not(.sb_left) #x_headerBlock {
 .x_dragDropLabel_page .label.panel,
 .x_gapFill_page #labelHolder .label.panel,
 .x_timeline_page .label.panel.ui-draggable {
-  background: var(--theme-label-background); /* CHECKEN - regel: 1161 wordt de background op none gezet */
+  background: var(--theme-label-background);
+  color: var(--theme-label-text);
   border: solid  var(--theme-label-border);
   -webkit-box-shadow: 0 10px 6px -6px var(--theme-label-box-shadow);  
   -moz-box-shadow: 0 10px 6px -6px var(--theme-label-box-shadow); 
@@ -793,6 +823,7 @@ a.hotspot, a.hotspot.selected {
 /* Interactivity: Matching texts */
 .x_textMatch_page .label.panel {
   background: var(--theme-interactivity-matching-text-label-background); 
+  color: var(--theme-interactivity-matching-text-label-text);
   border: 2px solid var(--theme-interactivity-matching-text-label-border); 
 }
 
@@ -2080,7 +2111,7 @@ tt a, kbd a, samp a, code a, .marker a, var a {
   border: 0;
   box-shadow:  var(--theme-media-image-sequence-ui-slider-handle-box-shadow);
   background: var(--theme-media-image-sequence-ui-slider-handle-background);
-  border:  var(--theme-media-image-sequence-ui-slider-handle-border); 
+  border:  2px solid var(--theme-media-image-sequence-ui-slider-handle-border); 
   border-radius: 12px;
   cursor: pointer;
   height: 24px;

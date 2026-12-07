@@ -91,9 +91,7 @@ function showHeaderPreview(content = `
 
           <main id="x_pageHolder">
             <div id="x_pageDiv">
-              <section class="welcome-content">
               ${content}
-              </section>
             </div>
           </main>
 
@@ -198,15 +196,13 @@ const componentGroups = [
   {
     label: "Voorbeeldpagina’s",
     items: [
-      { key: "navigation", label: "Welkom / navigatie" },
-      { key: "panels", label: "Panelen" },
-      { key: "tabs", label: "Tabs" },
-      { key: "buttons", label: "Buttons" },
-      { key: "labels", label: "Labels" },
-      { key: "accordion_lists", label: "Accordeon en lijsten" },
+      { key: "navigation", label: "Header/Footer en UI Icons" },
+      { key: "panels", label: "Navigatoren en Panelen" },
+      { key: "buttons", label: "Buttons en Labels" },
+      /*{ key: "accordion_lists", label: "Accordeon en lijsten" },*/
       { key: "tables", label: "Tabellen" },
-      { key: "images", label: "Afbeeldingen" },
-      { key: "interactions", label: "Interacties" }
+      { key: "images", label: "Afbeeldingenreeks" },
+      /*{ key: "interactions", label: "Interacties" }*/
     ]
   },
   {
@@ -216,13 +212,21 @@ const componentGroups = [
       { key: "dialog", label: "Dialoogvensters" },
       { key: "resources", label: "Bronnen" },
       { key: "audio", label: "Audio" },
-      { key: "page_timer", label: "Timer" }
+      { key: "page_timer", label: "Timer" },
+      { key: "sidebar", label: "Zijpaneel" },
+      { key: "link", label: "Linkjes" },
     ]
   }
 ];
 
 // Andere pagina’s activeren we zodra hun voorbeeld werkt.
-const availableComponents = new Set(["navigation", "panels"]);
+const availableComponents = new Set([
+  "navigation",
+  "panels",
+  "buttons",
+  "tables",
+  "images"
+]);
 
 // Maak het menu leeg voordat we de nieuwe opties toevoegen.
 componentSelect.replaceChildren();
@@ -249,31 +253,510 @@ componentSelect.value = "navigation";
 
 function showPanelsPreview() {
   showHeaderPreview(`
-    <section class="panels-example">
-      <h2>Voorbeeld van panelen</h2>
+    <div class="tab-preview x_nav_page">
+      <div id="pageContents" class="tab">
 
-      <p>
-        Panelen groeperen informatie binnen je leerobject.
-      </p>
-
-      <div class="panels-grid">
-        <section class="panel">
-          <h3>Uitleg</h3>
+        <section id="navHolder" class="panel tab-description">
           <p>
-            Hier staat uitleg over het onderwerp.
-            Dit paneel gebruikt de paneelkleuren van je thema.
+            De Tab navigator presenteert een reeks tabbladen,
+            bijvoorbeeld rondom een specifiek thema.
+            Elk tabblad kan tekst en afbeeldingen bevatten.
           </p>
         </section>
 
-        <section class="panel">
-          <h3>Opdracht</h3>
+        <div class="ui-tabs tab-example">
+          <ul id="tabHolder" class="ui-tabs-nav">
+            <li class="navChildTitle ui-state-default ui-tabs-active">
+              <a>Xerte Online Toolkits</a>
+            </li>
+
+            <li class="navChildTitle ui-state-default">
+              <a>Bootstrap</a>
+            </li>
+
+            <li class="navChildTitle ui-state-default">
+              <a>Beslisboom</a>
+            </li>
+          </ul>
+
+          <section class="ui-tabs-panel panel tab-content">
+            <p>
+              Het 'originele' Xerte Online Toolkits template
+              (dat hebben we gebruikt voor dit voorbeeldproject).
+              Ideaal om verschillende content te tonen en daar
+              interactiviteiten aan toe te voegen.
+              Er zijn meer dan 70 paginatypes beschikbaar.
+            </p>
+          </section>
+        </div>
+
+      </div>
+    </div>
+  `, "Navigatoren: Tab navigator");
+}
+
+function showButtonsPreview() {
+  showHeaderPreview(`
+    <div class="categories-preview x_categories_page">
+
+      <div class="categories-introduction">
+        <div class="categories-description">
           <p>
-            Lees de uitleg en beantwoord de bijbehorende vraag.
+            Door deze interactieve pagina kunnen deelnemers items
+            in een aantal verschillende categorieën plaatsen.
+          </p>
+
+          <p>
+            Er is geen limiet aan het aantal categorieën
+            (of items in elke categorie), maar vergeet niet
+            te kijken of het op de pagina past.
+          </p>
+        </div>
+
+        <div id="labelHolder">
+          <div class="label panel">Banjo</div>
+        </div>
+      </div>
+
+      <div id="categoryHolder">
+        <section class="category panel">
+          <h3>Snaar</h3>
+        </section>
+
+        <section class="category panel">
+          <h3>Hout</h3>
+        </section>
+
+        <section class="category panel">
+          <h3>Koper</h3>
+        </section>
+
+        <section class="category panel">
+          <h3>Percussie</h3>
+        </section>
+      </div>
+
+      <div class="categories-actions">
+        <button type="button" class="ui-button">
+          Controleer antwoorden
+        </button>
+      </div>
+
+    </div>
+  `, "Interactiviteit: Categorieën");
+}
+
+const buttonLabelFields = [
+  {
+    group: "buttons",
+    id: "buttonBackground",
+    label: "Achtergrondkleur",
+    variable: "--theme-button-background"
+  },
+  {
+    group: "buttons",
+    id: "buttonText",
+    label: "Tekstkleur",
+    variable: "--theme-button-text"
+  },
+  {
+    group: "buttons",
+    id: "buttonHoverBackground",
+    label: "Achtergrond bij aanwijzen",
+    variable: "--theme-button-hover-background"
+  },
+  {
+    group: "buttons",
+    id: "buttonHoverText",
+    label: "Tekst bij aanwijzen",
+    variable: "--theme-button-hover-text"
+  },
+  {
+    group: "labels",
+    id: "labelBackground",
+    label: "Achtergrondkleur",
+    variable: "--theme-label-background"
+  },
+  {
+    group: "labels",
+    id: "labelText",
+    label: "Tekstkleur",
+    variable: "--theme-label-text"
+  },
+  {
+    group: "labels",
+    id: "labelBorder",
+    label: "Randkleur",
+    variable: "--theme-label-border"
+  },
+  {
+    group: "labels",
+    id: "labelShadow",
+    label: "Schaduwkleur",
+    variable: "--theme-label-box-shadow"
+  }
+];
+
+function showButtonsControls() {
+  const selection = document.querySelector("#selection");
+  const controls = document.querySelector("#controls");
+
+  if (selection) {
+    selection.textContent = "Buttons en labels";
+  }
+
+  document.querySelector("#count").textContent =
+    "Knop- en labelinstellingen";
+
+  const groups = [
+    {
+      key: "buttons",
+      title: "Buttons",
+      selector: ".categories-actions .ui-button"
+    },
+    {
+      key: "labels",
+      title: "Labels",
+      selector: ".x_categories_page .label.panel"
+    }
+  ];
+
+  controls.innerHTML = groups.map(group => `
+    <details class="settings-group" data-part="${group.key}" open>
+      <summary>${group.title}</summary>
+
+
+      ${buttonLabelFields
+        .filter(field => field.group === group.key)
+        .map(field => `
+          <div class="row">
+            <label for="${field.id}">${field.label}</label>
+            <div class="name">${field.variable}</div>
+
+            <div class="entry">
+              <input id="${field.id}" type="color" disabled>
+            </div>
+          </div>
+        `).join("")}
+    </details>
+  `).join("");
+}
+
+const tableFields = [
+  {
+    id: "tableHeaderBackground",
+    label: "Achtergrond tabelkop en totaalrij",
+    variable: "--theme-table-header-footer-background"
+  },
+  {
+    id: "tableHeaderText",
+    label: "Tekst tabelkop en totaalrij",
+    variable: "--theme-table-header-footer-text"
+  },
+  {
+    id: "tableRowBackground",
+    label: "Achtergrond gewone rijen",
+    variable: "--theme-table-tr-background"
+  },
+  {
+    id: "tableRowText",
+    label: "Tekst gewone rijen",
+    variable: "--theme-table-tr-text"
+  },
+  {
+    id: "tableShadedBackground",
+    label: "Achtergrond afwisselende rijen",
+    variable: "--theme-table-tr-shaded-background"
+  },
+  {
+    id: "tableGridBorder",
+    label: "Randen gewone cellen",
+    variable: "--theme-table-full-grid-border-color"
+  },
+  {
+    id: "tableHeaderBorder",
+    label: "Randen tabelkop en totaalrij",
+    variable: "--theme-table-full-grid--shaded-th-tr-last-child-td-border-color"
+  }
+];
+
+function showTablesControls() {
+  const selection = document.querySelector("#selection");
+
+  if (selection) {
+    selection.textContent = "Tabellen";
+  }
+
+  document.querySelector("#count").textContent = "Tabelinstellingen";
+
+  document.querySelector("#controls").innerHTML = `
+    <details class="settings-group" open>
+      <summary>Tabel</summary>
+
+
+      ${tableFields.map(field => `
+        <div class="row">
+          <label for="${field.id}">${field.label}</label>
+          <div class="name">${field.variable}</div>
+
+          <div class="entry">
+            <input id="${field.id}" type="color" disabled>
+          </div>
+        </div>
+      `).join("")}
+    </details>
+  `;
+}
+
+function showTablesPreview() {
+  showHeaderPreview(`
+    <div class="tables-preview x_table_page">
+
+      <div class="table-description">
+        <p>
+          Deze pagina wordt gebruikt om tabellen met gegevens
+          te maken en te tonen.
+        </p>
+
+        <p>
+          Je kunt met de <strong>WYSIWYG</strong>-editor ook
+          eenvoudig HTML-tabellen toevoegen op andere pagina's
+          in het tekstveld.
+        </p>
+      </div>
+
+      <div class="table-example panel">
+        <table class="header footer shaded full">
+          <caption>
+            Universiteit van Nottingham
+            Aantal studenten 2015/16 (UK)
+          </caption>
+
+          <thead>
+            <tr>
+              <th scope="col">Studie modus</th>
+              <th scope="col">Fulltime</th>
+              <th scope="col">Parttime</th>
+              <th scope="col">Totaal</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>Foundation</td>
+              <td>250</td>
+              <td>3</td>
+              <td>253</td>
+            </tr>
+
+            <tr class="shaded">
+              <td>Undergraduate</td>
+              <td>22,697</td>
+              <td>646</td>
+              <td>23,343</td>
+            </tr>
+
+            <tr>
+              <td>Postgraduate Taught</td>
+              <td>2,820</td>
+              <td>2,449</td>
+              <td>5,269</td>
+            </tr>
+
+            <tr class="shaded">
+              <td>Postgraduate Research</td>
+              <td>2,780</td>
+              <td>379</td>
+              <td>3,159</td>
+            </tr>
+
+            <tr>
+              <td>Overig</td>
+              <td>528</td>
+              <td>883</td>
+              <td>1,411</td>
+            </tr>
+
+            <tr class="table-total">
+              <td>Totalen</td>
+              <td>29,075</td>
+              <td>4,360</td>
+              <td>33,435</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  `, "Grafieken: Tabel");
+}
+
+const imageFields = [
+  {
+    id: "imageThumbnailSelected",
+    label: "Geselecteerde miniatuur",
+    variable: "--theme-thumbnail-current-background"
+  },
+  {
+    id: "imageThumbnailHover",
+    label: "Gemarkeerde miniatuur",
+    variable: "--theme-thumbnail-highlight-background"
+  },
+  {
+    id: "imageDivider",
+    label: "Scheidingslijn onder miniaturen",
+    variable: "--theme-media-image-sequence-divider-background"
+  },
+  {
+    id: "imageSliderBackground",
+    label: "Verticale bedieningsbalk",
+    variable: "--theme-media-image-sequence-ui-slider-background"
+  },
+  {
+    id: "imageSliderHandle",
+    label: "Bolletje bedieningsbalk",
+    variable: "--theme-media-image-sequence-ui-slider-handle-background"
+  },
+  {
+    id: "imageSliderHandleBorder",
+    label: "Randkleur bolletje",
+    variable: "--theme-media-image-sequence-ui-slider-handle-border",
+    type: "border"
+  },
+  {
+    id: "imageSliderHandleHoverBorder",
+    label: "Rand bolletje bij aanwijzen (in Xerte alleen op de Opinie-pagina; hier als voorbeeld)",
+    variable: "--theme-media-image-sequence-ui-slider-handle-hover-border"
+  },
+  {
+    id: "imageMagnifyBackground",
+    label: "Achtergrond vergrootglasschakelaar",
+    variable: "--theme-media-image-sequence-search-off-background"
+  }
+];
+
+function showImagesControls() {
+  const selection = document.querySelector("#selection");
+
+  if (selection) {
+    selection.textContent = "Afbeeldingenreeks";
+  }
+
+  document.querySelector("#count").textContent =
+    "Instellingen afbeeldingenreeks";
+
+  document.querySelector("#controls").innerHTML = `
+    <details class="settings-group" open>
+      <summary>Afbeeldingenreeks</summary>
+
+      ${imageFields.map(field => `
+        <div class="row">
+          <label for="${field.id}">${field.label}</label>
+          <div class="name">${field.variable}</div>
+
+          <div class="entry">
+            <input id="${field.id}" type="color" disabled>
+          </div>
+        </div>
+      `).join("")}
+    </details>
+  `;
+}
+
+function showImagesPreview() {
+  const imagePath =
+    "../USER-FILES/6-Achraf-Nottingham/media/image_sequence_examples/";
+
+  showHeaderPreview(`
+    <div class="images-preview x_imageSequence_page">
+
+      <div id="controlBar">
+        <div id="seriesHolder">
+          ${[3, 2, 1, 3].map((number, index) => `
+            <button
+              type="button"
+              class="thumbs ${index === 0 ? "selected" : ""}"
+              aria-label="Afbeelding ${index + 1}"
+            >
+              <img
+                src="${imagePath}thumbnail${number}.png"
+                alt="CT-scan ${index + 1}"
+              >
+            </button>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="image-sequence-columns">
+        <section class="sequence-viewer panel">
+
+          <div class="sequence-image-area">
+            <img
+              class="sequence-main-image"
+              src="${imagePath}series3/CT_of_a_normal_brain,_sagittal_1.png"
+              alt="CT-scan van de hersenen"
+            >
+
+            <div class="sliderBar ui-slider ui-slider-vertical">
+              <span class="ui-slider-handle"></span>
+            </div>
+          </div>
+
+          <div class="sequence-controls">
+            <div class="sequence-playback">
+              <button
+                type="button"
+                class="resetBtn ui-button"
+                aria-label="Herstart"
+              >
+                <span class="fas fa-sync-alt" aria-hidden="true"></span>
+              </button>
+
+              <button
+                type="button"
+                class="playBtn ui-button"
+                aria-label="Afspelen"
+              >
+                <span class="fas fa-play" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <div class="sequence-magnify" aria-hidden="true">
+              <span class="fas fa-search"></span>
+              <span class="sequence-switch">
+                <span class="slider round"></span>
+              </span>
+            </div>
+          </div>
+
+        </section>
+
+        <section id="infoHolder">
+          <h3>Afbeelding reeks pagina</h3>
+
+          <p>
+            Deze pagina maakt een animatie van een reeks afbeeldingen.
+            Dat kan een enkele reeks zijn of ze kunnen met anderen
+            worden gegroepeerd in casussen.
+          </p>
+
+          <p>
+            Speel de afbeeldingen reeks aan de linkerkant af door op
+            de afspeelknop te klikken, de bedieningsbalk aan de
+            rechterkant omhoog en omlaag te bewegen of door met je
+            muiswiel te scrollen terwijl je over de afbeelding beweegt.
+          </p>
+
+          <p>
+            De afbeeldingen op deze pagina zijn afkomstig van een
+            CT-scan. Klik op de thumbnails in de balk hierboven om
+            alternatieve weergaven te bekijken.
           </p>
         </section>
       </div>
-    </section>
-  `, "Panelen");
+
+    </div>
+  `, "Media: Afbeelding reeks");
 }
 
 function showSelectedComponent() {
@@ -284,14 +767,126 @@ function showSelectedComponent() {
     showHeaderControls();
   } else if (selectedComponent === "panels") {
     showPanelsPreview();
-    showHeaderControls();
-
-    const selection = document.querySelector("#selection");
-
-    if (selection) {
-      selection.textContent = "Panelen";
-    }
+    showPanelControls();
+  } else if (selectedComponent === "buttons") {
+    showButtonsPreview();
+    showButtonsControls();
+    } else if (selectedComponent === "tables") {
+    showTablesPreview();
+    showTablesControls();
+    } else if (selectedComponent === "images") {
+    showImagesPreview();
+    showImagesControls();
   }
+}
+
+
+const navigatorFields = [
+  {
+    id: "navigatorBackground",
+    label: "Achtergrondkleur",
+    variable: "--theme-navigator-background"
+  },
+  {
+    id: "navigatorText",
+    label: "Tekstkleur",
+    variable: "--theme-navigator-text"
+  },
+  {
+    id: "navigatorSelectedBackground",
+    label: "Achtergrond geselecteerde knop",
+    variable: "--theme-navigator-active-background"
+  },
+  {
+    id: "navigatorSelectedText",
+    label: "Tekst geselecteerde knop",
+    variable: "--theme-navigator-active-text"
+  },
+  {
+    id: "navigatorHoverBackground",
+    label: "Achtergrond bij aanwijzen",
+    variable: "--theme-navigator-hover-background"
+  },
+  {
+  id: "navigatorHoverText",
+  label: "Tekst bij aanwijzen",
+  variable: "--theme-navigator-hover-text"
+},
+{
+  id: "navigatorBottomBorder",
+  label: "Rand onder tabbladen",
+  variable: "--theme-tab-navigator-tab-holder-border-bottom"
+}
+];
+
+function showPanelControls() {
+  const selection = document.querySelector("#selection");
+  const controls = document.querySelector("#controls");
+  const count = document.querySelector("#count");
+
+  if (selection) {
+    selection.textContent = "Navigatoren en panelen";
+  }
+
+  count.textContent = "Paneelinstellingen";
+
+  controls.innerHTML = `
+    <details class="settings-group" data-part="panels" open>
+      <summary>Paneel</summary>
+
+
+      <div class="row">
+        <label for="panelBackground">Achtergrondkleur</label>
+        <div class="name">--theme-panel-background</div>
+
+        <div class="entry">
+          <input id="panelBackground" type="color" disabled>
+        </div>
+      </div>
+
+      <div class="row">
+        <label for="panelText">Tekstkleur</label>
+        <div class="name">--theme-panel-text</div>
+
+        <div class="entry">
+          <input id="panelText" type="color" disabled>
+        </div>
+      </div>
+
+      <div class="row">
+        <label for="panelBorder">Randkleur</label>
+        <div class="name">--theme-panel-border</div>
+
+        <div class="entry">
+          <input id="panelBorder" type="color" disabled>
+        </div>
+      </div>
+    </details>
+  `;
+
+    controls.insertAdjacentHTML("beforeend", `
+    <details class="settings-group" data-part="navigatorButtons">
+      <summary>Navigatorknoppen</summary>
+
+      <p>
+        Selector:
+        <code>.x_nav_page #pageContents.button button</code>
+      </p>
+
+      ${navigatorFields.map(field => `
+        <div class="row">
+          <label for="${field.id}">${field.label}</label>
+          <div class="name">${field.variable}</div>
+
+          <div class="entry">
+            <input id="${field.id}" type="color" disabled>
+          </div>
+        </div>
+      `).join("")}
+    </details>
+  `);
+
+  count.textContent = "Paneel en navigatorknoppen";
 }
 
 componentSelect.addEventListener("change", showSelectedComponent);
@@ -308,7 +903,6 @@ function showHeaderControls() {
     <details class="settings-group" data-part="header" open>
       <summary>Header</summary>
 
-      <p>Selector: <code>#x_headerBlock</code></p>
 
       <div class="row">
         <label for="headerBackground">Achtergrondkleur</label>
@@ -334,7 +928,6 @@ function showHeaderControls() {
     <details class="settings-group" data-part="footer">
   <summary>Footer</summary>
 
-  <p>Selector: <code>#x_footerBlock</code></p>
 
   <div class="row">
     <label for="footerBackground">Achtergrondkleur</label>
@@ -356,9 +949,8 @@ function showHeaderControls() {
 </details>
 
     <details class="settings-group" data-part="footerButtons">
-  <summary>Footerknoppen</summary>
+  <summary>Icon knoppen</summary>
 
-  <p>Selector: <code>#x_footerBlock button</code></p>
 
   <div class="row">
     <label for="footerButtonColor">Icoonkleur</label>
@@ -456,31 +1048,334 @@ function rgbToHex(rgbColor) {
     .join("");
 }
 
+function loadPanelControls(previewDocument) {
+  const panel = previewDocument.querySelector("#navHolder.panel");
+
+  if (!panel) {
+    return;
+  }
+
+  const panelStyle =
+    preview.contentWindow.getComputedStyle(panel);
+
+  const fields = [
+    {
+      id: "#panelBackground",
+      variable: "--theme-panel-background",
+      property: "backgroundColor"
+    },
+    {
+      id: "#panelText",
+      variable: "--theme-panel-text",
+      property: "color"
+    },
+    {
+      id: "#panelBorder",
+      variable: "--theme-panel-border",
+      property: "borderTopColor"
+    }
+  ];
+
+  for (const field of fields) {
+    const input = document.querySelector(field.id);
+
+    if (!input) {
+      continue;
+    }
+
+    originalColors.set(
+      field.variable,
+      rgbToHex(panelStyle[field.property])
+    );
+
+    input.value =
+      changes.get(field.variable) ??
+      originalColors.get(field.variable);
+
+    input.disabled = false;
+
+    input.addEventListener("input", () => {
+      updateThemeColor(field.variable, input.value);
+    });
+  }
+}
+
+function loadNavigatorControls(previewDocument) {
+  // Een onzichtbaar element laat de browser ook var()-verwijzingen
+  // omzetten naar een concrete kleur.
+  const probe = previewDocument.createElement("span");
+
+  probe.style.position = "absolute";
+  probe.style.visibility = "hidden";
+
+  previewDocument.body.appendChild(probe);
+
+  for (const field of navigatorFields) {
+    const input = document.getElementById(field.id);
+
+    if (!input) {
+      continue;
+    }
+
+    probe.style.color = `var(${field.variable})`;
+
+    const computedColor =
+      preview.contentWindow.getComputedStyle(probe).color;
+
+    originalColors.set(
+      field.variable,
+      rgbToHex(computedColor)
+    );
+
+    input.value =
+      changes.get(field.variable) ??
+      originalColors.get(field.variable);
+
+    input.disabled = false;
+
+    input.addEventListener("input", () => {
+      updateThemeColor(field.variable, input.value);
+    });
+  }
+
+  probe.remove();
+}
+
+function loadButtonsControls(previewDocument) {
+  // Laat de browser variabelen en hun verwijzingen uitlezen.
+  const probe = previewDocument.createElement("span");
+
+  probe.style.position = "absolute";
+  probe.style.visibility = "hidden";
+
+  previewDocument.body.appendChild(probe);
+
+  for (const field of buttonLabelFields) {
+    const input = document.getElementById(field.id);
+
+    if (!input) {
+      continue;
+    }
+
+    probe.style.color = `var(${field.variable})`;
+
+    const computedColor =
+      preview.contentWindow.getComputedStyle(probe).color;
+
+    originalColors.set(
+      field.variable,
+      rgbToHex(computedColor)
+    );
+
+    input.value =
+      changes.get(field.variable) ??
+      originalColors.get(field.variable);
+
+    input.disabled = false;
+
+    input.addEventListener("input", () => {
+      updateThemeColor(field.variable, input.value);
+    });
+  }
+
+  probe.remove();
+}
+
+function loadTablesControls(previewDocument) {
+  const probe = previewDocument.createElement("span");
+
+  probe.style.position = "absolute";
+  probe.style.visibility = "hidden";
+
+  previewDocument.body.appendChild(probe);
+
+  for (const field of tableFields) {
+    const input = document.getElementById(field.id);
+
+    if (!input) {
+      continue;
+    }
+
+    probe.style.color = `var(${field.variable})`;
+
+    const computedColor =
+      preview.contentWindow.getComputedStyle(probe).color;
+
+    originalColors.set(
+      field.variable,
+      rgbToHex(computedColor)
+    );
+
+    input.value =
+      changes.get(field.variable) ??
+      originalColors.get(field.variable);
+
+    input.disabled = false;
+
+    input.addEventListener("input", () => {
+      updateThemeColor(field.variable, input.value);
+    });
+  }
+
+  probe.remove();
+}
+
+function loadImagesControls(previewDocument) {
+  const probe = previewDocument.createElement("span");
+
+  probe.style.position = "absolute";
+  probe.style.visibility = "hidden";
+
+  previewDocument.body.appendChild(probe);
+
+  for (const field of imageFields) {
+    const input = document.getElementById(field.id);
+
+    if (!input) {
+      continue;
+    }
+
+    // Deze variabele bevat een volledige rand: dikte, stijl en kleur.
+if (field.type === "border") {
+  probe.style.border = `var(${field.variable})`;
+
+  const borderStyle =
+    preview.contentWindow.getComputedStyle(probe);
+
+  const borderWidth = borderStyle.borderTopWidth;
+  const borderType = borderStyle.borderTopStyle;
+  const originalColor = rgbToHex(borderStyle.borderTopColor);
+
+  originalColors.set(field.variable, originalColor);
+
+  // Toon een eventuele nog niet opgeslagen kleur.
+  if (changes.has(field.variable)) {
+    probe.style.border = changes.get(field.variable);
+  }
+
+  input.value = rgbToHex(
+    preview.contentWindow.getComputedStyle(probe).borderTopColor
+  );
+
+  input.disabled = false;
+
+  input.addEventListener("input", () => {
+    const color = input.value;
+    const root = previewDocument.documentElement;
+
+    if (color.toLowerCase() === originalColor.toLowerCase()) {
+      changes.delete(field.variable);
+      root.style.removeProperty(field.variable);
+    } else {
+      const border = `${borderWidth} ${borderType} ${color}`;
+
+      changes.set(field.variable, border);
+      root.style.setProperty(field.variable, border);
+    }
+
+    updateSaveButton();
+
+    status.textContent = changes.size > 0
+      ? "Wijzigingen nog niet opgeslagen."
+      : "Geen wijzigingen.";
+  });
+
+  probe.style.removeProperty("border");
+  continue;
+}
+
+    probe.style.color = `var(${field.variable})`;
+
+    const computedColor =
+      preview.contentWindow.getComputedStyle(probe).color;
+
+    originalColors.set(
+      field.variable,
+      rgbToHex(computedColor)
+    );
+
+    input.value =
+      changes.get(field.variable) ??
+      originalColors.get(field.variable);
+
+    input.disabled = false;
+
+    input.addEventListener("input", () => {
+      updateThemeColor(field.variable, input.value);
+    });
+  }
+
+  probe.remove();
+}
+
 preview.addEventListener("load", () => {
- if (!["navigation", "panels"].includes(componentSelect.value)) {
+  const previewDocument = preview.contentDocument;
+
+  if (!previewDocument) {
+    return;
+  }
+
+  // Het geopende variabelenbestand geldt voor iedere preview.
+  if (originalCssText !== null) {
+    const openedStyles = previewDocument.createElement("style");
+
+    openedStyles.id = "openedThemeVariables";
+    openedStyles.textContent = originalCssText;
+
+    previewDocument.head.appendChild(openedStyles);
+  }
+
+  // Sluit alleen de instellingen van de panelenpagina aan.
+  if (componentSelect.value === "panels") {
+    loadPanelControls(previewDocument);
+    loadNavigatorControls(previewDocument);
+
+    // Behoud ook eerdere wijzigingen aan header en footer.
+    for (const [name, value] of changes) {
+      previewDocument.documentElement.style.setProperty(name, value);
+    }
+
+    return;
+  }
+
+    if (componentSelect.value === "buttons") {
+      loadButtonsControls(previewDocument);
+    for (const [name, value] of changes) {
+      previewDocument.documentElement.style.setProperty(name, value);
+    }
+
+    return;
+  }
+
+ if (componentSelect.value === "tables") {
+  loadTablesControls(previewDocument);
+
+  for (const [name, value] of changes) {
+    previewDocument.documentElement.style.setProperty(name, value);
+  }
+
   return;
 }
 
+if (componentSelect.value === "images") {
+  loadImagesControls(previewDocument);
 
+  for (const [name, value] of changes) {
+    previewDocument.documentElement.style.setProperty(name, value);
+  }
 
-  const previewDocument = preview.contentDocument;
+  return;
+}
+
+  // De bestaande bediening hieronder hoort bij Welkom.
   const header = previewDocument.querySelector("#x_headerBlock");
-
   const headerBackground = document.querySelector("#headerBackground");
   const headerText = document.querySelector("#headerText");
 
   if (!header || !headerBackground || !headerText) {
     return;
   }
-  
-    if (originalCssText !== null) {
-  const openedStyles = previewDocument.createElement("style");
 
-  openedStyles.id = "openedThemeVariables";
-  openedStyles.textContent = originalCssText;
-
-  previewDocument.head.appendChild(openedStyles);
-}
 
   const headerStyle =
     preview.contentWindow.getComputedStyle(header);
@@ -723,6 +1618,18 @@ resetButton.addEventListener("click", () => {
 
   // Zet ook de kleurvelden terug.
   const fields = [
+      ...imageFields.map(field => [
+    `#${field.id}`,
+    field.variable
+  ]),
+      ...tableFields.map(field => [
+    `#${field.id}`,
+    field.variable
+  ]),
+    ...buttonLabelFields.map(field => [
+  `#${field.id}`,
+  field.variable
+    ]),
   ["#headerBackground", "--theme-header-background"],
   ["#headerText", "--theme-header-text"],
   ["#footerBackground", "--theme-footer-background"],
@@ -731,7 +1638,17 @@ resetButton.addEventListener("click", () => {
   ["#footerButtonHover", "--theme-ui-button-hover-background"],
   ["#footerButtonActive", "--theme-ui-button-active-state-color"],
   ["#progressBackground", "--theme-footer-progress-bar-background"],
-  ["#progressComplete", "--theme-progress-bar-complete"]
+  ["#progressComplete", "--theme-progress-bar-complete"],
+  ["#panelBackground", "--theme-panel-background"],
+  ["#panelText", "--theme-panel-text"],
+  ["#panelBorder", "--theme-panel-border"],
+  ["#navigatorBackground", "--theme-navigator-background"],
+  ["#navigatorText", "--theme-navigator-text"],
+  ["#navigatorSelectedBackground", "--theme-navigator-active-background"],
+  ["#navigatorSelectedText", "--theme-navigator-active-text"],
+  ["#navigatorHoverBackground", "--theme-navigator-hover-background"],
+  ["#navigatorHoverText", "--theme-navigator-hover-text"],
+  ["#navigatorBottomBorder", "--theme-tab-navigator-tab-holder-border-bottom"],
 ];
 
   for (const [selector, name] of fields) {
