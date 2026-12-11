@@ -15,6 +15,7 @@ export const browserChecks = [
 	{ name: 'Sync point picker uploaded video', url: 'sync-point-picker.html' },
 	{ name: 'Native video fullscreen return', url: 'native-video-fullscreen.html' },
 	{ name: 'Established video and audio skin', url: 'player-skin.html' },
+	{ name: 'Player labels under responsive button styles', url: 'player-labels.html' },
 	{ name: 'General iframe insertion and legacy properties', url: 'iframe-properties.html' },
 	{ name: 'Iframe preview and shared media controls', url: 'iframe-presentation.html' },
 	{ name: 'Links and lightboxes', url: 'link-lightbox.html' },
