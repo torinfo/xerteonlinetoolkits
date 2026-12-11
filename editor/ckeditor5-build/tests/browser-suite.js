@@ -19,6 +19,7 @@ export const browserChecks = [
 	{ name: 'General iframe insertion and legacy properties', url: 'iframe-properties.html' },
 	{ name: 'Iframe preview and shared media controls', url: 'iframe-presentation.html' },
 	{ name: 'Links and lightboxes', url: 'link-lightbox.html' },
+	{ name: 'Variables in titles, links and editable text', url: 'variable-text.html' },
 	{ name: 'Links and lightboxes — iframe', url: 'link-lightbox.html?iframe=1' }
 ];
 
