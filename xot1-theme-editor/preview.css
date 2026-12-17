@@ -522,6 +522,223 @@ body {
     var(--theme-media-image-sequence-ui-slider-handle-hover-border);
 }
 
+/* Woordenlijst-preview */
+.glossary-preview {
+  width: 100%;
+  height: 100%;
+  text-align: left;
+}
+
+.glossary-preview p {
+  margin: 0 0 16px;
+  line-height: 1.4;
+}
+
+.glossary-example {
+  position: relative;
+  display: inline-block;
+}
+
+.glossary-preview .x_glossary {
+  cursor: help;
+}
+
+.glossary-preview #x_glossaryHover {
+  display: block;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 200px;
+  max-width: 200px;
+  z-index: 10;
+  font-size: 16px;
+  font-weight: normal;
+  line-height: 1.3;
+}
+
+/* Dialoogvenster met inhoudsopgave */
+.dialog-preview {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 480px;
+  padding: 24px 0;
+  text-align: left;
+}
+
+.dialog-preview .toc-example {
+  position: relative;
+  width: min(72%, 960px);
+  min-width: 0;
+  background: var(--color-background);
+}
+
+/* Titelbalk */
+.dialog-preview .ui-dialog-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 20px;
+}
+
+.dialog-preview .ui-dialog-title {
+  font-size: 20px;
+}
+
+.dialog-preview .ui-dialog-titlebar-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* Scrollbare inhoud */
+.dialog-preview .ui-dialog-content {
+  max-height: 380px;
+  overflow-y: auto;
+}
+
+.dialog-preview #menuItems {
+  display: grid;
+  gap: 5px;
+}
+
+/* Regels in de inhoudsopgave */
+.dialog-preview #menuItems .menuItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  margin: 0;
+  padding: 6px 20px;
+  font-family: inherit;
+  font-size: 18px;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dialog-preview #menuItems .menuItem.current {
+  font-weight: bold;
+}
+
+/* Zijpaneel naast de volledige speler */
+body.sidebar-preview {
+  display: grid;
+  grid-template-columns: 220px 30px minmax(0, 1fr);
+  height: 100vh;
+  overflow: hidden;
+}
+
+.sidebar-preview #x_mainHolder {
+  min-width: 0;
+  height: 100vh;
+  min-height: 0;
+  overflow: auto;
+}
+
+/* Scrollbaar zijpaneel */
+.sidebar-preview #x_sideBar {
+  position: relative;
+  width: auto;
+  height: 100vh;
+  padding: 10px;
+  overflow-y: auto;
+}
+
+.sidebar-preview #menuItems {
+  display: grid;
+  gap: 5px;
+}
+
+/* Gedeelde TOC-kleuren komen uit dlearning.css */
+.sidebar-preview #menuItems .menuItem {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  margin: 0;
+  padding: 6px 12px;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sidebar-preview #menuItems .menuItem.current {
+  font-weight: bold;
+}
+
+.sidebar-preview #menuItems .fa-check-circle {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+/* Verticale strook met inklapknop */
+.sidebar-preview #x_sideBarToggleBtn {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 30px;
+  height: 100vh;
+  margin: 0;
+  padding: 6px 0;
+  border: 0;
+  border-radius: 0;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* Titelpagina rechts */
+.sidebar-title-page {
+  width: 100%;
+  text-align: center;
+}
+
+.sidebar-title-page h2 {
+  margin: 0;
+  font-size: clamp(24px, 3.5vw, 56px);
+  font-weight: normal;
+  line-height: 1.25;
+}
+
+@media (max-width: 700px) {
+  body.sidebar-preview {
+    grid-template-columns: 160px 26px minmax(0, 1fr);
+  }
+
+  .sidebar-preview #x_sideBarToggleBtn {
+    width: 26px;
+  }
+
+  .sidebar-preview #menuItems .menuItem {
+    padding: 6px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 700px) {
+  .dialog-preview .toc-example {
+    width: 100%;
+  }
+
+  .dialog-preview #menuItems .menuItem {
+    padding: 6px 12px;
+    font-size: 16px;
+  }
+}
+
 @media (max-width: 700px) {
   .image-sequence-columns {
     grid-template-columns: 1fr;
@@ -556,5 +773,572 @@ body {
 @media (max-width: 600px) {
   .panels-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Houd de speler rechts naast het zijpaneel. */
+body.sidebar-preview #x_mainHolder {
+  position: relative !important;
+  inset: auto;
+  margin: 0;
+  grid-column: 3;
+  grid-row: 1;
+  width: 100%;
+  min-width: 0;
+}
+
+body.sidebar-preview #x_sideBar {
+  grid-column: 1;
+  grid-row: 1;
+  box-sizing: border-box;
+}
+
+body.sidebar-preview #x_sideBarToggleBtn {
+  grid-column: 2;
+  grid-row: 1;
+  box-sizing: border-box;
+}
+
+/* Spelletjes - Kruiswoordpuzzel */
+.crossword-preview {
+  width: 82%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 47fr) minmax(0, 53fr);
+  gap: 40px;
+  align-items: start;
+  padding-top: 16px;
+  text-align: left;
+}
+
+.crossword-preview #crosswordHolder {
+  min-width: 0;
+}
+
+/* Puzzelraster */
+.crossword-preview #crossword-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.crossword-preview #crossword-table tr {
+  background: transparent;
+}
+
+.crossword-preview #crossword-table td {
+  padding: 0;
+  border: 1px solid var(--color-primary);
+}
+
+.crossword-preview #crossword-table .no-border {
+  border: none;
+  background: transparent;
+}
+
+/* Invulvakjes */
+.crossword-preview .crossword-cell {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.crossword-preview .crossword-input {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  text-align: center;
+  font-size: 22px;
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+
+.crossword-preview td:not(.highlighted) .crossword-input {
+  background: var(--color-background);
+}
+
+/* Cijfers linksboven */
+.crossword-preview .crossword-number {
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  font-size: 10px;
+  font-weight: bold;
+  pointer-events: none;
+}
+
+/* Omschrijvingen rechts */
+.crossword-preview #clues-container {
+  min-width: 0;
+  font-size: 18px;
+}
+
+.crossword-preview #clues-container h3 {
+  margin: 0 0 12px;
+  padding: 0 4px 6px;
+  border-bottom: 1px solid currentColor;
+  font-size: 20px;
+}
+
+.crossword-preview #clues-down {
+  margin-top: 28px;
+}
+
+.crossword-preview .li-clue {
+  display: grid;
+  grid-template-columns: 32px 1fr auto;
+  gap: 10px;
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+
+/* Controleerknop */
+.crossword-preview .crossword-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+.crossword-preview .crossword-actions .ui-button {
+  padding: 6px 20px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.crossword-preview .crossword-actions .ui-button:hover,
+.crossword-preview .crossword-actions .ui-button:focus-visible {
+  background: var(--theme-button-hover-background);
+  color: var(--theme-button-hover-text);
+  border: var(--theme-button-hover-border);
+}
+
+/* Kleinere schermen */
+@media (max-width: 800px) {
+  .crossword-preview {
+    width: 100%;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+/* Spelletjes - Woordzoeker */
+.wordsearch-preview {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+  gap: 24px;
+  align-items: start;
+  text-align: left;
+}
+
+/* Uitleg links */
+.wordsearch-description p {
+  margin: 0 0 16px;
+  line-height: 1.4;
+}
+
+/* Paneel rechts */
+.wordsearch-preview #puzzleHolder {
+  min-width: 0;
+  padding: 10px;
+}
+
+/* Letterveld en woordenlijst */
+.wordsearch-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 24px;
+  padding: 20px;
+}
+
+/* Letterveld */
+.wordsearch-preview #puzzle {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  width: 100%;
+  padding: 4%;
+  box-sizing: border-box;
+}
+
+/* Afzonderlijke letters */
+.wordsearch-preview .puzzleSquare {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  font-family: inherit;
+  font-size: clamp(12px, 1.3vw, 22px);
+  font-weight: normal;
+  user-select: none;
+}
+
+/* Woordenlijst */
+.wordsearch-preview #words {
+  text-align: center;
+  padding-top: 12px;
+}
+
+.wordsearch-preview #words ul {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.wordsearch-preview #words li {
+  font-size: clamp(14px, 1.3vw, 20px);
+  margin: 0;
+  padding: 0;
+}
+
+/* Knop onder het letterveld */
+.wordsearch-preview #btnHolder {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.wordsearch-preview #btnHolder .ui-button {
+  padding: 6px 20px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.wordsearch-preview #btnHolder .ui-button:hover,
+.wordsearch-preview #btnHolder .ui-button:focus-visible {
+  background: var(--theme-button-hover-background);
+  color: var(--theme-button-hover-text);
+  border: var(--theme-button-hover-border);
+}
+
+/* Tijdmelding boven de footer */
+#x_mainHolder > #x_pageTimer {
+  width: 100%;
+  font-size: 13px;
+  text-align: left;
+}
+
+/* Kleinere schermen */
+@media (max-width: 1000px) {
+  .wordsearch-preview {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 550px) {
+  .wordsearch-content {
+    grid-template-columns: 1fr;
+    padding: 10px;
+  }
+
+  .wordsearch-preview #words ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+}
+/* Spelletjes - Galgje */
+.hangman-preview {
+  display: grid;
+  grid-template-columns: minmax(0, 20fr) minmax(0, 80fr);
+  gap: 24px;
+  width: 100%;
+  height: 100%;
+  text-align: left;
+}
+
+/* Uitleg links */
+.hangman-preview #textHolder p {
+  margin: 0 0 16px;
+  line-height: 1.4;
+}
+
+/* Paneel rechts */
+.hangman-preview #infoHolder {
+  min-width: 0;
+  height: 100%;
+}
+
+.hangman-preview .panelContent {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  min-height: 450px;
+  padding: 16px;
+  color: var(--theme-panel-text);
+}
+
+/* Spelinhoud */
+.hangman-preview #game {
+  text-align: center;
+}
+
+/* Woorden boven de afbeelding */
+.hangman-preview #clue {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 36px;
+}
+
+.hangman-preview #clue .subWord {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.hangman-preview #clue .dash {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 1.4em;
+  height: 1.4em;
+  font-size: 1.5em;
+  font-weight: bold;
+  border-bottom-style: solid;
+  border-bottom-color: gray;
+}
+
+/* Galgje - Aanpasbare afbeeldingskleur */
+.hangman-preview #img {
+  width: 245px;
+  max-width: 100%;
+  aspect-ratio: 245 / 197;
+  margin: 24px auto;
+
+  background-color: var(--theme-game-hangman-color);
+
+  -webkit-mask-image: url("./assets/games/hangman.png");
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: 1100% 100%;
+  -webkit-mask-position: 100% 0;
+
+  mask-image: url("./assets/games/hangman.png");
+  mask-repeat: no-repeat;
+  mask-size: 1100% 100%;
+  mask-position: 100% 0;
+}
+
+/* Verkeerd geraden letters */
+.hangman-preview #letters {
+  font-size: 1.5em;
+  font-weight: bold;
+  min-height: 1.25em;
+  margin: 20px;
+}
+
+/* Bediening rechtsonder */
+.hangman-preview #footerInfo {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+/* Volgende knop */
+.hangman-preview #nextBtn {
+  padding: 6px 20px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.hangman-preview #nextBtn:hover,
+.hangman-preview #nextBtn:focus-visible {
+  background: var(--theme-button-hover-background);
+  color: var(--theme-button-hover-text);
+  border: var(--theme-button-hover-border);
+}
+
+/* Oefeningnummer */
+.hangman-preview #qCount {
+  font-size: 1.1em;
+}
+
+/* Kleinere schermen */
+@media (max-width: 800px) {
+  .hangman-preview {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  .hangman-preview #clue {
+    gap: 16px;
+  }
+
+  .hangman-preview #clue .dash {
+    font-size: 1.1em;
+  }
+}
+
+/* Spelletjes - Memory */
+
+.memory-preview {
+  width: 100%;
+  align-self: start;
+  font-size: 18px;
+}
+
+.memory-preview #textHolder p {
+  margin: 0 0 14px;
+  line-height: 1.4;
+}
+
+.memory-preview #cardHolder {
+  margin-top: 30px;
+}
+
+.memory-preview #cardTopHolder {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.memory-preview #cardTopHolder .card {
+  width: 106px;
+  height: 140px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* Omgedraaide kaart */
+.memory-preview #cardTopHolder .card.revealed {
+  background-image: none !important;
+  background-color: var(--color-background);
+}
+
+.memory-preview .card.revealed img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Timer, bronnen en linkjes */
+
+.resources-preview {
+  width: 100%;
+  max-width: 1050px;
+  min-width: 0;
+  align-self: start;
+  font-size: 18px;
+}
+
+.resources-preview #textHolder p {
+  margin: 0 0 28px;
+  line-height: 1.3;
+}
+
+/* Categorieën */
+
+.resources-preview .resources-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 25px 10px;
+}
+
+/* Kaarten */
+
+.resources-preview .resource-card {
+  border: 1px solid var(--theme-panel-border);
+  text-align: center;
+}
+
+.resources-preview .resource-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.56;
+  object-fit: cover;
+}
+
+/* Linkjes */
+
+.resources-preview .resource-link {
+  padding: 12px 4px;
+  font-weight: bold;
+}
+
+.resources-preview .resource-link a {
+  text-decoration: underline;
+  color: var(--theme-link);
+}
+
+.resources-preview .resource-link a.visited {
+  color: var(--theme-link-visited);
+}
+
+.resources-preview .resource-link a:hover,
+.resources-preview .resource-link a:focus-visible {
+  color: var(--theme-link-hover);
+}
+
+/* Bronnenknop in de header */
+
+#x_headerBlock.resources-header {
+  position: relative;
+  padding-right: 75px;
+}
+
+.resources-header #x_pageResourcesBtn {
+  position: absolute;
+  right: 15px;
+  bottom: 10px;
+  width: 45px;
+  height: 36px;
+  border: none;
+  padding: 0;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+/* Teller op de bronnenknop */
+
+.resources-header .resourceNumber {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+}
+
+/* Timer en footer zichtbaar houden */
+
+#x_mainHolder.resources-page {
+  height: 100vh;
+}
+
+.resources-page #x_pageHolder {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.resources-page #x_pageTimer,
+.resources-page #x_headerBlock,
+.resources-page #x_footerBlock {
+  flex-shrink: 0;
+}
+
+/* Kleinere schermen */
+
+@media (max-width: 850px) {
+  .resources-preview .resources-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

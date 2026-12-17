@@ -329,9 +329,17 @@ body:not(.sb_right):not(.sb_left) #x_headerBlock {
 /* Accordion Navigator */
 #x_mainHolder.x_nav_page #pageContents.acc #infoHolder .navChildTitle,
 #x_mainHolder.x_nav_page #pageContents.acc #infoHolder .navChild {
-  background: none var( --theme-navigator-accordion-background);
+  background: var( --theme-navigator-accordion-background);
   border: 0;
 }
+
+/* Accordion Navigator - Content */
+#x_mainHolder.x_nav_page #pageContents.acc #infoHolder .navChild,
+#x_mainHolder.x_nav_page #pageContents.acc #infoHolder .ui-accordion-content {
+  background: var(--theme-navigation-accordion-content-background);
+  border: 0;
+}
+
 
 #x_mainHolder.x_nav_page #pageContents.acc #infoHolder .navChildTitle:not(.ui-accordion-header-active):not(:last-of-type),
 #x_mainHolder.x_nav_page #pageContents.acc #infoHolder .navChild {
@@ -914,7 +922,7 @@ body:not(.sb_right):not(.sb_left) #x_footerBlock {
 
 /* Filled portion of the progress bar */
 .pbBar {
-  background-color: var(--theme-progress-complete); 
+  background-color: var(--theme-progress-bar-complete); 
 }
 
 /* these buttons will use font awesome icons instead of pngs */

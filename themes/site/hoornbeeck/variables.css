@@ -29,7 +29,7 @@
 
 
     /* GENERAL */
-    --body-background-color: #f4f4f4; /* Background color of the body */
+    --body-background-color: #ffffff; /* Background color of the body */
     --body-text-color: var(--color-dark-text); /* Text color of the body */
     --font-family:  "Marselis Pro", Helvetica, Arial, sans-serif; /* Font family for the body text */
 
@@ -64,7 +64,10 @@
     --navbar-inverse-text-color: var(--color-primary-white); /* Brand and navigation link text color */
     --navbar-inverse-text-shadow-color: rgba(0, 0, 0, 0.25); /* Brand and navigation link text shadow */
 
-    --navbar-inverse-icon-bar-background-color: var(--color-primary); /* Background color of the navbar icon bars */    
+    /* Hamburger menu button */
+    --navbar-hamburger-button-background-color: var(--navbar-inverse-inner-background-color); /* Background color of the hamburger menu button */
+    --navbar-hamburger-button-border-color: var(--navbar-inverse-inner-background-color); /* Border color of the hamburger menu button */
+    --navbar-hamburger-icon-color: var(--color-dark-text); /* Color of the hamburger menu icon bars */
 
 
     /* JUMBOTRON */
@@ -104,7 +107,7 @@
     --accordion-heading-text-color: var(--color-primary-white); /* Text color of the accordion heading */
 
     --accordion-heading-hover-background-color: var(--color-secondary); /* Background color of the accordion heading on hover */
-    --accordion-heading-hover-text-color: var(--color-primary-white); /* Text color of the accordion heading on hover */
+    --accordion-heading-hover-text-color: var(--color-dark-text); /* Text color of the accordion heading on hover */
 
     /* TABS */
     --nav-tabs-background-color: var(--color-primary); /* Background color of the tabs */
@@ -112,7 +115,9 @@
     --nav-tabs-border-color: var(--color-primary); /* Border color of the tabs */
 
     --nav-tabs-hover-background-color: var(--color-secondary); /* Background color of the tabs on hover */
-    --nav-tabs-hover-text-color: var(--color-primary-white); /* Text color of the tabs on hover */
+    --nav-tabs-hover-text-color: var(--color-dark-text); /* Text color of the tabs on hover */
+
+    --nav-tabs-active-text-color: var(--color-dark-text); /* Text color of the active tab */
 
     /* FOOTER */
     --footer-background-color: var(--color-primary); /* Background color of the footer */
@@ -125,9 +130,9 @@
     --nav-pills-text-color: var(--color-primary-white); /* Text color of the pills */
 
     --nav-pills-active-background-color: var(--color-secondary); /* Background color of the active pill */
-    --nav-pills-active-text-color: var(--color-primary-white); /* Text color of the active pill */
+    --nav-pills-active-text-color: var(--color-dark-text); /* Text color of the active pill */
     --nav-pills-hover-background-color: var(--color-secondary); /* Background color of the hover pill */
-    --nav-pills-hover-text-color: var(--color-primary-white); /* Text color of the hover pill */
+    --nav-pills-hover-text-color: var(--color-dark-text); /* Text color of the hover pill */
 
 
     /* PANEL */

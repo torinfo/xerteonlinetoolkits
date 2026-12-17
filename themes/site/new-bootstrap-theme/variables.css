@@ -49,6 +49,11 @@
     --navbar-inverse-text-color: #ffffff; /* Brand and navigation link text color */
     --navbar-inverse-text-shadow-color: rgba(0, 0, 0, 0.25); /* Brand and navigation link text shadow 
 
+    /* Hamburger menu button */
+    --navbar-hamburger-button-background-color: #000000; /* Background color of the hamburger menu button */
+    --navbar-hamburger-button-border-color: #000000; /* Border color of the hamburger menu button */
+    --navbar-hamburger-icon-color: var(--color-light-text); /* Color of the hamburger menu icon bars */
+
 
     /* JUMBOTRON */
     --jumbotron-background-color: #095675; /* Background color of the jumbotron */

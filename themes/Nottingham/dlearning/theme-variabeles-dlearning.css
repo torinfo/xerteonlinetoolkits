@@ -452,7 +452,12 @@
   */
   --theme-game-word-search-background: #ffffff;  /*Background color of the word search game*/
 
-  --theme-game-memory-border: #bdbdbd;  /*Border color of the memory game*/
+  ---theme-game-memory-border: #bdbdbd;  /*Border color of the memory game*/
+  --theme-game-memory-border: #bdbdbd; /*Border color of the memory game*/
+  --theme-game-memory-background: var(--color-accent-2); /*Background color of the memory card*/
+  --theme-game-memory-pattern: #ffffff; /*Pattern color of the memory card*/
+
+
   --theme-game-crossword-highlight-background: yellow;  /*Background color of the highlighted cell in the crossword game*/
   
   --theme-game-word-search-puzzle-selected-background: orange;  /*Background color of the selected cell in the word search puzzle game*/

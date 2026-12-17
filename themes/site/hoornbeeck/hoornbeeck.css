@@ -576,11 +576,22 @@ a:hover {
   text-decoration: none;
 }
 
+/* Hamburger menu button */
+.navbar-inverse .btn-navbar,
+.navbar-inverse .btn-navbar:hover,
+.navbar-inverse .btn-navbar:focus,
+.navbar-inverse .btn-navbar:active {
+  background-color: var(--navbar-hamburger-button-background-color);
+  background-image: none;
+  border-color: var(--navbar-hamburger-button-border-color);
+  box-shadow: none;
+}
+
 .navbar .btn-navbar .icon-bar {
   display: block;
   width: 18px;
   height: 2px;
-  background-color: var(--navbar-inverse-icon-bar-background-color);
+  background-color:  var(--navbar-hamburger-icon-color);
   border-radius: 1px;
   box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
 }
@@ -680,7 +691,7 @@ a:hover {
 }
 
 .nav-tabs > .active > a, .nav-tabs > .active > a:hover, .nav-tabs > .active > a:focus {
-  color: var(--nav-tabs-text-color);
+  color: var(--nav-tabs-active-text-color);
   cursor: default;
   background-color: var(--nav-tabs-hover-background-color);
   border: 1px solid var(--nav-tabs-hover-background-color);

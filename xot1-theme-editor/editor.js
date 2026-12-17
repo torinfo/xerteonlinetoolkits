@@ -206,15 +206,22 @@ const componentGroups = [
     ]
   },
   {
+  label: "Spelletjes",
+  items: [
+    { key: "crossword", label: "Kruiswoordpuzzel" },
+    { key: "wordsearch", label: "Woordzoeker" },
+    { key: "hangman", label: "Galgje" },
+    { key: "memory", label: "Memory" }
+  ]
+  },
+  {
     label: "Extra eigenschappen",
     items: [
       { key: "glossary", label: "Glossary / woordenlijst" },
       { key: "dialog", label: "Dialoogvensters" },
-      { key: "resources", label: "Bronnen" },
-      { key: "audio", label: "Audio" },
-      { key: "page_timer", label: "Timer" },
       { key: "sidebar", label: "Zijpaneel" },
-      { key: "link", label: "Linkjes" },
+      { key: "resources", label: "Timer, bronnen en linkjes" },
+     /* { key: "audio", label: "Audio" },*/
     ]
   }
 ];
@@ -225,7 +232,15 @@ const availableComponents = new Set([
   "panels",
   "buttons",
   "tables",
-  "images"
+  "images",
+  "glossary",
+  "dialog",
+  "sidebar",
+  "crossword",
+  "wordsearch",
+  "hangman",
+  "memory",
+  "resources"
 ]);
 
 // Maak het menu leeg voordat we de nieuwe opties toevoegen.
@@ -759,6 +774,1281 @@ function showImagesPreview() {
   `, "Media: Afbeelding reeks");
 }
 
+const glossaryFields = [
+  {
+    id: "glossaryText",
+    label: "Tekstkleur gemarkeerd woord",
+    variable: "--theme-glossary-text"
+  },
+  {
+    id: "glossaryHoverText",
+    label: "Tekstkleur woord bij aanwijzen",
+    variable: "--theme-glossary-hover-background"
+  },
+  {
+    id: "glossaryTooltipBackground",
+    label: "Achtergrond uitlegvenster",
+    variable: "--theme-glossary-tooltip-background"
+  },
+  {
+    id: "glossaryTooltipText",
+    label: "Tekstkleur uitlegvenster",
+    variable: "--theme-glossary-tooltip-text"
+  },
+  {
+    id: "glossaryTooltipBorder",
+    label: "Randkleur uitlegvenster",
+    variable: "--theme-glossary-tooltip-border"
+  }
+];
+
+function showGlossaryControls() {
+  const selection = document.querySelector("#selection");
+
+  if (selection) {
+    selection.textContent = "Woordenlijst";
+  }
+
+  document.querySelector("#count").textContent =
+    "Instellingen woordenlijst";
+
+  document.querySelector("#controls").innerHTML = `
+    <details class="settings-group" open>
+      <summary>Woordenlijst</summary>
+
+      ${glossaryFields.map(field => `
+        <div class="row">
+          <label for="${field.id}">${field.label}</label>
+          <div class="name">${field.variable}</div>
+
+          <div class="entry">
+            <input id="${field.id}" type="color" disabled>
+          </div>
+        </div>
+      `).join("")}
+    </details>
+  `;
+}
+
+function showGlossaryPreview() {
+  showHeaderPreview(`
+    <div class="glossary-preview">
+
+      <p>
+        Op deze pagina kun je gewoon tekst zonder opmaak plaatsen
+        en hoef je geen media, zoals afbeeldingen, aan de pagina
+        toe te voegen. Als je afbeeldingen aan een pagina met
+        'platte' tekst wilt toevoegen, kun je dit doen met behulp
+        van de
+        <span class="glossary-example">
+          <span
+            class="x_glossary"
+            tabindex="0"
+            aria-describedby="x_glossaryHover"
+          >WYSIWYG</span><span
+            id="x_glossaryHover"
+            class="x_tooltip"
+            role="tooltip"
+          >
+            <strong>WYSIWYG:</strong><br>
+            De 'What You See Is What You Get' (wat je ziet is
+            wat je krijgt) knoppenbalk maakt het mogelijk om
+            content zoals afbeeldingen toe te voegen in tekstvelden.
+            <br><br>
+            Ga naar de WYSIWYG knoppenbalk door rechtsboven in
+            het tekstveld van de editor op het pijltje te klikken.
+          </span>
+        </span>-werkbalk in de editor.
+      </p>
+
+      <p>
+        Als je veel tekst op één pagina hebt, kun je deze beter
+        opsplitsen over meerdere pagina's of in subpagina's
+        plaatsen met behulp van een van de navigator pagina's.
+      </p>
+
+      <p>
+        <span class="fas fa-star" aria-hidden="true"></span>
+        Het is mogelijk om een woordenlijst in het leerobject
+        op te nemen. Wanneer op een pagina een woord of zin uit
+        de woordenlijst wordt gevonden, wordt dit gemarkeerd.
+      </p>
+
+      <p>
+        In deze preview blijft de uitleg bij WYSIWYG openstaan,
+        zodat je de achtergrondkleur, tekstkleur en randkleur
+        van het uitlegvenster kunt bekijken.
+      </p>
+
+    </div>
+  `, "Tekst: Tekst");
+}
+
+const dialogFields = [
+  {
+    group: "dialog",
+    id: "dialogHeaderBackground",
+    label: "Achtergrond titelbalk",
+    variable: "--theme-dialog-header-background"
+  },
+  {
+    group: "dialog",
+    id: "dialogHeaderText",
+    label: "Tekstkleur titelbalk",
+    variable: "--theme-dialog-header-text"
+  },
+  {
+    group: "dialog",
+    id: "dialogBorder",
+    label: "Randkleur venster",
+    variable: "--theme-dialog-border"
+  },
+  {
+    group: "dialog",
+    id: "dialogCloseBackground",
+    label: "Achtergrond sluitknop",
+    variable: "--theme-dialog-close-background"
+  },
+  {
+    group: "dialog",
+    id: "dialogCloseText",
+    label: "Kleur kruisje",
+    variable: "--theme-dialog-close-text"
+  },
+  {
+    group: "dialog",
+    id: "dialogCloseHoverText",
+    label: "Kleur kruisje bij aanwijzen",
+    variable: "--theme-dialog-close-hover-text"
+  },
+  {
+    group: "toc",
+    id: "tocItemBackground",
+    label: "Achtergrond menu-item",
+    variable: "--theme-dialog-menu-item-background"
+  },
+  {
+    group: "toc",
+    id: "tocItemText",
+    label: "Tekstkleur menu-item",
+    variable: "--theme-dialog-menu-item-text"
+  },
+  {
+    group: "toc",
+    id: "tocItemBorder",
+    label: "Randkleur menu-item",
+    variable: "--theme-dialog-menu-item-border"
+  },
+  {
+    group: "toc",
+    id: "tocItemHoverBackground",
+    label: "Achtergrond bij aanwijzen",
+    variable: "--theme-dialog-menu-item-hover-background"
+  },
+  {
+    group: "toc",
+    id: "tocItemHoverText",
+    label: "Tekstkleur bij aanwijzen",
+    variable: "--theme-dialog-menu-item-hover-text"
+  },
+  {
+    group: "toc",
+    id: "tocItemHoverBorder",
+    label: "Randkleur bij aanwijzen",
+    variable: "--theme-dialog-menu-item-hover-border"
+  },
+  {
+    group: "toc",
+    id: "tocItemCurrentBorder",
+    label: "Randkleur huidige pagina",
+    variable: "--theme-dialog-menu-item-current-border"
+  }
+];
+
+function showDialogControls() {
+  const selection = document.querySelector("#selection");
+
+  if (selection) {
+    selection.textContent = "Dialoogvenster en inhoudsopgave";
+  }
+
+  document.querySelector("#count").textContent =
+    "Instellingen dialoogvenster en TOC-menu";
+
+  const groups = [
+    { key: "dialog", title: "Dialoogvenster" },
+    { key: "toc", title: "Inhoudsopgave" }
+  ];
+
+  document.querySelector("#controls").innerHTML =
+    groups.map(group => `
+      <details class="settings-group" open>
+        <summary>${group.title}</summary>
+
+        ${dialogFields
+          .filter(field => field.group === group.key)
+          .map(field => `
+            <div class="row">
+              <label for="${field.id}">${field.label}</label>
+              <div class="name">${field.variable}</div>
+
+              <div class="entry">
+                <input id="${field.id}" type="color" disabled>
+              </div>
+            </div>
+          `).join("")}
+      </details>
+    `).join("");
+}
+
+function showDialogPreview() {
+  const pages = [
+    "Text: Titelpagina",
+    "Categorieën van pagina types",
+    "Tekst pagina's",
+    "Tekst: Bullets",
+    "Tekst: Kolommen",
+    "Tekst: Oriëntatie",
+    "Tekst: Samenvatting",
+    "Tekst: Tekst",
+    "Tekst: Titel pagina",
+    "Media pagina's",
+    "Media: Afbeelding 360°",
+    "Media: Afbeelding reeks"
+  ];
+
+  showHeaderPreview(`
+    <div class="dialog-preview">
+
+      <section
+        class="ui-dialog ui-widget toc-example"
+        role="dialog"
+        aria-labelledby="tocPreviewTitle"
+      >
+        <div class="ui-dialog-titlebar ui-widget-header">
+          <span id="tocPreviewTitle" class="ui-dialog-title">
+            Table of Contents
+          </span>
+
+          <button
+            type="button"
+            class="ui-dialog-titlebar-close ui-widget"
+            aria-label="Sluiten"
+          >
+            <span class="fas fa-times" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="ui-dialog-content">
+          <div id="menuItems">
+            ${pages.map((title, index) => `
+              <button
+                type="button"
+                class="menuItem ${index === 0 ? "current" : ""}"
+                ${index === 0 ? 'aria-current="page"' : ""}
+              >
+                <span>${index + 1} ${title}</span>
+
+                ${index === 0 ? `
+                  <span
+                    class="fas fa-check-circle"
+                    aria-hidden="true"
+                  ></span>
+                ` : ""}
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      </section>
+
+    </div>
+  `, "Text: Titelpagina");
+}
+
+const sidebarFields = [
+  {
+    id: "sidebarBackground",
+    label: "Achtergrond zijpaneel",
+    variable: "--theme-sidebar-background"
+  },
+  {
+    id: "sidebarToggleBackground",
+    label: "Achtergrond inklapknop",
+    variable: "--theme-sidebar-toggle-button-background"
+  },
+  {
+    id: "sidebarToggleText",
+    label: "Icoonkleur inklapknop",
+    variable: "--theme-sidebar-toggle-button-text"
+  },
+  {
+    id: "sidebarToggleHoverBackground",
+    label: "Achtergrond inklapknop bij aanwijzen",
+    variable: "--theme-sidebar-toggle-button-hover-background"
+  },
+  {
+    id: "sidebarToggleHoverText",
+    label: "Icoonkleur inklapknop bij aanwijzen",
+    variable: "--theme-sidebar-toggle-button-hover-text"
+  },
+  {
+    id: "sidebarMenuBackground",
+    label: "Achtergrond menu-item",
+    variable: "--theme-dialog-menu-item-background"
+  },
+  {
+    id: "sidebarMenuText",
+    label: "Tekstkleur menu-item",
+    variable: "--theme-dialog-menu-item-text"
+  },
+  {
+    id: "sidebarMenuBorder",
+    label: "Randkleur menu-item",
+    variable: "--theme-dialog-menu-item-border"
+  },
+  {
+    id: "sidebarMenuHoverBackground",
+    label: "Achtergrond menu-item bij aanwijzen",
+    variable: "--theme-dialog-menu-item-hover-background"
+  },
+  {
+    id: "sidebarMenuHoverText",
+    label: "Tekstkleur menu-item bij aanwijzen",
+    variable: "--theme-dialog-menu-item-hover-text"
+  },
+  {
+    id: "sidebarMenuHoverBorder",
+    label: "Randkleur menu-item bij aanwijzen",
+    variable: "--theme-dialog-menu-item-hover-border"
+  },
+  {
+    id: "sidebarMenuCurrentBorder",
+    label: "Randkleur huidige pagina",
+    variable: "--theme-dialog-menu-item-current-border"
+  }
+];
+
+function showSidebarControls() {
+  const selection = document.querySelector("#selection");
+
+  if (selection) {
+    selection.textContent = "Zijpaneel";
+  }
+
+  document.querySelector("#count").textContent =
+    "Instellingen zijpaneel";
+
+  document.querySelector("#controls").innerHTML = `
+    <p>
+      De menu-itemkleuren worden gedeeld met de inhoudsopgave
+       in het dialoogvenster.
+    </p>
+
+    <details class="settings-group" open>
+      <summary>Zijpaneel</summary>
+
+      ${sidebarFields.map(field => `
+        <div class="row">
+          <label for="${field.id}">${field.label}</label>
+          <div class="name">${field.variable}</div>
+
+          <div class="entry">
+            <input id="${field.id}" type="color" disabled>
+          </div>
+        </div>
+      `).join("")}
+    </details>
+  `;
+}
+
+function showSidebarPreview() {
+  const pages = [
+    "Text: Titelpagina",
+    "Categorieën van pagina types",
+    "Tekst pagina's",
+    "Tekst: Bullets",
+    "Tekst: Kolommen",
+    "Tekst: Oriëntatie",
+    "Tekst: Samenvatting",
+    "Tekst: Tekst",
+    "Tekst: Titel pagina",
+    "Media pagina's",
+    "Media: Afbeelding 360°",
+    "Media: Afbeelding reeks",
+    "Media: Afbeelding, tekst en geluid",
+    "Media: Afbeelding vergelijker",
+    "Media: Afbeelding viewer",
+    "Media: Audio slideshow",
+    "Media: Flickr slideshow",
+    "Media: Geavanceerde afbeelding"
+  ];
+
+  showHeaderPreview(`
+    <aside id="x_sideBar" aria-label="Inhoudsopgave">
+      <div id="menuItems">
+        ${pages.map((title, index) => `
+          <button
+            type="button"
+            class="menuItem ${index === 0 ? "current" : ""}"
+            ${index === 0 ? 'aria-current="page"' : ""}
+          >
+            <span>${index + 1} ${title}</span>
+
+            ${index === 0 ? `
+              <span
+                class="fas fa-check-circle"
+                aria-hidden="true"
+              ></span>
+            ` : ""}
+          </button>
+        `).join("")}
+      </div>
+    </aside>
+
+    <button
+      id="x_sideBarToggleBtn"
+      type="button"
+      aria-label="Zijpaneel inklappen"
+    >
+      <span class="fas fa-angle-double-left" aria-hidden="true"></span>
+    </button>
+
+    <section class="sidebar-title-page">
+      <h2>
+        Xerte Online Toolkits<br>
+        Verschillende paginatypen
+      </h2>
+    </section>
+  `, "Text: Titelpagina");
+}
+
+const crosswordFields = [
+  {
+    id: "crosswordHighlightBackground",
+    label: "Achtergrond gemarkeerde vakjes",
+    variable: "--theme-game-crossword-highlight-background"
+  }
+];
+
+function showCrosswordControls() {
+  const selection = document.querySelector("#selection");
+
+  if (selection) {
+    selection.textContent = "Kruiswoordpuzzel";
+  }
+
+  document.querySelector("#count").textContent =
+    "Instellingen kruiswoordpuzzel";
+
+  document.querySelector("#controls").innerHTML = `
+    <details class="settings-group" open>
+      <summary>Kruiswoordpuzzel</summary>
+
+      ${crosswordFields.map(field => `
+        <div class="row">
+          <label for="${field.id}">${field.label}</label>
+          <div class="name">${field.variable}</div>
+
+          <div class="entry">
+            <input id="${field.id}" type="color" disabled>
+          </div>
+        </div>
+      `).join("")}
+
+    </details>
+  `;
+}
+
+function showCrosswordPreview() {
+  const grid = [
+    "...1.......",
+    "2xxx.......",
+    "...x.......",
+    "...x.......",
+    "...x...3...",
+    "..4xxxxx...",
+    "...x...x...",
+    ".....5xxx6x",
+    ".....x.x.x.",
+    ".....x.x.x.",
+    ".....x...x.",
+    ".........x."
+  ];
+
+  showHeaderPreview(`
+    <div class="crossword-preview x_crossword_page">
+
+      <div id="crosswordHolder">
+
+        <div id="crossword">
+          <table id="crossword-table">
+            <tbody>
+
+              ${grid.map((row, rowIndex) => `
+                <tr>
+                  ${row.split("").map((cell, columnIndex) => {
+
+                    if (cell === ".") {
+                      return '<td class="no-border"></td>';
+                    }
+
+                    const highlighted =
+                      columnIndex === 7 &&
+                      rowIndex >= 4 &&
+                      rowIndex <= 9;
+
+                    return `
+                      <td class="${highlighted ? "highlighted" : ""}">
+                        <div class="crossword-cell">
+
+                          ${cell !== "x" ? `
+                            <span class="crossword-number">
+                              ${cell}
+                            </span>
+                          ` : ""}
+
+                          <input
+                            type="text"
+                            class="crossword-input"
+                            maxlength="1"
+                            aria-label="Rij ${rowIndex + 1}, kolom ${columnIndex + 1}"
+                          >
+
+                        </div>
+                      </td>
+                    `;
+                  }).join("")}
+                </tr>
+              `).join("")}
+
+            </tbody>
+          </table>
+        </div>
+
+        <div class="crossword-actions">
+          <button type="button" class="ui-button">
+            Controleer
+          </button>
+        </div>
+
+      </div>
+
+      <div id="clues-container">
+
+        <section id="clues-across">
+          <h3>Horizontaal</h3>
+
+          <div class="li-clue">
+            <strong>2.</strong>
+            <span>
+              Langwerpige vrucht, smal aan het uiteinde van
+              de stengel en breder aan het andere uiteinde.
+            </span>
+            <span>(4)</span>
+          </div>
+
+          <div class="li-clue">
+            <strong>4.</strong>
+            <span>Zitten vaak met twee aan elkaar vast</span>
+            <span>(6)</span>
+          </div>
+
+          <div class="li-clue">
+            <strong>5.</strong>
+            <span>Een langwerpige, gele en eetbare vrucht</span>
+            <span>(6)</span>
+          </div>
+        </section>
+
+        <section id="clues-down">
+          <h3>Verticaal</h3>
+
+          <div class="li-clue">
+            <strong>1.</strong>
+            <span>Daar maken ze wijn van</span>
+            <span>(7)</span>
+          </div>
+
+          <div class="li-clue">
+            <strong>3.</strong>
+            <span>
+              Een tropische vrucht met een harde schil
+              en sappig geel vruchtvlees
+            </span>
+            <span>(6)</span>
+          </div>
+
+          <div class="li-clue">
+            <strong>5.</strong>
+            <span>Een hoge plant met een stam en takken van hout</span>
+            <span>(4)</span>
+          </div>
+
+          <div class="li-clue">
+            <strong>6.</strong>
+            <span>De ... valt niet ver van de boom</span>
+            <span>(5)</span>
+          </div>
+        </section>
+
+      </div>
+
+    </div>
+  `, "Spelletjes: Kruiswoordpuzzel");
+}
+
+const wordsearchFields = [
+  {
+    group: "puzzle",
+    id: "wordsearchBackground",
+    label: "Achtergrond letterveld",
+    variable: "--theme-game-word-search-background"
+  },
+  {
+    group: "puzzle",
+    id: "wordsearchSelectedBackground",
+    label: "Achtergrond geselecteerde letter",
+    variable: "--theme-game-word-search-puzzle-selected-background"
+  },
+  {
+    group: "found",
+    id: "wordsearchFoundBackground",
+    label: "Achtergrond gevonden woord",
+    variable: "--theme-game-word-search-puzzle-found-background"
+  },
+  {
+    group: "found",
+    id: "wordsearchFoundText",
+    label: "Tekstkleur gevonden woord",
+    variable: "--theme-game-word-search-puzzle-found-text"
+  },
+  {
+    group: "found",
+    id: "wordsearchWordFoundText",
+    label: "Tekstkleur doorgestreept woord",
+    variable: "--theme-game-word-search-words-word-found-text"
+  },
+  {
+    group: "solved",
+    id: "wordsearchSolvedBackground",
+    label: "Achtergrond getoonde oplossing",
+    variable: "--theme-game-word-search-puzzle-solved-background"
+  },
+  {
+    group: "solved",
+    id: "wordsearchSolvedText",
+    label: "Tekstkleur getoonde oplossing",
+    variable: "--theme-game-word-search-puzzle-solved-text"
+  },
+  {
+    group: "complete",
+    id: "wordsearchCompleteBackground",
+    label: "Achtergrond voltooide puzzel",
+    variable: "--theme-game-word-search-puzzle-complete-background"
+  },
+  {
+    group: "complete",
+    id: "wordsearchHighlightBackground",
+    label: "Achtergrond gemarkeerde letters",
+    variable: "--theme-game-word-search-puzzle-highlight-background"
+  }
+];
+
+function showWordsearchControls() {
+  const selection = document.querySelector("#selection");
+
+  if (selection) {
+    selection.textContent = "Woordzoeker";
+  }
+
+  document.querySelector("#count").textContent =
+    "Instellingen woordzoeker";
+
+  const groups = [
+    { key: "puzzle", title: "Letterveld" },
+    { key: "found", title: "Gevonden woorden" },
+  ];
+
+  document.querySelector("#controls").innerHTML =
+    groups.map(group => `
+      <details class="settings-group">
+        <summary>${group.title}</summary>
+
+        ${wordsearchFields
+          .filter(field => field.group === group.key)
+          .map(field => `
+            <div class="row">
+              <label for="${field.id}">${field.label}</label>
+
+              <div class="name">${field.variable}</div>
+
+              <div class="entry">
+                <input id="${field.id}" type="color" disabled>
+              </div>
+            </div>
+          `).join("")}
+
+      </details>
+    `).join("");
+}
+
+function showWordsearchPreview() {
+  const grid = [
+    "BAFFJLFPFLK",
+    "OMCTAEBLJGG",
+    "GSWDTILBURG",
+    "ITCGVBVURON",
+    "KEUTRECHTNV",
+    "LRNEVOHDNIE",
+    "RDDPPSPAUNL",
+    "MADRETTORGY",
+    "JMDOVTUGOEG",
+    "LEEUWARDENV",
+    "MAASTRICHTY"
+  ];
+
+  const words = [
+    "Amsterdam",
+    "Breda",
+    "Eindhoven",
+    "Groningen",
+    "Leeuwarden",
+    "Maastricht",
+    "Rotterdam",
+    "Tilburg",
+    "Utrecht"
+  ];
+
+  showHeaderPreview(`
+    <div class="wordsearch-preview x_wordsearch_page">
+
+      <div class="wordsearch-description">
+        <p>
+          Maak een woorden zoek interactiviteit met een lijst
+          met woorden.
+        </p>
+
+        <p>
+          De deelnemer zoekt de woorden op in een vierkant
+          veld met letters.
+        </p>
+
+        <p>
+          De woorden kunnen horizontaal, verticaal,
+          diagonaal gevonden worden.
+        </p>
+      </div>
+
+      <div id="puzzleHolder" class="panel">
+
+        <div class="wordsearch-content">
+
+          <div id="puzzle">
+            ${grid.map((row, rowIndex) =>
+              row.split("").map((letter, columnIndex) => {
+
+                let state = "";
+
+                // Geselecteerde letter B
+                if (rowIndex === 3 && columnIndex === 5) {
+                  state = "selected";
+                }
+
+                // Gevonden woord Leeuwarden
+                if (rowIndex === 9 && columnIndex < 10) {
+                  state = "found";
+                }
+
+                return `
+                  <span class="puzzleSquare ${state}">
+                    ${letter}
+                  </span>
+                `;
+              }).join("")
+            ).join("")}
+          </div>
+
+          <div id="words">
+            <ul>
+              ${words.map(word => `
+                <li class="${word === "Leeuwarden"
+                  ? "wordFound"
+                  : ""}">
+                  ${word}
+                </li>
+              `).join("")}
+            </ul>
+          </div>
+
+        </div>
+
+        <div id="btnHolder">
+          <button type="button" class="ui-button">
+            Nog een keer
+          </button>
+        </div>
+
+      </div>
+
+      <div id="x_pageTimer">
+        Helaas de tijd is op ;)
+      </div>
+
+    </div>
+  `, "Spelletjes: Woordzoeker");
+}
+
+const hangmanFields = [
+  {
+    id: "hangmanColor",
+    label: "Kleur afbeelding",
+    variable: "--theme-game-hangman-color"
+  }
+];
+
+function showHangmanControls() {
+  const selection = document.querySelector("#selection");
+
+  if (selection) {
+    selection.textContent = "Galgje";
+  }
+
+  document.querySelector("#count").textContent =
+    "Instellingen galgje";
+
+  document.querySelector("#controls").innerHTML = `
+    <details class="settings-group" open>
+      <summary>Galgje</summary>
+
+      ${hangmanFields.map(field => `
+        <div class="row">
+          <label for="${field.id}">${field.label}</label>
+
+          <div class="name">${field.variable}</div>
+
+          <div class="entry">
+            <input id="${field.id}" type="color" disabled>
+          </div>
+        </div>
+      `).join("")}
+
+    </details>
+  `;
+}
+
+function showHangmanPreview() {
+  const words = ["blended", "leren"];
+
+  showHeaderPreview(`
+    <div class="hangman-preview x_hangman_page">
+
+      <div id="textHolder" class="splitScreen_A">
+        <p>
+          De spelletjespagina's kunnen worden gebruikt om
+          eenvoudige, speelse interactiviteiten aan jouw
+          projecten toe te voegen. Je kunt ze bijvoorbeeld
+          gebruiken bij het testen van de woordenschat
+          van de deelnemers.
+        </p>
+
+        <p>
+          Dit voorbeeld gebruikt woorden en zinnen die
+          verband houden met online leren. Gebruik je
+          toetsenbord om letters te raden.
+        </p>
+      </div>
+
+      <div id="infoHolder" class="splitScreen_B">
+
+        <div class="panel panelContent centerAlign">
+
+          <div id="game">
+
+            <div id="clue">
+              ${words.map(word => `
+                <div class="subWord">
+                  ${word.split("").map(letter => `
+                    <span class="dash">${letter}</span>
+                  `).join("")}
+                </div>
+              `).join("")}
+            </div>
+
+            <div
+              id="img"
+              role="img"
+              aria-label="Galgje"
+            ></div>
+
+            <div id="letters">
+              k a s g j u i h y 6
+            </div>
+
+          </div>
+
+          <div id="footerInfo">
+
+            <button
+              id="nextBtn"
+              type="button"
+              class="ui-button"
+            >
+              Volgende
+            </button>
+
+            <div id="qCount">
+              Oefening 2 van 5
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  `, "Spelletjes: Galgje");
+}
+
+const memoryFields = [
+  {
+    id: "memoryBackground",
+    label: "Achtergrondkleur kaart",
+    variable: "--theme-game-memory-background"
+  },
+  {
+    id: "memoryPattern",
+    label: "Patroonkleur",
+    variable: "--theme-game-memory-pattern"
+  },
+  {
+    id: "memoryBorder",
+    label: "Randkleur en schaduw",
+    variable: "--theme-game-memory-border"
+  }
+];
+
+function showMemoryControls() {
+  const selection = document.querySelector("#selection");
+
+  if (selection) {
+    selection.textContent = "Memory";
+  }
+
+  document.querySelector("#count").textContent =
+    "Instellingen Memory";
+
+  document.querySelector("#controls").innerHTML = `
+    <details class="settings-group" open>
+      <summary>Memory</summary>
+
+      ${memoryFields.map(field => `
+        <div class="row">
+          <label for="${field.id}">${field.label}</label>
+
+          <div class="name">${field.variable}</div>
+
+          <div class="entry">
+            <input id="${field.id}" type="color" disabled>
+          </div>
+        </div>
+      `).join("")}
+
+    </details>
+  `;
+}
+
+async function createMemorySvg(previewDocument) {
+  // Laad de originele SVG.
+  const response = await fetch("./thema/card_back.svg");
+
+  if (!response.ok) {
+    throw new Error("De Memory-afbeelding kan niet worden geladen.");
+  }
+
+  const svgText = await response.text();
+
+  // Lees de CSS-variabelen uit de preview.
+  const styles = preview.contentWindow.getComputedStyle(
+    previewDocument.documentElement
+  );
+
+  const backgroundColor = styles
+    .getPropertyValue("--theme-game-memory-background")
+    .trim();
+
+  const patternColor = styles
+    .getPropertyValue("--theme-game-memory-pattern")
+    .trim();
+
+  // Zet de SVG-tekst om naar bewerkbare SVG-elementen.
+  const parser = new DOMParser();
+
+  const svgDocument = parser.parseFromString(
+    svgText,
+    "image/svg+xml"
+  );
+
+  // Pas de achtergrondkleur aan.
+  svgDocument.getElementById("rect4876").style.fill =
+    backgroundColor;
+
+  // Pas de patroonkleur aan.
+  svgDocument.getElementById("g10644").style.fill =
+    patternColor;
+
+  // Zet de aangepaste SVG terug naar tekst.
+  const updatedSvg = new XMLSerializer()
+    .serializeToString(svgDocument);
+
+      return updatedSvg;
+}
+
+// Toon de aangepaste SVG in de preview.
+async function updateMemoryImage(previewDocument) {
+  const updatedSvg = await createMemorySvg(previewDocument);
+
+  const imageUrl =
+    "data:image/svg+xml;charset=utf-8," +
+    encodeURIComponent(updatedSvg);
+
+  // Toon de aangepaste afbeelding op alle gesloten kaarten.
+  const cards = previewDocument.querySelectorAll(
+    ".memory-preview #cardTopHolder .card:not(.revealed)"
+  );
+
+  cards.forEach(card => {
+    card.style.setProperty(
+      "background-image",
+      `url("${imageUrl}")`,
+      "important"
+    );
+  });
+}
+
+function showMemoryPreview() {
+  showHeaderPreview(`
+    <div class="memory-preview x_memory_page">
+
+      <div id="pageContents">
+
+        <div id="textHolder">
+          <p>
+            In dit eenvoudige spel kun je kaarten combineren.
+          </p>
+
+          <p>
+            In dit voorbeeld zie je op de ene kaart een afbeelding
+            en op de andere een bijpassende tekst.
+          </p>
+        </div>
+
+        <div id="cardHolder">
+
+          <div id="cardTopHolder">
+
+            ${Array.from({ length: 12 }, (_, index) => `
+              <div class="card ${index === 4 ? "revealed" : ""}">
+
+                ${index === 4 ? `
+                  <img
+                    src="./assets/games/accordion.jpg"
+                    alt="Accordeon"
+                  >
+                ` : ""}
+
+              </div>
+            `).join("")}
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  `, "Spelletjes: Memory");
+}
+
+// Timer
+const timerFields = [
+  {
+    id: "timerBackground",
+    label: "Achtergrondkleur",
+    variable: "--theme-timer-background"
+  }
+];
+
+// Bronnen
+const resourceFields = [
+  {
+    id: "resourcesIcon",
+    label: "Icoonkleur",
+    variable: "--theme-resources-button-icon"
+  },
+  {
+    id: "resourcesBadgeBackground",
+    label: "Achtergrondkleur teller",
+    variable: "--theme-resources-badge-background"
+  },
+  {
+    id: "resourcesBadgeText",
+    label: "Tekstkleur teller",
+    variable: "--theme-resources-badge-text"
+  },
+  {
+    id: "resourcesBadgeHoverBackground",
+    label: "Achtergrondkleur teller bij aanwijzen",
+    variable: "--theme-resources-badge-hover-background"
+  },
+  {
+    id: "resourcesBadgeHoverText",
+    label: "Tekstkleur teller bij aanwijzen",
+    variable: "--theme-resources-badge-hover-text"
+  }
+];
+
+// Linkjes
+const linkFields = [
+  {
+    id: "linkColor",
+    label: "Linkkleur",
+    variable: "--theme-link"
+  },
+  {
+    id: "linkHover",
+    label: "Linkkleur bij aanwijzen",
+    variable: "--theme-link-hover"
+  },
+  {
+    id: "linkVisited",
+    label: "Bezochte linkkleur",
+    variable: "--theme-link-visited"
+  }
+];
+
+function showResourcesControls() {
+  const selection = document.querySelector("#selection");
+
+  if (selection) {
+    selection.textContent = "Timer, bronnen en linkjes";
+  }
+
+  document.querySelector("#count").textContent =
+    "Instellingen timer, bronnen en linkjes";
+
+  function createFields(fields) {
+    return fields.map(field => `
+      <div class="row">
+        <label for="${field.id}">${field.label}</label>
+
+        <div class="name">${field.variable}</div>
+
+        <div class="entry">
+          <input id="${field.id}" type="color" disabled>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  document.querySelector("#controls").innerHTML = `
+    <details class="settings-group" open>
+      <summary>Timer</summary>
+
+      ${createFields(timerFields)}
+
+    </details>
+
+    <details class="settings-group">
+      <summary>Bronnen</summary>
+
+      ${createFields(resourceFields)}
+
+    </details>
+
+    <details class="settings-group">
+      <summary>Linkjes</summary>
+
+      ${createFields(linkFields)}
+
+    </details>
+  `;
+}
+
+function showResourcesPreview() {
+  const categories = [
+    { image: "text_thumb.jpg", title: "Tekst pagina's" },
+    { image: "media_thumb.jpg", title: "Media pagina's" },
+    { image: "navigators_thumb.jpg", title: "Navigator pagina's" },
+    { image: "connectors_thumb.jpg", title: "Connector pagina's" },
+    { image: "charts_thumb.jpg", title: "Grafieken pagina's" },
+    { image: "interactivity.jpg", title: "Interactiviteit pagina's" },
+    { image: "games.jpg", title: "Spelletjes pagina's" },
+    { image: "miscellaneous.jpg", title: "Overige pagina's" }
+  ];
+
+  showHeaderPreview(`
+    <div class="resources-preview">
+
+      <div id="textHolder">
+        <p>
+          De paginatypen die beschikbaar zijn in het Xerte Online
+          Toolkit template zijn onderverdeeld in negen afzonderlijke
+          categorieën. Hieronder kun je meer vinden over deze
+          verschillende categorieën. Totdat je bekend bent met alle
+          verschillende paginatypen, moet je waarschijnlijk in een
+          lineaire volgorde (pagina voor pagina) door de secties en
+          pagina's in dit demoproject navigeren. Dat doe je met de
+          pijltjes rechts onder aan deze pagina. Wanneer je deze demo
+          opnieuw bekijkt, kun je ook rechtsonder de inhoud-knop
+          gebruiken om rechtstreeks naar de specifieke sectie of
+          pagina te gaan waarnaar je op zoek bent.
+        </p>
+      </div>
+
+      <div class="resources-grid">
+
+        ${categories.map((category, index) => `
+          <div class="resource-card">
+
+            <img
+              src="./assets/categories/${category.image}"
+              alt="${category.title}"
+            >
+
+            <div class="resource-link">
+              <a href="#category-${index}">
+                ${category.title}
+                <span
+                  class="fas fa-arrow-circle-right"
+                  aria-hidden="true"
+                ></span>
+              </a>
+            </div>
+
+          </div>
+        `).join("")}
+
+      </div>
+
+      <button
+        id="x_pageResourcesBtn"
+        class="ui-button-icon-only"
+        type="button"
+        aria-label="Bronnen"
+      >
+        <span class="fas fa-folder-open"></span>
+        <span class="resourceNumber">1</span>
+      </button>
+
+      <div id="x_pageTimer">
+        Beschikbare tijd: 55 seconden
+      </div>
+
+    </div>
+  `, "Categorieën van pagina types");
+}
+
 function showSelectedComponent() {
   const selectedComponent = componentSelect.value;
 
@@ -778,6 +2068,38 @@ function showSelectedComponent() {
     showImagesPreview();
     showImagesControls();
   }
+   else if (selectedComponent === "glossary") {
+  showGlossaryPreview();
+  showGlossaryControls();
+  }
+  else if (selectedComponent === "dialog") {
+    showDialogPreview();
+    showDialogControls();
+}
+else if (selectedComponent === "sidebar") {
+  showSidebarPreview();
+  showSidebarControls();
+}
+else if (selectedComponent === "crossword") {
+  showCrosswordPreview();
+  showCrosswordControls();
+}
+else if (selectedComponent === "wordsearch") {
+  showWordsearchPreview();
+  showWordsearchControls();
+}
+else if (selectedComponent === "hangman") {
+  showHangmanPreview();
+  showHangmanControls();
+}
+else if (selectedComponent === "memory") {
+  showMemoryPreview();
+  showMemoryControls();
+}
+else if (selectedComponent === "resources") {
+  showResourcesPreview();
+  showResourcesControls();
+}
 }
 
 
@@ -1308,6 +2630,330 @@ if (field.type === "border") {
   probe.remove();
 }
 
+function loadGlossaryControls(previewDocument) {
+  const probe = previewDocument.createElement("span");
+
+  probe.style.position = "absolute";
+  probe.style.visibility = "hidden";
+
+  previewDocument.body.appendChild(probe);
+
+  for (const field of glossaryFields) {
+    const input = document.getElementById(field.id);
+
+    if (!input) {
+      continue;
+    }
+
+    probe.style.color = `var(${field.variable})`;
+
+    const computedColor =
+      preview.contentWindow.getComputedStyle(probe).color;
+
+    originalColors.set(
+      field.variable,
+      rgbToHex(computedColor)
+    );
+
+    input.value =
+      changes.get(field.variable) ??
+      originalColors.get(field.variable);
+
+    input.disabled = false;
+
+    input.addEventListener("input", () => {
+      updateThemeColor(field.variable, input.value);
+    });
+  }
+
+  probe.remove();
+}
+
+function loadDialogControls(previewDocument) {
+  const probe = previewDocument.createElement("span");
+
+  probe.style.position = "absolute";
+  probe.style.visibility = "hidden";
+
+  previewDocument.body.appendChild(probe);
+
+  for (const field of dialogFields) {
+    const input = document.getElementById(field.id);
+
+    if (!input) {
+      continue;
+    }
+
+    probe.style.color = `var(${field.variable})`;
+
+    const computedColor =
+      preview.contentWindow.getComputedStyle(probe).color;
+
+    originalColors.set(
+      field.variable,
+      rgbToHex(computedColor)
+    );
+
+    input.value =
+      changes.get(field.variable) ??
+      originalColors.get(field.variable);
+
+    input.disabled = false;
+
+    input.addEventListener("input", () => {
+      updateThemeColor(field.variable, input.value);
+    });
+  }
+
+  probe.remove();
+}
+
+function loadSidebarControls(previewDocument) {
+  const probe = previewDocument.createElement("span");
+
+  probe.style.position = "absolute";
+  probe.style.visibility = "hidden";
+
+  previewDocument.body.appendChild(probe);
+
+  for (const field of sidebarFields) {
+    const input = document.getElementById(field.id);
+
+    if (!input) {
+      continue;
+    }
+
+    probe.style.color = `var(${field.variable})`;
+
+    const computedColor =
+      preview.contentWindow.getComputedStyle(probe).color;
+
+    originalColors.set(
+      field.variable,
+      rgbToHex(computedColor)
+    );
+
+    input.value =
+      changes.get(field.variable) ??
+      originalColors.get(field.variable);
+
+    input.disabled = false;
+
+    input.addEventListener("input", () => {
+      updateThemeColor(field.variable, input.value);
+    });
+  }
+
+  probe.remove();
+}
+
+function loadCrosswordControls(previewDocument) {
+  const probe = previewDocument.createElement("span");
+
+  probe.style.position = "absolute";
+  probe.style.visibility = "hidden";
+
+  previewDocument.body.appendChild(probe);
+
+  for (const field of crosswordFields) {
+    const input = document.getElementById(field.id);
+
+    if (!input) {
+      continue;
+    }
+
+    probe.style.color = `var(${field.variable})`;
+
+    const computedColor =
+      preview.contentWindow.getComputedStyle(probe).color;
+
+    originalColors.set(
+      field.variable,
+      rgbToHex(computedColor)
+    );
+
+    input.value =
+      changes.get(field.variable) ??
+      originalColors.get(field.variable);
+
+    input.disabled = false;
+
+    input.addEventListener("input", () => {
+      updateThemeColor(field.variable, input.value);
+    });
+  }
+
+  probe.remove();
+}
+
+function loadWordsearchControls(previewDocument) {
+  const probe = previewDocument.createElement("span");
+
+  probe.style.position = "absolute";
+  probe.style.visibility = "hidden";
+
+  previewDocument.body.appendChild(probe);
+
+  for (const field of wordsearchFields) {
+    const input = document.getElementById(field.id);
+
+    if (!input) {
+      continue;
+    }
+
+    probe.style.color = `var(${field.variable})`;
+
+    const computedColor =
+      preview.contentWindow.getComputedStyle(probe).color;
+
+    originalColors.set(
+      field.variable,
+      rgbToHex(computedColor)
+    );
+
+    input.value =
+      changes.get(field.variable) ??
+      originalColors.get(field.variable);
+
+    input.disabled = false;
+
+    input.addEventListener("input", () => {
+      updateThemeColor(field.variable, input.value);
+    });
+  }
+
+  probe.remove();
+}
+
+function loadHangmanControls(previewDocument) {
+  const probe = previewDocument.createElement("span");
+
+  probe.style.position = "absolute";
+  probe.style.visibility = "hidden";
+
+  previewDocument.body.appendChild(probe);
+
+  for (const field of hangmanFields) {
+    const input = document.getElementById(field.id);
+
+    if (!input) {
+      continue;
+    }
+
+    probe.style.color = `var(${field.variable})`;
+
+    const computedColor =
+      preview.contentWindow.getComputedStyle(probe).color;
+
+    originalColors.set(
+      field.variable,
+      rgbToHex(computedColor)
+    );
+
+    input.value =
+      changes.get(field.variable) ??
+      originalColors.get(field.variable);
+
+    input.disabled = false;
+
+    input.addEventListener("input", () => {
+      updateThemeColor(field.variable, input.value);
+    });
+  }
+
+  probe.remove();
+}
+
+function loadMemoryControls(previewDocument) {
+  const probe = previewDocument.createElement("span");
+
+  probe.style.position = "absolute";
+  probe.style.visibility = "hidden";
+
+  previewDocument.body.appendChild(probe);
+
+  for (const field of memoryFields) {
+    const input = document.getElementById(field.id);
+
+    if (!input) {
+      continue;
+    }
+
+    probe.style.color = `var(${field.variable})`;
+
+    const computedColor =
+      preview.contentWindow.getComputedStyle(probe).color;
+
+    originalColors.set(
+      field.variable,
+      rgbToHex(computedColor)
+    );
+
+    input.value =
+      changes.get(field.variable) ??
+      originalColors.get(field.variable);
+
+    input.disabled = false;
+
+    input.addEventListener("input", () => {
+      updateThemeColor(field.variable, input.value);
+
+      // Werk de SVG bij wanneer een kaartkleur verandert.
+      if (field.variable !== "--theme-game-memory-border") {
+        updateMemoryImage(previewDocument).catch(console.error);
+      }
+    });
+  }
+
+  probe.remove();
+}
+
+function loadResourcesControls(previewDocument) {
+  const probe = previewDocument.createElement("span");
+
+  probe.style.position = "absolute";
+  probe.style.visibility = "hidden";
+
+  previewDocument.body.appendChild(probe);
+
+  // Combineer de drie groepen.
+  const fields = [
+    ...timerFields,
+    ...resourceFields,
+    ...linkFields
+  ];
+
+  for (const field of fields) {
+    const input = document.getElementById(field.id);
+
+    if (!input) {
+      continue;
+    }
+
+    probe.style.color = `var(${field.variable})`;
+
+    const computedColor =
+      preview.contentWindow.getComputedStyle(probe).color;
+
+    originalColors.set(
+      field.variable,
+      rgbToHex(computedColor)
+    );
+
+    input.value =
+      changes.get(field.variable) ??
+      originalColors.get(field.variable);
+
+    input.disabled = false;
+
+    input.addEventListener("input", () => {
+      updateThemeColor(field.variable, input.value);
+    });
+  }
+
+  probe.remove();
+}
+
 preview.addEventListener("load", () => {
   const previewDocument = preview.contentDocument;
 
@@ -1366,6 +3012,160 @@ if (componentSelect.value === "images") {
 
   return;
 }
+
+if (componentSelect.value === "glossary") {
+  loadGlossaryControls(previewDocument);
+  for (const [name, value] of changes) {
+    previewDocument.documentElement.style.setProperty(name, value);
+  }
+
+  return;
+}
+
+
+if (componentSelect.value === "dialog") {
+  loadDialogControls(previewDocument);
+  for (const [name, value] of changes) {
+    previewDocument.documentElement.style.setProperty(name, value);
+  }
+
+  return;
+}
+
+if (componentSelect.value === "sidebar") {
+  const mainHolder =
+    previewDocument.querySelector("#x_mainHolder");
+
+  const sidebar =
+    previewDocument.querySelector("#x_sideBar");
+
+  const toggleButton =
+    previewDocument.querySelector("#x_sideBarToggleBtn");
+
+  previewDocument.body.classList.add("sidebar-preview");
+
+  mainHolder.before(sidebar, toggleButton);
+
+  loadSidebarControls(previewDocument);
+
+  for (const [name, value] of changes) {
+    previewDocument.documentElement.style.setProperty(name, value);
+  }
+
+  return;
+}
+
+if (componentSelect.value === "crossword") {
+  loadCrosswordControls(previewDocument);
+  for (const [name, value] of changes) {
+    previewDocument.documentElement.style.setProperty(name, value);
+  }
+
+  return;
+}
+
+if (componentSelect.value === "wordsearch") {
+    loadWordsearchControls(previewDocument);
+  const timer =
+    previewDocument.querySelector("#x_pageTimer");
+
+  const footer =
+    previewDocument.querySelector("#x_footerBlock");
+
+  // Plaats de tijdmelding direct boven de footer.
+  if (timer && footer) {
+    footer.before(timer);
+  }
+
+  // Behoud bestaande kleurwijzigingen.
+  for (const [name, value] of changes) {
+    previewDocument.documentElement.style.setProperty(name, value);
+  }
+
+  return;
+}
+
+if (componentSelect.value === "hangman") {
+  loadHangmanControls(previewDocument);
+
+  for (const [name, value] of changes) {
+    previewDocument.documentElement.style.setProperty(name, value);
+  }
+
+  return;
+}
+if (componentSelect.value === "memory") {
+  loadMemoryControls(previewDocument);
+
+  for (const [name, value] of changes) {
+    previewDocument.documentElement.style.setProperty(name, value);
+  }
+
+  updateMemoryImage(previewDocument).catch(console.error);
+
+  return;
+}
+
+if (componentSelect.value === "resources") {
+    loadResourcesControls(previewDocument);
+
+  const main =
+    previewDocument.querySelector("#x_mainHolder");
+
+  const header =
+    previewDocument.querySelector("#x_headerBlock");
+
+  const footer =
+    previewDocument.querySelector("#x_footerBlock");
+
+  const resourcesButton =
+    previewDocument.querySelector("#x_pageResourcesBtn");
+
+  const timer =
+    previewDocument.querySelector("#x_pageTimer");
+
+  main.classList.add("resources-page");
+
+  // Plaats de bronnenknop rechtsboven in de header.
+  if (header && resourcesButton) {
+    header.classList.add("resources-header");
+    header.appendChild(resourcesButton);
+  }
+
+  // Plaats de timer boven de footer.
+  if (timer && footer) {
+    footer.before(timer);
+  }
+
+  // Bezochte linkjes simuleren.
+  const links = previewDocument.querySelectorAll(
+    ".resources-preview .resource-link a"
+  );
+
+  links.forEach((link, index) => {
+    if (index !== 0) {
+      link.classList.add("visited");
+    }
+
+    link.addEventListener("click", event => {
+      event.preventDefault();
+      link.classList.add("visited");
+    });
+  });
+
+  // Behoud eerdere kleurwijzigingen.
+  for (const [name, value] of changes) {
+    previewDocument.documentElement.style.setProperty(
+      name,
+      value
+    );
+  }
+
+  return;
+}
+
+
+
 
   // De bestaande bediening hieronder hoort bij Welkom.
   const header = previewDocument.querySelector("#x_headerBlock");
@@ -1618,6 +3418,48 @@ resetButton.addEventListener("click", () => {
 
   // Zet ook de kleurvelden terug.
   const fields = [
+      ...timerFields.map(field => [
+    `#${field.id}`,
+    field.variable
+  ]),
+
+  ...resourceFields.map(field => [
+    `#${field.id}`,
+    field.variable
+  ]),
+
+  ...linkFields.map(field => [
+    `#${field.id}`,
+    field.variable
+  ]),
+      ...memoryFields.map(field => [
+    `#${field.id}`,
+    field.variable
+  ]),
+      ...hangmanFields.map(field => [
+    `#${field.id}`,
+    field.variable
+  ]),
+      ...wordsearchFields.map(field => [
+    `#${field.id}`,
+    field.variable
+  ]),
+      ...crosswordFields.map(field => [
+    `#${field.id}`,
+    field.variable
+  ]),
+      ...sidebarFields.map(field => [
+    `#${field.id}`,
+    field.variable
+  ]),
+      ...dialogFields.map(field => [
+    `#${field.id}`,
+    field.variable
+  ]),
+      ...glossaryFields.map(field => [
+    `#${field.id}`,
+    field.variable
+  ]),
       ...imageFields.map(field => [
     `#${field.id}`,
     field.variable
@@ -1659,6 +3501,10 @@ resetButton.addEventListener("click", () => {
       field.value = originalColor;
     }
   }
+
+  if (componentSelect.value === "memory") {
+  updateMemoryImage(previewDocument).catch(console.error);
+}
 
   status.textContent = "Oorspronkelijke kleuren hersteld.";
 });
@@ -1738,10 +3584,110 @@ openButton.addEventListener("click", async () => {
   }
 });
 
-function createUpdatedCss() {
+// Maak een nieuwe Galgje-afbeelding met de gekozen kleur.
+async function createHangmanImage(color) {
+  const image = new Image();
+
+  image.src = "./assets/games/hangman.png";
+
+  await image.decode();
+
+  const canvas = document.createElement("canvas");
+
+  canvas.width = image.naturalWidth;
+  canvas.height = image.naturalHeight;
+
+  const context = canvas.getContext("2d");
+
+  if (!context) {
+    throw new Error("De afbeelding kan niet worden bewerkt.");
+  }
+
+  // Teken de volledige originele afbeelding.
+  context.drawImage(image, 0, 0);
+
+  // Kleur alleen de zichtbare delen van de afbeelding.
+  context.globalCompositeOperation = "source-in";
+  context.fillStyle = color;
+
+  context.fillRect(
+    0,
+    0,
+    canvas.width,
+    canvas.height
+  );
+
+  // Zet het resultaat om naar een PNG-bestand.
+  return new Promise((resolve, reject) => {
+    canvas.toBlob(blob => {
+      if (blob) {
+        resolve(blob);
+      } else {
+        reject(new Error("PNG aanmaken is mislukt."));
+      }
+    }, "image/png");
+  });
+}
+
+// Download the changed Hangman image.
+function downloadHangmanImage(blob) {
+  const downloadUrl = URL.createObjectURL(blob);
+
+  const link = document.createElement("a");
+
+  link.href = downloadUrl;
+  link.download = "hangman.png";
+
+  document.body.appendChild(link);
+
+  link.click();
+  link.remove();
+
+  setTimeout(() => {
+    URL.revokeObjectURL(downloadUrl);
+  }, 1000);
+}
+
+// Download the changed memory image.
+function downloadMemoryImage(svgText) {
+  const file = new Blob(
+    [svgText],
+    { type: "image/svg+xml;charset=utf-8" }
+  );
+
+  const downloadUrl = URL.createObjectURL(file);
+
+  const link = document.createElement("a");
+
+  link.href = downloadUrl;
+  link.download = "card_back.svg";
+
+  document.body.appendChild(link);
+
+  link.click();
+  link.remove();
+
+  setTimeout(() => {
+    URL.revokeObjectURL(downloadUrl);
+  }, 1000);
+}
+
+// Controleer of de Memory-afbeelding is gewijzigd.
+async function getChangedMemoryImage() {
+  if (
+    changes.has("--theme-game-memory-background") ||
+    changes.has("--theme-game-memory-pattern")
+  ) {
+    return await createMemorySvg(preview.contentDocument);
+  }
+
+  return null;
+}
+
+function createUpdatedCss(sourceCss = originalCssText) {
   // Maak een zoekversie zonder commentaar.
   // Spaties behouden de oorspronkelijke posities in de tekst.
-  const searchableCss = originalCssText.replace(
+  const searchableCss = sourceCss.replace(
     /\/\*[\s\S]*?\*\//g,
     comment => " ".repeat(comment.length)
   );
@@ -1776,11 +3722,11 @@ function createUpdatedCss() {
     const end = colonPosition + 1 + valueArea.trimEnd().length;
 
     // Voorkom dat commentaar binnen een waarde wordt verwijderd.
-    if (originalCssText.slice(start, end).includes("/*")) {
+    if (sourceCss.slice(start, end).includes("/*")) {
       throw new Error(`Controleer het commentaar binnen ${name}.`);
     }
 
-    const oldValue = originalCssText.slice(start, end);
+    const oldValue = sourceCss.slice(start, end);
     const priority = /\s*!important\s*$/i.test(oldValue)
       ? " !important"
       : "";
@@ -1792,7 +3738,7 @@ function createUpdatedCss() {
     });
   }
 
-  let updatedCss = originalCssText;
+  let updatedCss = sourceCss;
 
   // Werk van achter naar voren, zodat tekstposities geldig blijven.
   for (const replacement of replacements.reverse()) {
@@ -1807,14 +3753,37 @@ function createUpdatedCss() {
 
 const downloadButton = document.querySelector("#download");
 
-downloadButton.addEventListener("click", () => {
-  if (originalCssText === null) {
-    status.textContent = "Open eerst een CSS-variabelenbestand.";
-    return;
-  }
-
+downloadButton.addEventListener("click", async () => {
   try {
-    const updatedCss = createUpdatedCss();
+    let sourceCss = originalCssText;
+
+    // Gebruik het standaardbestand als er geen bestand is geopend.
+    if (sourceCss === null) {
+      const response = await fetch(
+        "./thema/theme-variabeles-dlearning.css"
+      );
+
+      if (!response.ok) {
+        throw new Error("Het standaardbestand kon niet worden geladen.");
+      }
+
+      sourceCss = await response.text();
+    }
+
+    const updatedCss = createUpdatedCss(sourceCss);
+
+    // Genereer de aangepaste Memory-afbeelding.
+    const memoryImage = await getChangedMemoryImage();
+
+    // Controleer of de kleur van Galgje is gewijzigd.
+let hangmanImage = null;
+
+if (changes.has("--theme-game-hangman-color")) {
+  const hangmanColor =
+    changes.get("--theme-game-hangman-color");
+
+  hangmanImage = await createHangmanImage(hangmanColor);
+}
 
     const file = new Blob(
       [updatedCss],
@@ -1825,11 +3794,17 @@ downloadButton.addEventListener("click", () => {
     const link = document.createElement("a");
 
     link.href = downloadUrl;
-    link.download = openedFileName;
-
+    link.download = "custom-theme.css";
     document.body.appendChild(link);
     link.click();
     link.remove();
+
+    if (hangmanImage) {
+      downloadHangmanImage(hangmanImage);
+    }
+    if (memoryImage) {
+     downloadMemoryImage(memoryImage);
+}
 
     setTimeout(() => {
       URL.revokeObjectURL(downloadUrl);
@@ -1882,13 +3857,34 @@ try {
 
   const updatedCss = createUpdatedCss();
 
-  writable = await openedFileHandle.createWritable();
+  // Genarate the changed memory image.
+  const memoryImage = await getChangedMemoryImage();
+
+// Controleer of de kleur van Galgje is gewijzigd.
+let hangmanImage = null;
+
+if (changes.has("--theme-game-hangman-color")) {
+  const hangmanColor =
+    changes.get("--theme-game-hangman-color");
+
+  hangmanImage = await createHangmanImage(hangmanColor);
+}
+
+writable = await openedFileHandle.createWritable();
 
     await writable.write(updatedCss);
     await writable.close();
 
     writable = null;
 
+    // Download the image after the CSS is saved.
+   if (hangmanImage) {
+     downloadHangmanImage(hangmanImage);
+   }
+   if (memoryImage) {
+     downloadMemoryImage(memoryImage);
+   }
+  
     // De opgeslagen versie wordt het nieuwe uitgangspunt.
     originalCssText = updatedCss;
 
@@ -1897,7 +3893,13 @@ try {
 
     showSelectedComponent();
 
-    status.textContent = `Opgeslagen: ${openedFileName}`;
+    if (hangmanImage) {
+  status.textContent =
+    `Opgeslagen: ${openedFileName}. Download van hangman.png gestart.`;
+} else {
+  status.textContent =
+    `Opgeslagen: ${openedFileName}`;
+}
   } catch (error) {
     if (writable !== null) {
       await writable.abort().catch(() => {});
