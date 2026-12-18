@@ -306,7 +306,7 @@
   --theme-table-horizontal-tr-border-bottom-color: var(--color-primary);  /*Border color of the bottom of the horizontal table rows.*/
 
   
-  --theme-table-result-page-th-background: #434343;  /*Background color of the table header in the result page.*/
+  --theme-table-result-page-th-background: var(--theme-table-header-footer-background);  /*Background color of the table header in the result page.*/
   --theme-table-result-page-th-text: white;  /*Text color of the table header in the result page.*/
   --theme-table-result-page-tr-alt-td-background: #efefef;  /*Background color of the alternate table rows in the result page.*/
   --theme-table-result-page-not-last-background: #bbbbbb;  /*Background color of the table rows that are not the last in the result page.*/

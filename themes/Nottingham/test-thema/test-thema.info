@@ -1,0 +1,5 @@
+name: test-thema
+display name: Test-thema
+description: Test-thema theme designed as a reusable base for creating new customer themes more easily.
+enabled: yes
+preview: test-thema.jpg

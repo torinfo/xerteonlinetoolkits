@@ -2265,6 +2265,19 @@ th {
     color: var(--theme-table-result-page-details-icon-color);
   }
 
+    #grid li.focus {
+		border:	2px solid var(--theme-label-selected-border)
+	}
+	
+	#grid li.selected {
+		border:	2px solid var(--theme-label-selected-border);
+	}
+
+        /* Hangman - Hoornbeeck image */
+.x_hangman_page #img {
+  background-image: url("./hangman.png") !important;
+}
+
 @media (min-width: 1366px) {
   /*tablet and above css below here*/
   body:not(.sb_right):not(.sb_left) #x_mainHolder {

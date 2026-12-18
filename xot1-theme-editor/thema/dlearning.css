@@ -2435,6 +2435,14 @@ th {
     color: var(--theme-table-result-page-details-icon-color);
   }
 
+  #grid li.focus {
+		border:	2px solid var(--theme-label-selected-border)
+	}
+	
+	#grid li.selected {
+		border:	2px solid var(--theme-label-selected-border);
+	}
+
 @media (min-width: 1366px) {
   /*tablet and above css below here*/
 /* CSS rule for this Xerte interface element */

@@ -573,8 +573,8 @@ body:not(.sb_right):not(.sb_left) #x_headerBlock {
   text-decoration: none;
   padding: 0.2em 1em;
   border-radius: 0;
-  background: var(--theme-tab-navigator-background); 
-  color: var(--theme-tab-navigator-text); 
+  background: var(--theme-navigator-interactive-list-item-background); 
+  color: var(--theme-navigator-interactive-list-item-text); 
   margin-bottom: 5px;
 }
 
@@ -583,8 +583,8 @@ body:not(.sb_right):not(.sb_left) #x_headerBlock {
 .x_annotatedDiagram_page #listHolder a.listItem:hover, .x_annotatedDiagram_page #listHolder a.listItem:focus, .x_annotatedDiagram_page #listHolder a.listItem:active,
 .x_list_page #listHolder a.listItem:hover, .x_list_page #listHolder a.listItem:focus, .x_list_page #listHolder a.listItem:active {
   border-radius: 0;
-  background: var(--theme-tab-navigator-hover-background); 
-  color: var(--theme-tab-navigator-hover-text); 
+  background: var(--theme-navigator-interactive-list-item-hover-background); 
+  color: var(--theme-navigator-interactive-list-item-hover-text); 
 }
 
 /* Navigation items of Tab Navigator Extra and Interactive List - Active text */
@@ -970,7 +970,7 @@ body:not(.sb_right):not(.sb_left) #x_footerBlock {
 
 /* Filled portion of the progress bar */
 .pbBar {
-  background-color: var(--theme-progress-bar-complete); 
+  background-color: var(--theme-progress-complete); 
 }
 
 /* these buttons will use font awesome icons instead of pngs */
@@ -2111,7 +2111,7 @@ tt a, kbd a, samp a, code a, .marker a, var a {
   border: 0;
   box-shadow:  var(--theme-media-image-sequence-ui-slider-handle-box-shadow);
   background: var(--theme-media-image-sequence-ui-slider-handle-background);
-  border:  2px solid var(--theme-media-image-sequence-ui-slider-handle-border); 
+  border: 2px solid var(--theme-media-image-sequence-ui-slider-handle-border); 
   border-radius: 12px;
   cursor: pointer;
   height: 24px;
@@ -2434,6 +2434,19 @@ th {
   {
     color: var(--theme-table-result-page-details-icon-color);
   }
+
+  #grid li.focus {
+		border:	2px solid var(--theme-label-selected-border)
+	}
+	
+	#grid li.selected {
+		border:	2px solid var(--theme-label-selected-border);
+	}
+
+      /* Hangman - Hoornbeeck image */
+.x_hangman_page #img {
+  background-image: url("./hangman.png") !important;
+}
 
 @media (min-width: 1366px) {
   /*tablet and above css below here*/

@@ -186,7 +186,7 @@
 
   --theme-interactivity-interactive-target-background:  var(--color-background); /*Background color of the target in the interactive pages*/
 
-  --theme-interactivity-matching-text-holder-background: var(--color-surface); /*Background color of the text holder in the matching text page*/
+  --theme-interactivity-matching-text-holder-background: var(--theme-panel-background); /*Background color of the text holder in the matching text page*/
 
   --theme-interactivity-matching-text-label-background: var(--theme-label-background); /*Background color of the label in the matching text page*/
   --theme-interactivity-matching-text-label-text: var(--theme-label-text); /*Text color of the label in the matching text page*/
@@ -306,7 +306,7 @@
   --theme-table-horizontal-tr-border-bottom-color: var(--color-primary);  /*Border color of the bottom of the horizontal table rows.*/
 
   
-  --theme-table-result-page-th-background: #434343;  /*Background color of the table header in the result page.*/
+  --theme-table-result-page-th-background: var(--theme-table-header-footer-background);  /*Background color of the table header in the result page.*/
   --theme-table-result-page-th-text: white;  /*Text color of the table header in the result page.*/
   --theme-table-result-page-tr-alt-td-background: #efefef;  /*Background color of the alternate table rows in the result page.*/
   --theme-table-result-page-not-last-background: #bbbbbb;  /*Background color of the table rows that are not the last in the result page.*/
@@ -452,12 +452,13 @@
   */
   --theme-game-word-search-background: #ffffff;  /*Background color of the word search game*/
 
-  ---theme-game-memory-border: #bdbdbd;  /*Border color of the memory game*/
   --theme-game-memory-border: #bdbdbd; /*Border color of the memory game*/
   --theme-game-memory-background: var(--color-accent-2); /*Background color of the memory card*/
   --theme-game-memory-pattern: #ffffff; /*Pattern color of the memory card*/
 
 
+
+  --theme-game-hangman-color: #0000ff; /*Color of the hangman illustration*/
   --theme-game-crossword-highlight-background: yellow;  /*Background color of the highlighted cell in the crossword game*/
   
   --theme-game-word-search-puzzle-selected-background: orange;  /*Background color of the selected cell in the word search puzzle game*/

@@ -198,6 +198,7 @@ const componentGroups = [
     items: [
       { key: "navigation", label: "Header/Footer en UI Icons" },
       { key: "panels", label: "Navigatoren en Panelen" },
+      { key: "buttonNavigator", label: "Knop navigator" },
       { key: "buttons", label: "Buttons en Labels" },
       /*{ key: "accordion_lists", label: "Accordeon en lijsten" },*/
       { key: "tables", label: "Tabellen" },
@@ -230,6 +231,7 @@ const componentGroups = [
 const availableComponents = new Set([
   "navigation",
   "panels",
+  "buttonNavigator",
   "buttons",
   "tables",
   "images",
@@ -309,6 +311,84 @@ function showPanelsPreview() {
     </div>
   `, "Navigatoren: Tab navigator");
 }
+
+function showButtonNavigatorPreview() {
+  showHeaderPreview(`
+    <div class="button-navigator-preview x_nav_page">
+      <div id="pageContents" class="button">
+
+        <section id="textHolder">
+          <p>
+            De Knop navigator presenteert een aantal subpagina's
+            voor het weergeven van informatie rondom een bepaald
+            onderwerp. Elke subpagina kan tekst en afbeeldingen
+            bevatten en is toegankelijk door op de bijbehorende
+            knop te klikken.
+          </p>
+        </section>
+
+        <section id="navHolder" class="panel">
+
+          <div class="button-navigator-buttons">
+
+            <button type="button"
+                    class="ui-button selected"
+                    data-nav-button="0"
+                    aria-pressed="true">
+              Xerte Online Toolkits
+            </button>
+
+            <button type="button"
+                    class="ui-button"
+                    data-nav-button="1"
+                    aria-pressed="false">
+              Bootstrap
+            </button>
+
+            <button type="button"
+                    class="ui-button"
+                    data-nav-button="2"
+                    aria-pressed="false">
+              Beslisboom
+            </button>
+
+          </div>
+
+          <div class="button-navigator-content">
+
+            <div data-nav-page="0">
+              <p>
+                Het 'originele' Xerte Online Toolkits template
+                (dat hebben we gebruikt voor dit voorbeeldproject).
+                Ideaal om verschillende content te tonen en daar
+                interactiviteiten aan toe te voegen.
+                Er zijn meer dan 70 paginatypes beschikbaar.
+              </p>
+            </div>
+
+            <div data-nav-page="1" hidden>
+              <p>
+                Met het Bootstrap-template kun je interactieve
+                en responsive leerobjecten maken.
+              </p>
+            </div>
+
+            <div data-nav-page="2" hidden>
+              <p>
+                Met een beslisboom kunnen deelnemers verschillende
+                keuzes maken en een eigen leerroute volgen.
+              </p>
+            </div>
+
+          </div>
+
+        </section>
+
+      </div>
+    </div>
+  `, "Navigatoren: Knop navigator");
+}
+
 
 function showButtonsPreview() {
   showHeaderPreview(`
@@ -403,6 +483,12 @@ const buttonLabelFields = [
     id: "labelBorder",
     label: "Randkleur",
     variable: "--theme-label-border"
+  },
+  {
+  group: "labels",
+  id: "labelBorderSelected",
+  label: "Randkleur bij selectie",
+  variable: "--theme-label-selected-border"
   },
   {
     group: "labels",
@@ -2100,7 +2186,72 @@ else if (selectedComponent === "resources") {
   showResourcesPreview();
   showResourcesControls();
 }
+else if (selectedComponent === "buttonNavigator") {
+  showButtonNavigatorPreview();
+  showButtonNavigatorControls();
 }
+}
+
+const buttonNavigatorFields = [
+  {
+    id: "buttonNavigatorBackground",
+    label: "Achtergrondkleur",
+    variable: "--theme-button-navigator-background"
+  },
+  {
+    id: "buttonNavigatorText",
+    label: "Tekstkleur",
+    variable: "--theme-button-navigator-text"
+  },
+  {
+    id: "buttonNavigatorSelectedBackground",
+    label: "Geselecteerde achtergrondkleur",
+    variable: "--theme-button-navigator-background-selected"
+  },
+  {
+    id: "buttonNavigatorSelectedText",
+    label: "Geselecteerde tekstkleur",
+    variable: "--theme-button-navigator-text-selected"
+  },
+  {
+    id: "buttonNavigatorHoverBackground",
+    label: "Hover achtergrondkleur",
+    variable: "--theme-button-navigator-background-hover"
+  },
+  {
+    id: "buttonNavigatorHoverText",
+    label: "Hover tekstkleur",
+    variable: "--theme-button-navigator-text-hover"
+  }
+];
+
+function showButtonNavigatorControls() {
+  document.querySelector("#selection").textContent =
+    "Knop navigator";
+
+  document.querySelector("#count").textContent =
+    "Instellingen knop navigator";
+
+  document.querySelector("#controls").innerHTML = `
+    <details class="settings-group" open>
+      <summary>Knop navigator</summary>
+
+      ${buttonNavigatorFields.map(field => `
+        <div class="row">
+          <label for="${field.id}">${field.label}</label>
+
+          <div class="name">${field.variable}</div>
+
+          <div class="entry">
+            <input id="${field.id}" type="color" disabled>
+          </div>
+        </div>
+      `).join("")}
+
+    </details>
+  `;
+}
+
 
 
 const navigatorFields = [
@@ -2420,6 +2571,83 @@ function loadPanelControls(previewDocument) {
       updateThemeColor(field.variable, input.value);
     });
   }
+}
+
+function loadButtonNavigatorControls(previewDocument) {
+  const root = previewDocument.documentElement;
+
+  const probe = previewDocument.createElement("span");
+  probe.style.position = "absolute";
+  probe.style.visibility = "hidden";
+
+  previewDocument.body.appendChild(probe);
+
+  for (const field of buttonNavigatorFields) {
+    const input = document.getElementById(field.id);
+
+    if (!input) {
+      continue;
+    }
+
+    const variableValue = preview.contentWindow
+      .getComputedStyle(root)
+      .getPropertyValue(field.variable)
+      .trim();
+
+    if (!variableValue) {
+      console.warn("CSS variable not found:", field.variable);
+      continue;
+    }
+
+    probe.style.color = `var(${field.variable})`;
+
+    const computedColor = preview.contentWindow
+      .getComputedStyle(probe).color;
+
+    const originalColor = rgbToHex(computedColor);
+
+    originalColors.set(field.variable, originalColor);
+
+    input.value =
+      changes.get(field.variable) ?? originalColor;
+
+    input.disabled = false;
+
+    input.addEventListener("input", () => {
+      updateThemeColor(field.variable, input.value);
+    });
+  }
+
+  probe.remove();
+}
+
+function initButtonNavigator(previewDocument) {
+  const buttons = previewDocument.querySelectorAll(
+    "[data-nav-button]"
+  );
+
+  const pages = previewDocument.querySelectorAll(
+    "[data-nav-page]"
+  );
+
+  buttons.forEach(button => {
+    button.addEventListener("click", () => {
+
+      buttons.forEach(item => {
+        item.classList.remove("selected");
+        item.setAttribute("aria-pressed", "false");
+      });
+
+      button.classList.add("selected");
+      button.setAttribute("aria-pressed", "true");
+
+      pages.forEach(page => {
+        page.hidden =
+          page.dataset.navPage !== button.dataset.navButton;
+      });
+
+    });
+  });
 }
 
 function loadNavigatorControls(previewDocument) {
@@ -2984,14 +3212,35 @@ preview.addEventListener("load", () => {
     return;
   }
 
-    if (componentSelect.value === "buttons") {
-      loadButtonsControls(previewDocument);
-    for (const [name, value] of changes) {
-      previewDocument.documentElement.style.setProperty(name, value);
-    }
+  if (componentSelect.value === "buttonNavigator") {
+  loadButtonNavigatorControls(previewDocument);
+  initButtonNavigator(previewDocument);
 
-    return;
+  for (const [name, value] of changes) {
+    previewDocument.documentElement.style.setProperty(name, value);
   }
+
+  return;
+}
+
+if (componentSelect.value === "buttons") {
+  loadButtonsControls(previewDocument);
+
+  // Toggle the selected state when clicking the label.
+  const label = previewDocument.querySelector("#labelHolder .label");
+
+  if (label) {
+    label.addEventListener("click", () => {
+      label.classList.toggle("selected");
+    });
+  }
+
+  for (const [name, value] of changes) {
+    previewDocument.documentElement.style.setProperty(name, value);
+  }
+
+  return;
+}
 
  if (componentSelect.value === "tables") {
   loadTablesControls(previewDocument);
@@ -3418,6 +3667,10 @@ resetButton.addEventListener("click", () => {
 
   // Zet ook de kleurvelden terug.
   const fields = [
+    ...buttonNavigatorFields.map(field => [
+  `#${field.id}`,
+  field.variable
+]),
       ...timerFields.map(field => [
     `#${field.id}`,
     field.variable

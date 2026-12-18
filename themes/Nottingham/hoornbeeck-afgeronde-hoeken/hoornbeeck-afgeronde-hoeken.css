@@ -2337,6 +2337,13 @@ th {
   margin-left: -1.5em;
 }
 
+  #grid li.focus {
+		border:	2px solid var(--theme-label-selected-border)
+	}
+	
+	#grid li.selected {
+		border:	2px solid var(--theme-label-selected-border);
+	}
 
 @media (min-width: 1366px) {
   /*tablet and above css below here*/
