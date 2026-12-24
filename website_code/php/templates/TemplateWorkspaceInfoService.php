@@ -47,11 +47,16 @@ function template_workspace_get_info($template_id)
             'embed' => PROJECT_INFO_EMBEDCODE,
             'ltiPublished' => PROJECT_INFO_LTI_PUBLISHED,
             'xapiPublished' => PROJECT_INFO_XAPI_PUBLISHED,
+            'rssEnabled' => PROJECT_INFO_RSS_SYNDICATION_RSSENABLED,
+            'exportEnabled' => PROJECT_INFO_RSS_SYNDICATION_EXPORTENABLED,
+            'syndicationEnabled' => PROJECT_INFO_RSS_SYNDICATION_SYNDICATIONENABLED,
+            'harvesting' => PROJECT_INFO_OAI,
         ),
         'panels' => array(
             'project' => properties_rest_project_payload($template_id, false, ''),
             'media' => $media_summary,
-            'sharing' => properties_rest_sharing_status_payload($template_id),
+            'sharing' => sharing_summary_project_payload($template_id),
+            'publication' => template_workspace_publication_payload($template_id),
         ),
         'fetch_statistics' => (bool) $statistics_available->available,
         'lrs' => isset($statistics_available->lrs) ? $statistics_available->lrs : null,
@@ -62,4 +67,23 @@ function template_workspace_get_info($template_id)
     );
 
     return $info;
+}
+
+/** Only publication flags are needed by the workspace sidebar. */
+function template_workspace_publication_payload($template_id)
+{
+    global $xerte_toolkits_site;
+    $p = $xerte_toolkits_site->database_table_prefix;
+    $row = db_query_one("select rss, export, syndication from {$p}templatesyndication where template_id=?", array($template_id));
+    $harvesting = null;
+    if (!empty($xerte_toolkits_site->oai_pmh)) {
+        $oai = db_query_one("select status from {$p}oai_publish where template_id=? order by audith_id desc limit 1", array($template_id));
+        $harvesting = $oai && $oai['status'] === 'published';
+    }
+    return array(
+        'rss' => $row && $row['rss'] === 'true',
+        'export' => $row && $row['export'] === 'true',
+        'syndication' => $row && $row['syndication'] === 'true',
+        'harvesting' => $harvesting,
+    );
 }
