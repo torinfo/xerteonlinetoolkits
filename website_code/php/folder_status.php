@@ -276,6 +276,9 @@ function get_implicit_folder_role($login_id, $folder_id, $group_id=-1){
                 "where fr.folder_id=? and fr.role='creator'";
             $result = db_query_one($query, array($group_id, $folder_id));
         }
+        if (!$result) {
+            break;
+        }
         if (!is_null($result['role'])){
             array_push($current_known_roles, $result['role']);
             if ($result['role'] == 'creator' or $result['role'] == 'co-author'){
