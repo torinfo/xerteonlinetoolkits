@@ -10,9 +10,14 @@ require_once(dirname(__FILE__) . "/../url_library.php");
 require_once(dirname(__FILE__) . "/../properties/properties_library.php");
 require_once(dirname(__FILE__) . "/../folder_status.php");
 
+/** @return array|null Null when the caller cannot view the folder. */
 function folder_workspace_get_info($folder_id)
 {
     $folder_id = (int) $folder_id;
+    if ($folder_id < 1 || empty($_SESSION['toolkits_logon_id'])
+        || (!is_user_permitted('projectadmin') && !has_rights_to_this_folder($folder_id, $_SESSION['toolkits_logon_id']))) {
+        return null;
+    }
     $_SESSION["XAPI_PROXY"] = $folder_id;
 
     $prefix = $GLOBALS['xerte_toolkits_site']->database_table_prefix;

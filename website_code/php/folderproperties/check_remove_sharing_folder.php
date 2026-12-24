@@ -33,21 +33,30 @@ require_once "../folder_library.php";
 require_once "../group_library.php";
 require_once "../user_library.php";
 
-if (!isset($_SESSION['toolkits_logon_username']))
+if (empty($_SESSION['toolkits_logon_id']) || !isset($_SESSION['toolkits_logon_username']))
 {
     _debug("Session is invalid or expired");
+    http_response_code(403);
     die("Session is invalid or expired");
 }
 
 _load_language_file("/website_code/php/folderproperties/check_remove_sharing_folder.inc");
 
-$id = $_POST['id'];
-$folder_id = $_POST['folder_id'];
-$group = $_POST['group'];
+$id = isset($_POST['id']) ? $_POST['id'] : null;
+$folder_id = isset($_POST['folder_id']) ? $_POST['folder_id'] : null;
+$group = isset($_POST['group']) ? $_POST['group'] : 'false';
+$removing_self = isset($_POST['user_deleting_self']) && $_POST['user_deleting_self'] === 'true';
 
-if(is_numeric($_POST['folder_id'])) {
+if (!is_scalar($folder_id) || !ctype_digit((string) $folder_id) || (int) $folder_id < 1
+    || !is_scalar($id) || !ctype_digit((string) $id) || (int) $id < 1) {
+    http_response_code(400);
+    exit;
+}
+$folder_id = (int) $folder_id;
+$id = (int) $id;
+if(is_numeric($folder_id)) {
 
-    if (is_user_creator_or_coauthor_folder($_POST['folder_id']) || is_user_permitted("projectadmin") || $_POST['user_deleting_self'] == "true") {
+    if (can_remove_folder_share($folder_id, $id, $group !== 'false', $removing_self)) {
         $prefix = $xerte_toolkits_site->database_table_prefix;
 
         // Get shared groups
@@ -66,12 +75,14 @@ if(is_numeric($_POST['folder_id'])) {
         foreach($shared_groups as $shared_group) {
             $users = array_merge($users, get_users_from_group($shared_group));
         }
+        $users = array_map('intval', $users);
+        $shared_users = array_map('intval', $shared_users);
 
         // Check if we want to remove group
         if ($group !== "false")
         {
             // Get users from group
-            $removeusers = get_users_from_group($id);
+            $removeusers = array_map('intval', get_users_from_group($id));
         }
         else
         {
@@ -106,7 +117,7 @@ if(is_numeric($_POST['folder_id'])) {
                     $templates = get_all_templates_of_user_in_folder($folder_id, $user_id);
 
                     if (count($templates) > 0) {
-                        if ($_POST['user_deleting_self'] == "true") {
+                        if ($removing_self) {
                             echo YOU_HAVE_TEMPLATES_IN_FOLDER;
                         } else if ($group === "false") {
                             echo USER_HAS_TEMPLATES_IN_FOLDER;
@@ -119,5 +130,8 @@ if(is_numeric($_POST['folder_id'])) {
             }
         }
         echo "OK";
+    } else {
+        http_response_code(403);
+        exit;
     }
 }

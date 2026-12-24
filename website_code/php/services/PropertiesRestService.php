@@ -72,6 +72,15 @@ function properties_rest_update_oai_access_from_change($prefix, $path_root, $tem
     }
 }
 
+/** Summary labels must never contain a password stored in access_to_whom. */
+function properties_rest_access_label($access)
+{
+    if (is_string($access) && stripos($access, 'PasswordPlay') === 0) {
+        return PROJECT_INFO_PASSWORD_PLAY;
+    }
+    return $access;
+}
+
 function properties_rest_project_payload($template_id, $change, $msgtype)
 {
     global $xerte_toolkits_site;
@@ -145,7 +154,7 @@ function properties_rest_project_payload($template_id, $change, $msgtype)
         'dateCreated' => $row['date_created'],
         'dateModified' => $row['date_modified'],
         'numberOfViews' => (int) $row['number_of_uses'],
-        'access' => $access,
+        'access' => properties_rest_access_label($access),
         'playUrl' => $play_url,
         'embed' => array(
             'width' => $embed_width,
@@ -185,7 +194,7 @@ function properties_rest_publish_payload($template_id)
         'templateId' => $template_id,
         'name' => $display_name,
         'engineLabel' => $engine_label,
-        'access' => $template_access,
+        'access' => properties_rest_access_label($template_access),
         'playUrl' => ($template_access !== 'Private') ? ($xerte_toolkits_site->site_url . url_return('play', $template_id)) : null,
         'rssIncluded' => is_template_rss($template_id),
         'syndicated' => is_template_syndicated($template_id),

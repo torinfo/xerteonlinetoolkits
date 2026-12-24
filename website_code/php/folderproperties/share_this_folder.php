@@ -27,6 +27,8 @@
  */
 
 require_once("../../../config.php");
+require_once(dirname(__FILE__) . "/../folder_status.php");
+require_once(dirname(__FILE__) . "/../user_library.php");
 _load_language_file("/website_code/php/folderproperties/share_this_folder.inc");
 
 if (!isset($_SESSION['toolkits_logon_id']))
@@ -40,6 +42,13 @@ $prefix = $xerte_toolkits_site->database_table_prefix;
 $folder_id = explode('_', $_POST['folder_id']);
 $folder_id = $folder_id[0];
 if(is_numeric($_POST['id'])&&is_numeric($folder_id)){
+
+    // Both new shares and role changes reach this endpoint directly.
+    if (!is_user_permitted("projectadmin") && !is_user_creator_or_coauthor_folder($folder_id)) {
+        http_response_code(403);
+        echo '<p>' . SHARING_THIS_FEEDBACK_FAIL . "</p>";
+        exit;
+    }
 
     $id = $_POST['id'];
 

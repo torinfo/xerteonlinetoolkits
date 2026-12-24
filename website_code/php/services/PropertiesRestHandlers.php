@@ -621,16 +621,45 @@ function properties_rest_share_remove(array $params)
         ApiResponse::error(400, 'missing_params', 'template_id and id required');
         return;
     }
+    if (!is_scalar($params['template_id']) || !ctype_digit((string) $params['template_id']) || (int) $params['template_id'] < 1
+        || !is_scalar($params['id']) || !ctype_digit((string) $params['id']) || (int) $params['id'] < 1) {
+        ApiResponse::error(400, 'invalid_params', 'Positive project and recipient IDs required');
+        return;
+    }
     $template_id = (int) $params['template_id'];
-    $id = $params['id'];
+    $id = (int) $params['id'];
     $group = isset($params['group']) && properties_rest_truthy($params['group']);
-    if (!is_user_creator_or_coauthor($template_id) && !is_user_permitted('projectadmin') && !(isset($params['user_deleting_self']) && properties_rest_truthy($params['user_deleting_self']))) {
+    $removing_self = isset($params['user_deleting_self']) && properties_rest_truthy($params['user_deleting_self']);
+    if (empty($_SESSION['toolkits_logon_id'])
+        || ($removing_self && ($group || (string) $id !== (string) $_SESSION['toolkits_logon_id']))) {
+        ApiResponse::error(403, 'forbidden', 'No access');
+        return;
+    }
+    if (!$removing_self && !is_user_permitted('projectadmin') && !is_user_creator_or_coauthor($template_id)) {
         ApiResponse::error(403, 'forbidden', 'No access');
         return;
     }
     $prefix = $xerte_toolkits_site->database_table_prefix;
     if (!$group) {
-        db_query("delete from {$prefix}templaterights where template_id = ? AND user_id = ?", array($template_id, $id));
+        $owner = db_query_one("select creator_id from {$prefix}templatedetails where template_id = ?", array($template_id));
+        $recipient_rights = db_query("select role from {$prefix}templaterights where template_id = ? AND user_id = ?", array($template_id, $id));
+        $creator_right = false;
+        foreach ($recipient_rights as $right) {
+            if ($right['role'] === 'creator') {
+                $creator_right = true;
+                break;
+            }
+        }
+        if ($removing_self && empty($recipient_rights)) {
+            ApiResponse::error(403, 'forbidden', 'No direct share to remove');
+            return;
+        }
+        if ($creator_right || (isset($owner['creator_id']) && (string) $owner['creator_id'] === (string) $id)) {
+            ApiResponse::error(403, 'owner_protected', 'Project ownership cannot be removed through sharing');
+            return;
+        }
+        db_query("delete from {$prefix}templaterights where template_id = ? AND user_id = ? AND role != 'creator' "
+            . "AND user_id NOT IN (select creator_id from {$prefix}templatedetails where template_id = ?)", array($template_id, $id, $template_id));
     } else {
         db_query("delete from {$prefix}template_group_rights where template_id=? and group_id = ?", array($template_id, $id));
     }

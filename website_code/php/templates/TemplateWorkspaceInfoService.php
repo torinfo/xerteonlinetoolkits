@@ -11,16 +11,23 @@ require_once dirname(__FILE__) . "/../services/PropertiesRestService.php";
 require_once dirname(__FILE__) . "/../properties/properties_library.php";
 
 /**
- * @return array<string,mixed>
+ * @return array<string,mixed>|null Null when the caller cannot view the project.
  */
 function template_workspace_get_info($template_id)
 {
-    properties_rest_load_language_sets();
-
     $template_id = (int) $template_id;
+    if ($template_id < 1 || empty($_SESSION['toolkits_logon_id'])
+        || (!is_user_permitted('projectadmin') && !has_rights_to_this_template($template_id, $_SESSION['toolkits_logon_id']))) {
+        return null;
+    }
+
+    properties_rest_load_language_sets();
     $_SESSION["XAPI_PROXY"] = $template_id;
 
     $statistics_available = statistics_prepare($template_id);
+    $media = properties_rest_media_quota_payload($template_id);
+    // The sidebar needs the project size, not file paths or media-management data.
+    $media_summary = array_intersect_key($media, array_flip(array('panel', 'templateId', 'quotaMb', 'quotaBytes', 'error')));
 
     $info = array(
         'template_id' => $template_id,
@@ -43,13 +50,8 @@ function template_workspace_get_info($template_id)
         ),
         'panels' => array(
             'project' => properties_rest_project_payload($template_id, false, ''),
-            'media' => properties_rest_media_quota_payload($template_id),
-            'access' => properties_rest_access_payload($template_id, false),
+            'media' => $media_summary,
             'sharing' => properties_rest_sharing_status_payload($template_id),
-            'rss' => properties_rest_rss_payload($template_id, false),
-            'syndication' => properties_rest_syndication_payload($template_id, false),
-            'xml' => properties_rest_xml_payload($template_id, false),
-            'peer' => properties_rest_peer_payload($template_id, false),
         ),
         'fetch_statistics' => (bool) $statistics_available->available,
         'lrs' => isset($statistics_available->lrs) ? $statistics_available->lrs : null,
