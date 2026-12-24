@@ -1964,23 +1964,3 @@ function upgrade_61()
 
     return $message;
 }
-
-/**
- * Keep repeated sharing requests from adding the same person or group twice.
- */
-function upgrade_62()
-{
-    try {
-        foreach (array('templaterights' => 'user_id', 'template_group_rights' => 'group_id') as $name => $recipient) {
-            $table = table_by_key($name);
-            if ($name === 'templaterights' && db_query("ALTER TABLE `$table` MODIFY user_id BIGINT(20) NOT NULL") === false) return false;
-            $index = db_query("SHOW INDEX FROM `$table` WHERE Key_name='unique_recipient'");
-            if ($index === false) return false;
-            if (empty($index) && db_query("ALTER TABLE `$table` ADD UNIQUE KEY unique_recipient (template_id, $recipient)") === false) return false;
-        }
-    } catch (Throwable $e) {
-        echo '<p>Could not update the project sharing tables.</p>';
-        return false;
-    }
-    return 'Project sharing table updates - ok';
-}

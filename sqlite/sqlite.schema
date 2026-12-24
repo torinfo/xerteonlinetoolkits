@@ -155,11 +155,10 @@ CREATE TABLE "templatedetails" (
 );
 CREATE TABLE "templaterights" (
   "template_id" bigint(20) NOT NULL,
-  "user_id" bigint(20) NOT NULL,
+  "user_id" bigint(20) DEFAULT NULL,
   "role" text,
   "folder" bigint(20) DEFAULT NULL,
-  "notes" char(255) DEFAULT NULL,
-  UNIQUE ("template_id", "user_id")
+  "notes" char(255) DEFAULT NULL
 );
 CREATE TABLE "templatesyndication" (
   "template_id" bigint(20) NOT NULL,
