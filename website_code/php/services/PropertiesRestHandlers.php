@@ -87,10 +87,18 @@ function properties_rest_route($method, $sub, array $params)
                 exit;
 
             case 'delete-file':
+                if ($method !== 'POST') {
+                    ApiResponse::error(405, 'method_not_allowed', 'POST required');
+                    exit;
+                }
                 properties_rest_delete_file($params);
                 exit;
 
             case 'delete-unused-files':
+                if ($method !== 'POST') {
+                    ApiResponse::error(405, 'method_not_allowed', 'POST required');
+                    exit;
+                }
                 properties_rest_delete_unused_files($params);
                 exit;
 
@@ -504,41 +512,109 @@ function properties_rest_screen_size(array $params)
 
 function properties_rest_delete_file(array $params)
 {
-    global $xerte_toolkits_site;
-    require_once dirname(__FILE__) . '/../error_library.php';
     if (!isset($params['file'])) {
         ApiResponse::error(400, 'missing_file', 'file required');
         return;
     }
-    $filename = x_clean_input($params['file']);
-    $filename = urldecode($filename);
-    x_check_path_traversal($filename, $xerte_toolkits_site->users_file_area_full, 'Invalid file specified');
-    @unlink($filename);
-    ApiResponse::success(array('deleted' => true));
+    properties_rest_delete_media_files($params, array($params['file']));
 }
 
 function properties_rest_delete_unused_files(array $params)
 {
-    global $xerte_toolkits_site;
-    require_once dirname(__FILE__) . '/../error_library.php';
     if (!isset($params['data'])) {
         ApiResponse::error(400, 'missing_data', 'data required');
         return;
     }
-    $data = json_decode(base64_decode(x_clean_input($params['data'])));
+    $decoded = is_string($params['data']) ? base64_decode($params['data'], true) : false;
+    $data = $decoded !== false ? json_decode($decoded) : null;
     if (!is_array($data)) {
         ApiResponse::error(400, 'invalid_data', 'Invalid data');
         return;
     }
-    foreach ($data as $d) {
-        $file = urldecode($d);
-        if (strpos($file, $xerte_toolkits_site->users_file_area_full) !== 0) {
-            continue;
-        }
-        x_check_path_traversal($file, $xerte_toolkits_site->users_file_area_full, 'Invalid file specified');
-        @unlink($file);
+    properties_rest_delete_media_files($params, $data);
+}
+
+/** Authorize the project and validate the entire selection before deleting any media. */
+function properties_rest_delete_media_files(array $params, array $files)
+{
+    global $xerte_toolkits_site;
+    $id = isset($params['template_id']) ? $params['template_id'] : null;
+    if ((!is_int($id) && !is_string($id)) || !ctype_digit((string) $id)
+        || filter_var($id, FILTER_VALIDATE_INT, array('options' => array('min_range' => 1))) === false) {
+        ApiResponse::error(400, 'invalid_template_id', 'Positive template_id required');
+        return;
     }
-    ApiResponse::success(array('deleted' => true));
+    $template_id = (int) $id;
+    if (empty($_SESSION['toolkits_logon_id'])
+        || (!is_user_permitted('projectadmin') && !is_user_an_editor($template_id, $_SESSION['toolkits_logon_id']))) {
+        ApiResponse::error(403, 'forbidden', 'No access');
+        return;
+    }
+
+    // The owner and template type determine the directory, never a client path or share placement.
+    $prefix = $xerte_toolkits_site->database_table_prefix;
+    $project = db_query_one("SELECT ld.username, otd.template_name FROM {$prefix}templatedetails td "
+        . "JOIN {$prefix}logindetails ld ON ld.login_id = td.creator_id "
+        . "JOIN {$prefix}originaltemplatesdetails otd ON otd.template_type_id = td.template_type_id "
+        . "WHERE td.template_id = ?", array($template_id));
+    if (!$project) {
+        ApiResponse::error(404, 'not_found', 'Project not found');
+        return;
+    }
+    foreach (array($project['username'], $project['template_name']) as $component) {
+        if (!is_string($component) || $component === '' || strpbrk($component, "/\\\0:") !== false) {
+            ApiResponse::error(400, 'invalid_media_path', 'Invalid project media directory');
+            return;
+        }
+    }
+    $root = realpath($xerte_toolkits_site->users_file_area_full);
+    if ($root === false) {
+        ApiResponse::error(404, 'media_not_found', 'Project media directory not found');
+        return;
+    }
+    $media_path = $root . DIRECTORY_SEPARATOR . $template_id . '-' . $project['username'] . '-'
+        . $project['template_name'] . DIRECTORY_SEPARATOR . 'media';
+    $media_root = realpath($media_path);
+    // Refuse redirected project/media directories as well as symlinks within the selection.
+    if ($media_root === false || !is_dir($media_root) || $media_root !== $media_path) {
+        ApiResponse::error(400, 'invalid_media_path', 'Invalid project media directory');
+        return;
+    }
+    $boundary = $media_root . DIRECTORY_SEPARATOR;
+    $validated = array();
+    foreach ($files as $encoded_file) {
+        if (!is_string($encoded_file) || $encoded_file === '' || strpos($encoded_file, "\0") !== false) {
+            ApiResponse::error(400, 'invalid_file', 'Invalid media file specified');
+            return;
+        }
+        $file = str_replace('/', DIRECTORY_SEPARATOR, rawurldecode($encoded_file));
+        if (strpos($file, "\0") !== false) {
+            ApiResponse::error(400, 'invalid_file', 'Invalid media file specified');
+            return;
+        }
+        $resolved = realpath($file);
+        if ($resolved === false || $resolved !== $file || !is_file($resolved)
+            || strpos($resolved, $boundary) !== 0) {
+            ApiResponse::error(400, 'invalid_file', 'Invalid media file specified');
+            return;
+        }
+        $validated[$resolved] = $resolved;
+    }
+    $deleted_count = 0;
+    foreach ($validated as $file) {
+        // Recheck after preflight rather than relying on PHP's cached path resolution.
+        clearstatcache(true);
+        if (realpath($file) !== $file || !is_file($file) || !@unlink($file)) {
+            ApiResponse::error(500, 'delete_failed', 'Unable to delete all selected media files', array(
+                'deleted' => false,
+                'deletedCount' => $deleted_count,
+                'requestedCount' => count($validated),
+            ));
+            return;
+        }
+        $deleted_count++;
+    }
+    ApiResponse::success(array('deleted' => true, 'deletedCount' => $deleted_count));
 }
 
 function properties_rest_access_route($method, array $params)

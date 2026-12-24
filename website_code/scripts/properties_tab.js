@@ -1035,6 +1035,7 @@ function delete_unused_files_ajax(delete_path, delete_string){
 	}
 	files = btoa(JSON.stringify(files));
 	propertiesApiMutation('properties/delete-unused-files', {
+			template_id: window.name,
 			data: files
 	}, function () {
 			delete_file_stateChanged('');
@@ -1058,6 +1059,7 @@ function delete_file(file, answer = false){
 	}
 	if(answer){
 		propertiesApiMutation('properties/delete-file', {
+				template_id: window.name,
 				file: encodeURIComponent(file)
 		}, function () {
 			delete_file_stateChanged('');
