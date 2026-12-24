@@ -369,7 +369,8 @@ if(is_user_permitted("projectadmin", "system"))
                     // 2a. Make sure new folder exists
                     $folder_id = createGetFolderId($folder_structure, $newuserid, $template['folder_id'], $transfer_shared_folders);
                     // 2b. put in correct folder
-                    $q = "insert {$prefix}templaterights set template_id=?, user_id=?, role='creator', folder=?";
+                    $q = "insert {$prefix}templaterights set template_id=?, user_id=?, role='creator', folder=? "
+                        . "ON DUPLICATE KEY UPDATE role=VALUES(role), folder=VALUES(folder)";
                     $params = array($template['template_id'], $rootfolder['login_id'], $folder_id);
                     $res = db_query($q, $params);
                     if ($res === false) {

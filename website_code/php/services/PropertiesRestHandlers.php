@@ -5,6 +5,7 @@
 
 require_once dirname(__FILE__) . '/PropertiesRestService.php';
 require_once dirname(__FILE__) . '/../template_status.php';
+require_once dirname(__FILE__) . '/../user_library.php';
 
 function properties_rest_route($method, $sub, array $params)
 {
@@ -655,37 +656,22 @@ function properties_rest_access_route($method, array $params)
     ApiResponse::success(properties_rest_access_payload($tid, true));
 }
 
-function properties_rest_share_add(array $params)
+function properties_rest_share_add(array $params, $group_response = false)
 {
-    global $xerte_toolkits_site;
     _load_language_file('/website_code/php/properties/share_this_template.inc');
-    $prefix = $xerte_toolkits_site->database_table_prefix;
-    if (!isset($params['template_id']) || !isset($params['id'])) {
-        ApiResponse::error(400, 'missing_params', 'template_id and id required');
+    try {
+        $share = sharing_change('project', $params, 'add');
+    } catch (InvalidArgumentException | RuntimeException $e) {
+        ApiResponse::error($e->getCode(), 'invalid_sharing_change', $e->getMessage());
         return;
     }
-    $tutorial_id = (int) $params['template_id'];
-    $id = $params['id'];
-    $group = isset($params['group']) && properties_rest_truthy($params['group']);
-    if (!is_user_creator_or_coauthor($tutorial_id) && !is_user_permitted('projectadmin')) {
-        ApiResponse::error(403, 'forbidden', 'No access');
-        return;
-    }
-    $new_role = isset($params['role']) ? $params['role'] : 'editor';
-    if (!$group) {
-        $row_query_root = db_query_one("select folder_id from {$prefix}folderdetails where login_id = ? and folder_parent=? and folder_name!=?", array($id, '0', 'recyclebin'));
-        db_query("INSERT INTO {$prefix}templaterights (template_id, user_id, role, folder) VALUES (?,?,?,?)", array($tutorial_id, $id, $new_role, $row_query_root['folder_id']));
-        $row = db_query_one("select firstname, surname from {$prefix}logindetails WHERE login_id=?", array($id));
-        ApiResponse::success(array(
-            'panel' => 'shareFeedback',
-            'message' => SHARING_THIS_FEEDBACK_SUCCESS . ' ' . $row['firstname'] . ' ' . $row['surname'],
-        ));
+    if ($group_response) {
+        ApiResponse::success(array('shared' => true));
     } else {
-        db_query("INSERT INTO {$prefix}template_group_rights (template_id, group_id, role) VALUES (?,?,?)", array($tutorial_id, $id, $new_role));
-        $row = db_query_one("select group_name from {$prefix}user_groups WHERE group_id=?", array($id));
+        $recipient = $share['recipient'];
         ApiResponse::success(array(
             'panel' => 'shareFeedback',
-            'message' => SHARING_THIS_FEEDBACK_SUCCESS . ' ' . $row['group_name'],
+            'message' => SHARING_THIS_FEEDBACK_SUCCESS . ' ' . ($share['group'] ? $recipient['group_name'] : $recipient['firstname'] . ' ' . $recipient['surname']),
         ));
     }
 }
@@ -693,99 +679,76 @@ function properties_rest_share_add(array $params)
 function properties_rest_share_remove(array $params)
 {
     global $xerte_toolkits_site;
-    if (!isset($params['template_id']) || !isset($params['id'])) {
-        ApiResponse::error(400, 'missing_params', 'template_id and id required');
+    $template_id = sharing_positive_id(isset($params['template_id']) ? $params['template_id'] : null);
+    $id = sharing_positive_id(isset($params['id']) ? $params['id'] : null);
+    $flags = array(true, 'true', 1, '1', false, 'false', 0, '0');
+    $group_value = array_key_exists('group', $params) ? $params['group'] : false;
+    $self_value = array_key_exists('user_deleting_self', $params) ? $params['user_deleting_self'] : false;
+    if ($template_id === null || $id === null || !in_array($group_value, $flags, true) || !in_array($self_value, $flags, true)) {
+        ApiResponse::error(400, 'invalid_params', 'Valid project, recipient and removal flags required');
         return;
     }
-    if (!is_scalar($params['template_id']) || !ctype_digit((string) $params['template_id']) || (int) $params['template_id'] < 1
-        || !is_scalar($params['id']) || !ctype_digit((string) $params['id']) || (int) $params['id'] < 1) {
-        ApiResponse::error(400, 'invalid_params', 'Positive project and recipient IDs required');
-        return;
-    }
-    $template_id = (int) $params['template_id'];
-    $id = (int) $params['id'];
-    $group = isset($params['group']) && properties_rest_truthy($params['group']);
-    $removing_self = isset($params['user_deleting_self']) && properties_rest_truthy($params['user_deleting_self']);
-    if (empty($_SESSION['toolkits_logon_id'])
-        || ($removing_self && ($group || (string) $id !== (string) $_SESSION['toolkits_logon_id']))) {
-        ApiResponse::error(403, 'forbidden', 'No access');
-        return;
-    }
-    if (!$removing_self && !is_user_permitted('projectadmin') && !is_user_creator_or_coauthor($template_id)) {
+    $group = properties_rest_truthy($group_value);
+    $self = properties_rest_truthy($self_value);
+    if (empty($_SESSION['toolkits_logon_id']) || ($self && ($group || (string) $id !== (string) $_SESSION['toolkits_logon_id']))) {
         ApiResponse::error(403, 'forbidden', 'No access');
         return;
     }
     $prefix = $xerte_toolkits_site->database_table_prefix;
-    if (!$group) {
-        $owner = db_query_one("select creator_id from {$prefix}templatedetails where template_id = ?", array($template_id));
-        $recipient_rights = db_query("select role from {$prefix}templaterights where template_id = ? AND user_id = ?", array($template_id, $id));
-        $creator_right = false;
-        foreach ($recipient_rights as $right) {
-            if ($right['role'] === 'creator') {
-                $creator_right = true;
-                break;
+    try {
+        $removed = sharing_transaction('project', $template_id, function ($db, $project) use ($template_id, $id, $group, $self, $prefix) {
+            if (!$self && !is_user_permitted('projectadmin') && !is_user_creator_or_coauthor($template_id)) {
+                throw new InvalidArgumentException('No access', 403);
             }
-        }
-        if ($removing_self && empty($recipient_rights)) {
-            ApiResponse::error(403, 'forbidden', 'No direct share to remove');
-            return;
-        }
-        if ($creator_right || (isset($owner['creator_id']) && (string) $owner['creator_id'] === (string) $id)) {
-            ApiResponse::error(403, 'owner_protected', 'Project ownership cannot be removed through sharing');
-            return;
-        }
-        db_query("delete from {$prefix}templaterights where template_id = ? AND user_id = ? AND role != 'creator' "
-            . "AND user_id NOT IN (select creator_id from {$prefix}templatedetails where template_id = ?)", array($template_id, $id, $template_id));
-    } else {
-        db_query("delete from {$prefix}template_group_rights where template_id=? and group_id = ?", array($template_id, $id));
+            $table = $prefix . ($group ? 'template_group_rights' : 'templaterights');
+            $column = $group ? 'group_id' : 'user_id';
+            $rights = sharing_query($db, "select role from $table where template_id=? and $column=?", array($template_id, $id))->fetchAll(PDO::FETCH_COLUMN);
+            if ((!$group && (string) $project['creator_id'] === (string) $id) || in_array('creator', $rights, true)) {
+                throw new InvalidArgumentException('Project ownership cannot be removed through sharing', 403);
+            }
+            if (!$rights) {
+                if ($self) throw new InvalidArgumentException('No direct share to remove', 403);
+                return false;
+            }
+            $delete = sharing_query($db, "delete from $table where template_id=? and $column=? and role!='creator'", array($template_id, $id));
+            return $delete->rowCount() > 0;
+        });
+        ApiResponse::success(array('removed' => $removed));
+    } catch (InvalidArgumentException | RuntimeException $e) {
+        ApiResponse::error($e->getCode(), 'share_remove_failed', $e->getMessage());
     }
-    ApiResponse::success(array('removed' => true));
 }
 
 function properties_rest_set_sharing_rights(array $params)
 {
-    global $xerte_toolkits_site;
-    $prefix = $xerte_toolkits_site->database_table_prefix;
-    if (!isset($params['template_id']) || !isset($params['id']) || !isset($params['role'])) {
-        ApiResponse::error(400, 'missing_params', 'template_id, id, role required');
+    try {
+        sharing_change('project', $params, 'update');
+    } catch (InvalidArgumentException | RuntimeException $e) {
+        ApiResponse::error($e->getCode(), 'invalid_sharing_change', $e->getMessage());
         return;
-    }
-    $template_id = (int) $params['template_id'];
-    $id = $params['id'];
-    $new_role = $params['role'];
-    $group = isset($params['group']) && properties_rest_truthy($params['group']);
-    if (!is_user_creator_or_coauthor($template_id) && !is_user_permitted('projectadmin')) {
-        ApiResponse::error(403, 'forbidden', 'No access');
-        return;
-    }
-    if (!$group) {
-        db_query("update {$prefix}templaterights set role = ? WHERE template_id = ? and user_id= ?", array($new_role, $template_id, $id));
-    } else {
-        db_query("update {$prefix}template_group_rights set role = ? WHERE template_id = ? and group_id = ?", array($new_role, $template_id, $id));
     }
     ApiResponse::success(array('updated' => true));
 }
 
 function properties_rest_group_share_add(array $params)
 {
-    global $xerte_toolkits_site;
-    if (!isset($params['template_id']) || !isset($params['group_id'])) {
-        ApiResponse::error(400, 'missing_params', 'template_id and group_id required');
+    // This route always targets a group; user/group IDs may overlap.
+    if (array_key_exists('group', $params) && !in_array($params['group'], array(true, 'true', 1, '1'), true)) {
+        ApiResponse::error(400, 'invalid_params', 'This route requires a group recipient');
         return;
     }
-    $template_id = (int) $params['template_id'];
-    $group_id = $params['group_id'];
-    if (!is_user_creator_or_coauthor($template_id)) {
-        ApiResponse::error(403, 'forbidden', 'No access');
-        return;
-    }
-    $prefix = $xerte_toolkits_site->database_table_prefix;
-    db_query("INSERT INTO {$prefix}template_group_rights (template_id, group_id, role) VALUES (?,?,?)", array($template_id, $group_id, 'editor'));
-    ApiResponse::success(array('shared' => true));
+    $params['id'] = isset($params['group_id']) ? $params['group_id'] : null;
+    $params['group'] = true;
+    properties_rest_share_add($params, true);
 }
 
 function properties_rest_group_share_remove(array $params)
 {
+    if (array_key_exists('group', $params) && !in_array($params['group'], array(true, 'true', 1, '1'), true)) {
+        ApiResponse::error(400, 'invalid_params', 'This route requires a group recipient');
+        return;
+    }
+    $params['group'] = true;
     properties_rest_share_remove($params);
 }
 
@@ -860,77 +823,22 @@ function properties_rest_gift_search(array $params)
 function properties_rest_gift_action(array $params)
 {
     global $xerte_toolkits_site;
+    require_once __DIR__ . '/../template_library.php';
     require_once $xerte_toolkits_site->root_file_path . $xerte_toolkits_site->module_path . 'xerte/duplicate_template.php';
     require_once $xerte_toolkits_site->root_file_path . $xerte_toolkits_site->module_path . 'site/duplicate_template.php';
     require_once $xerte_toolkits_site->root_file_path . $xerte_toolkits_site->module_path . 'decision/duplicate_template.php';
     _load_language_file('/website_code/php/properties/gift_this_template.inc');
-
-    if (!isset($params['tutorial_id']) || !isset($params['user_id']) || !isset($params['action'])) {
-        ApiResponse::error(400, 'missing_params', 'tutorial_id, user_id, action required');
-        return;
+    try {
+        $action = isset($params['action']) ? $params['action'] : null;
+        $recipient = project_gift(isset($params['tutorial_id']) ? $params['tutorial_id'] : null,
+            isset($params['user_id']) ? $params['user_id'] : null, $action);
+        ApiResponse::success(array(
+            'action' => $action === 'give' ? 'give' : 'copy',
+            'message' => GIFT_RESPONSE_SUCCESS . ' ' . $recipient['firstname'] . ' ' . $recipient['surname'] . ' (' . $recipient['username'] . ')',
+        ));
+    } catch (InvalidArgumentException | RuntimeException $e) {
+        ApiResponse::error($e->getCode(), 'gift_failed', $e->getMessage());
     }
-    $tutorial_id = x_clean_input($params['tutorial_id'], 'numeric');
-    $user_id = x_clean_input($params['user_id'], 'numeric');
-    $action = x_clean_input($params['action']);
-    if (!is_user_creator_or_coauthor($tutorial_id) && !is_user_permitted('projectadmin')) {
-        ApiResponse::error(403, 'forbidden', 'No access');
-        return;
-    }
-    $prefix = $xerte_toolkits_site->database_table_prefix;
-
-    if ($action === 'give') {
-        $row_rename = db_query_one("select * from {$prefix}logindetails, {$prefix}templatedetails, {$prefix}originaltemplatesdetails "
-            . "where {$prefix}templatedetails.template_type_id = {$prefix}originaltemplatesdetails.template_type_id and"
-            . ' template_id = ? and '
-            . ' login_id = creator_id', array($tutorial_id));
-        db_query("update {$prefix}templatedetails set creator_id = ? WHERE template_id = ?", array($user_id, $tutorial_id));
-        $root_folder = get_user_root_folder_id_by_id($user_id);
-        db_query("update {$prefix}templaterights set user_id =  ?, folder = ? WHERE template_id = ?", array($user_id, $root_folder, $tutorial_id));
-        $row_new_login = db_query_one("select username from {$prefix}logindetails where login_id= ?", array($user_id));
-        $base_path = $xerte_toolkits_site->root_file_path . $xerte_toolkits_site->users_file_area_short;
-        @rename($base_path . $tutorial_id . '-' . $row_rename['username'] . '-' . $row_rename['template_name'] . '/', $base_path . $tutorial_id . '-' . $row_new_login['username'] . '-' . $row_rename['template_name'] . '/');
-        ApiResponse::success(array('action' => 'give', 'message' => GIFT_RESPONSE_FAIL));
-        return;
-    }
-
-    $row_currentdetails = db_query_one(
-        "select *, td.template_name AS actual_name, ld.firstname, ld.surname FROM "
-        . "{$prefix}templatedetails td, {$prefix}originaltemplatesdetails otd, {$prefix}logindetails ld where "
-        . 'td.template_id= ? AND otd.template_type_id = td.template_type_id and td.creator_id = ld.login_id',
-        array($tutorial_id)
-    );
-    $new_name = $row_currentdetails['actual_name'] . '_' . $tutorial_id . '_' . $row_currentdetails['firstname'] . '_' . $row_currentdetails['surname'];
-    $creation_query = "INSERT INTO {$prefix}templatedetails "
-        . '(creator_id, template_type_id,template_name,date_created,date_modified,date_accessed,number_of_uses,access_to_whom,extra_flags) '
-        . ' VALUES (?,?,?,?,?,?,?,?,?)';
-    $params_ins = array($user_id, $row_currentdetails['template_type_id'], $new_name, date('Y-m-d'), date('Y-m-d'), date('Y-m-d'), 0, 'Private', $row_currentdetails['extra_flags']);
-    $new_template_id = db_query($creation_query, $params_ins);
-    if ($new_template_id === false) {
-        ApiResponse::error(500, 'insert_failed', 'Could not create template copy');
-        return;
-    }
-    $root_folder = get_user_root_folder_id_by_id($user_id);
-    db_query("INSERT INTO {$prefix}templaterights (template_id, user_id, role,folder,notes) VALUES (?,?,?,?,?)", array($new_template_id, $user_id, 'creator', $root_folder, ''));
-    $row_new_login = db_query_one("select firstname, surname, username from {$prefix}logindetails where login_id= ?", array($user_id));
-
-    switch ($row_currentdetails['template_framework']) {
-        case 'xerte':
-            duplicate_template_xerte($new_template_id, $tutorial_id, $row_currentdetails['template_name']);
-            break;
-        case 'site':
-            duplicate_template_site($new_template_id, $tutorial_id, $row_currentdetails['template_name']);
-            break;
-        case 'decision':
-            duplicate_template_decision($new_template_id, $tutorial_id, $row_currentdetails['template_name']);
-            break;
-        default:
-            break;
-    }
-
-    ApiResponse::success(array(
-        'action' => 'copy',
-        'message' => GIFT_RESPONSE_SUCCESS . ' ' . $row_new_login['firstname'] . ' ' . $row_new_login['surname'] . '  (' . $row_new_login['username'] . ')',
-    ));
 }
 
 function properties_rest_lti_update(array $params)

@@ -42,18 +42,18 @@ if (empty($_SESSION['toolkits_logon_id']) || !isset($_SESSION['toolkits_logon_us
 
 _load_language_file("/website_code/php/folderproperties/check_remove_sharing_folder.inc");
 
-$id = isset($_POST['id']) ? $_POST['id'] : null;
-$folder_id = isset($_POST['folder_id']) ? $_POST['folder_id'] : null;
-$group = isset($_POST['group']) ? $_POST['group'] : 'false';
-$removing_self = isset($_POST['user_deleting_self']) && $_POST['user_deleting_self'] === 'true';
+$id = sharing_positive_id(isset($_POST['id']) ? $_POST['id'] : null);
+$folder_id = sharing_positive_id(isset($_POST['folder_id']) ? $_POST['folder_id'] : null);
+$group_value = array_key_exists('group', $_POST) ? $_POST['group'] : 'false';
+$self_value = array_key_exists('user_deleting_self', $_POST) ? $_POST['user_deleting_self'] : 'false';
+$flags = array(true, 'true', 1, '1', false, 'false', 0, '0');
 
-if (!is_scalar($folder_id) || !ctype_digit((string) $folder_id) || (int) $folder_id < 1
-    || !is_scalar($id) || !ctype_digit((string) $id) || (int) $id < 1) {
+if ($folder_id === null || $id === null || !in_array($group_value, $flags, true) || !in_array($self_value, $flags, true)) {
     http_response_code(400);
     exit;
 }
-$folder_id = (int) $folder_id;
-$id = (int) $id;
+$group = in_array($group_value, array(true, 'true', 1, '1'), true) ? 'true' : 'false';
+$removing_self = in_array($self_value, array(true, 'true', 1, '1'), true);
 if(is_numeric($folder_id)) {
 
     if (can_remove_folder_share($folder_id, $id, $group !== 'false', $removing_self)) {

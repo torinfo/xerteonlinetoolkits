@@ -257,12 +257,13 @@ CREATE TABLE `$templatedetails` (
 
 CREATE TABLE `$templaterights` (
   `template_id` bigint(20) NOT NULL,
-  `user_id` bigint(20) DEFAULT NULL,
+  `user_id` bigint(20) NOT NULL,
   `role` char(255) DEFAULT NULL,
   `folder` bigint(20) DEFAULT NULL,
   `notes` text DEFAULT NULL,
    KEY `index1` (`template_id`,`user_id`,`role`(10)),
-   KEY `index2` (`folder`)
+   KEY `index2` (`folder`),
+   UNIQUE KEY `unique_recipient` (`template_id`,`user_id`)
 ) DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 CREATE TABLE `$templatesyndication` (
@@ -311,7 +312,8 @@ CREATE TABLE `$template_group_rights` (
   `group_id` bigint(20) NOT NULL,
   `template_id` bigint(20) NOT NULL,
   `role` char(255) DEFAULT NULL,
-  PRIMARY KEY (`id`)
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `unique_recipient` (`template_id`,`group_id`)
 ) DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 CREATE TABLE `$folderrights` (
